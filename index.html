@@ -7935,7 +7935,7 @@ async function openGonfoodFresh(){
     alert("Anda telah keluar dari akun.");
   }
 
-  // Panel Admin dibuka langsung tanpa Supabase Authentication / login email.
+  // Panel Admin dibuka langsung tanpa autentikasi email (Google Sheets + PIN Admin).
   // PIN khusus pada fitur administrasi tertentu tetap mengikuti alur RPC yang sudah ada.
   const _origShowAdminAuthFallback = window.showAdmin;
   window.showAdmin = function(){
@@ -8808,7 +8808,7 @@ function setDriverMapPosition(lat,lon,label){
  if(typeof window.syncDriverPresenceToCloud==='function'){
   window.syncDriverPresenceToCloud(Boolean(s?.is_online), la, lo).catch(err=>{
    const st=document.getElementById('gonceDriverMapStatus');
-   if(st)st.textContent='Gagal membagikan GPS ke Admin: '+(err?.message||'Periksa koneksi/migrasi SQL.');
+   if(st)st.textContent='Gagal membagikan GPS ke Admin: '+(err?.message||'Periksa koneksi Google Apps Script / Google Sheets.');
   });
  }else if(typeof syncDriverPresenceToCloud==='function'){
   syncDriverPresenceToCloud(Boolean(s?.is_online), la, lo);
@@ -10159,7 +10159,7 @@ function updateFoodPosterSlideState() {
       try {
         await syncDriverPresenceToCloud(false, null, null);
       } catch (err) {
-        applyDriverOnlineVisualState(false, "Gagal menyimpan Offline: " + (err?.message || "Periksa migrasi SQL"));
+        applyDriverOnlineVisualState(false, "Gagal menyimpan Offline: " + (err?.message || "Periksa koneksi Google Apps Script / Google Sheets"));
         return;
       }
       applyDriverOnlineVisualState(false, "Driver Offline");
@@ -10173,7 +10173,7 @@ function updateFoodPosterSlideState() {
     try {
       await syncDriverPresenceToCloud(true, null, null);
     } catch (err) {
-      applyDriverOnlineVisualState(false, "Gagal menyimpan status ke server: " + (err?.message || "Periksa migrasi database Google Sheets (SQL_PETA_DRIVER_ADMIN.sql)."));
+      applyDriverOnlineVisualState(false, "Gagal menyimpan status ke server: " + (err?.message || "Periksa sheet Drivers dan konfigurasi Google Apps Script (fungsi driver_sync_online_location)."));
       return;
     }
 
