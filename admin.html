@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - OjekKita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+  <div class="max-w-5xl mx-auto min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-emerald-600 text-white p-5 shadow-md md:rounded-b-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center">
+            <i class="fa-solid fa-user-shield text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-xl font-bold tracking-tight">Admin OjekKita</h1>
+            <p class="text-emerald-100 text-xs">Kelola Pesanan & Status Driver Real-time</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a href="index.html" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-2 rounded-lg transition">
+            <i class="fa-solid fa-arrow-left mr-1"></i> Form Order
+          </a>
+          <button onclick="loadOrders()" class="bg-white text-emerald-700 hover:bg-emerald-50 text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition">
+            <i class="fa-solid fa-rotate mr-1"></i> Refresh Data
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-4 md:p-6 flex-1 space-y-5">
+      <!-- Alert Konfigurasi -->
+      <div id="configWarning" class="hidden bg-amber-50 border border-amber-200 text-amber-800 text-xs p-3.5 rounded-xl">
+        <strong>Perhatian:</strong> Ganti variabel <code>API_URL</code> di dalam file <code>admin.html</code> dengan URL Web App Google Apps Script Anda (akhiran <code>/exec</code>).
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-slate-500 font-medium">Total Pesanan</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-slate-800 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-amber-600 font-medium">Menunggu</div>
+          <div id="statWaiting" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-sky-600 font-medium">Diproses / Jalan</div>
+          <div id="statActive" class="text-2xl font-extrabold text-sky-600 mt-1">0</div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+          <div class="text-xs text-emerald-600 font-medium">Selesai</div>
+          <div id="statDone" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Filter & Pencarian -->
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            id="searchInput"
+            type="text"
+            oninput="renderOrders()"
+            placeholder="Cari Order ID, nama pelanggan, atau alamat..."
+            class="w-full pl-9 pr-3.5 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+        <select
+          id="statusFilter"
+          onchange="renderOrders()"
+          class="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        >
+          <option value="ALL">Semua Status</option>
+          <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+          <option value="Driver Menuju Lokasi">Driver Menuju Lokasi</option>
+          <option value="Sedang Diantar">Sedang Diantar</option>
+          <option value="Selesai">Selesai</option>
+          <option value="Dibatalkan">Dibatalkan</option>
+        </select>
+      </div>
+
+      <!-- Daftar Pesanan -->
+      <div id="orderContainer" class="space-y-3">
+        <div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">
+          Memuat data pesanan...
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center text-[11px] text-slate-400">
+      OjekKita Admin Panel • Terhubung ke Google Sheets
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-4 py-2.5 rounded-full shadow-lg hidden z-50"></div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI: Samakan dengan API_URL di index.html
+    // =========================================================================
+    const API_URL = 'GANTI_DENGAN_URL_WEB_APP_APPS_SCRIPT_ANDA';
+
+    let allOrders = [];
+
+    const STATUS_OPTIONS = [
+      'Menunggu Konfirmasi',
+      'Driver Menuju Lokasi',
+      'Sedang Diantar',
+      'Selesai',
+      'Dibatalkan'
+    ];
+
+    if (API_URL.includes('GANTI_DENGAN_URL')) {
+      document.getElementById('configWarning').classList.remove('hidden');
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Selesai':
+          return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        case 'Driver Menuju Lokasi':
+        case 'Sedang Diantar':
+          return 'bg-sky-100 text-sky-800 border-sky-200';
+        case 'Dibatalkan':
+          return 'bg-rose-100 text-rose-800 border-rose-200';
+        default:
+          return 'bg-amber-100 text-amber-800 border-amber-200';
+      }
+    }
+
+    function formatWaNumber(raw) {
+      let num = String(raw || '').replace(/\D/g, '');
+      if (num.startsWith('0')) num = '62' + num.slice(1);
+      return num;
+    }
+
+    async function loadOrders() {
+      const container = document.getElementById('orderContainer');
+      if (API_URL.includes('GANTI_DENGAN_URL')) {
+        container.innerHTML = '<div class="bg-amber-50 border border-amber-200 p-5 rounded-xl text-xs text-amber-800 text-center">Harap masukkan <strong>API_URL</strong> Google Apps Script Anda terlebih dahulu.</div>';
+        return;
+      }
+
+      container.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400"><i class="fa-solid fa-spinner fa-spin mr-2"></i>Mengambil data dari Google Sheets...</div>';
+
+      try {
+        const res = await fetch(API_URL + '?action=list');
+        const json = await res.json();
+
+        if (!json.ok) {
+          throw new Error(json.message || 'Gagal mengambil data');
+        }
+
+        allOrders = json.data || [];
+        updateStats();
+        renderOrders();
+      } catch (err) {
+        console.error(err);
+        container.innerHTML = '<div class="bg-rose-50 border border-rose-200 p-5 rounded-xl text-xs text-rose-700 text-center">Gagal terhubung ke server. Pastikan deployment Apps Script disetel ke <strong>Anyone</strong>.</div>';
+      }
+    }
+
+    function updateStats() {
+      const total = allOrders.length;
+      const waiting = allOrders.filter(o => o.status === 'Menunggu Konfirmasi').length;
+      const active = allOrders.filter(o => o.status === 'Driver Menuju Lokasi' || o.status === 'Sedang Diantar').length;
+      const done = allOrders.filter(o => o.status === 'Selesai').length;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statWaiting').textContent = waiting;
+      document.getElementById('statActive').textContent = active;
+      document.getElementById('statDone').textContent = done;
+    }
+
+    function renderOrders() {
+      const container = document.getElementById('orderContainer');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filter = document.getElementById('statusFilter').value;
+
+      const filtered = allOrders.filter(item => {
+        const matchStatus = filter === 'ALL' || item.status === filter;
+        const text = `${item.order_id} ${item.nama_pelanggan} ${item.no_wa} ${item.jemput} ${item.tujuan} ${item.layanan}`.toLowerCase();
+        const matchQuery = !query || text.includes(query);
+        return matchStatus && matchQuery;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="bg-white p-8 rounded-xl border border-slate-200 text-center text-sm text-slate-400">Tidak ada pesanan yang sesuai filter.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const waNum = formatWaNumber(item.no_wa);
+        const waMsg = encodeURIComponent(
+          `Halo ${item.nama_pelanggan}, pesanan OjekKita Anda (${item.order_id} - ${item.layanan}) saat ini berstatus: *${item.status}*.`
+        );
+
+        const optionsHtml = STATUS_OPTIONS.map(opt =>
+          `<option value="${opt}" ${item.status === opt ? 'selected' : ''}>${opt}</option>`
+        ).join('');
+
+        return `
+          <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-slate-100">
+              <div>
+                <span class="text-sm font-extrabold text-emerald-700">${item.order_id}</span>
+                <span class="text-xs font-semibold text-slate-500 ml-2">${item.layanan}</span>
+                <div class="text-[11px] text-slate-400 mt-0.5">${item.tanggal}</div>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full border ${getStatusBadgeClass(item.status)}">
+                ${item.status}
+              </span>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-3 text-xs">
+              <div class="space-y-1">
+                <div class="font-bold text-slate-800"><i class="fa-solid fa-user text-slate-400 mr-1.5"></i>${item.nama_pelanggan}</div>
+                <div class="text-slate-600"><i class="fa-brands fa-whatsapp text-emerald-600 mr-1.5"></i>${item.no_wa}</div>
+                <div class="font-extrabold text-emerald-600 text-sm pt-1">${formatRupiah(item.estimasi_harga)}</div>
+              </div>
+              <div class="space-y-1 bg-slate-50 p-2.5 rounded-lg border border-slate-100">
+                <div class="text-slate-700"><i class="fa-solid fa-location-dot text-emerald-600 mr-1.5"></i><strong>Jemput:</strong> ${item.jemput}</div>
+                <div class="text-slate-700"><i class="fa-solid fa-flag-checkered text-rose-500 mr-1.5"></i><strong>Tujuan:</strong> ${item.tujuan}</div>
+                ${item.catatan && item.catatan !== '-' ? `<div class="text-slate-500 italic"><i class="fa-solid fa-note-sticky mr-1.5"></i>"${item.catatan}"</div>` : ''}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+                <select id="sel-${item.order_id}" class="flex-1 text-xs px-2.5 py-2 border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                  ${optionsHtml}
+                </select>
+                <button
+                  onclick="updateOrderStatus('${item.order_id}', this)"
+                  class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition whitespace-nowrap"
+                >
+                  Simpan Status
+                </button>
+              </div>
+              ${waNum ? `
+                <a
+                  href="https://wa.me/${waNum}?text=${waMsg}"
+                  target="_blank"
+                  class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold px-3 py-2 rounded-lg transition"
+                >
+                  <i class="fa-brands fa-whatsapp mr-1"></i> Chat Pelanggan
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function updateOrderStatus(orderId, btn) {
+      const selectEl = document.getElementById(`sel-${orderId}`);
+      const newStatus = selectEl.value;
+      const originalText = btn.innerHTML;
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'update_status',
+            order_id: orderId,
+            status: newStatus
+          })
+        });
+
+        const result = await res.json();
+        if (result.ok) {
+          const target = allOrders.find(o => String(o.order_id) === String(orderId));
+          if (target) target.status = newStatus;
+          updateStats();
+          renderOrders();
+          showToast(`Status ${orderId} diubah ke "${newStatus}"`);
+        } else {
+          showToast('Gagal: ' + result.message);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal memperbarui status.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    // Muat data otomatis saat halaman dibuka
+    loadOrders();
+  </script>
+</body>
+</html>
