@@ -2,19 +2,11 @@
 <html lang="id">
 <head>
 <script>
-// HEMAT EGRESS: Paksa interval yang terlalu cepet jadi 5 menit
-(function(){
-  const _si = window.setInterval;
-  window.setInterval = function(fn, ms){
-    if(typeof ms === 'number' && ms < 60000){
-      return _si(fn, 300000);
-    }
-    return _si(fn, ms);
-  };
-})();
+// Jangan mengubah interval global browser. Timer pendek dipakai untuk slider,
+// inisialisasi peta, dan sinkronisasi status layanan.
 </script>
 <script>
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxQTJiE_3-TidxcXrCuuhIpTXMInRgdtwBVxxWBZvivJxWSvt4oy2vsdr1_LTxf7nY/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9SQ4Dv2iTeQYdxlSltofkxl1lq2r7r__fLqrns2e0JeyFr8oua23SY4EcWNLGv381/exec";
 async function kirimKeSheet(order){
   try{
     await fetch(APPS_SCRIPT_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"application/json"}, body: JSON.stringify(order)});
@@ -3245,7 +3237,7 @@ main.wrap {
 <script>
 // GONCE.ID — GOOGLE APPS SCRIPT + GOOGLE SHEETS
 // Ganti URL di bawah setelah Web App Apps Script selesai di-deploy.
-const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxQTJiE_3-TidxcXrCuuhIpTXMInRgdtwBVxxWBZvivJxWSvt4oy2vsdr1_LTxf7nY/exec";
+const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby9SQ4Dv2iTeQYdxlSltofkxl1lq2r7r__fLqrns2e0JeyFr8oua23SY4EcWNLGv381/exec";
 const BANNER_KEY="bariklana_banners_v2";
 let db=null,stores=[],products=[],orders=[],cart=[],categories=[],selectedCategory="",selectedStoreId="",homeMode="all",foodFlow=false,activeAdminTab="all",adminProductStoreFilter="all";
 let banners=[];
@@ -4750,7 +4742,7 @@ function useStoreGPS(){
 }
 async function saveStore(id){
  try{
-  if(!db) return alert("Google Apps Script belum dikonfigurasi. Isi Project URL dan anon/publishable key pada konfigurasi aplikasi sebelum upload ke GitHub.");
+  if(!db) return alert("Koneksi Google Apps Script belum tersedia. Periksa URL Web App Apps Script, deployment akses Anyone, lalu muat ulang website.");
   await loadData();
   const current=id?stores.find(x=>x.id===id):null;
   const file=document.getElementById("sImage")?.files?.[0];
@@ -9368,7 +9360,13 @@ window.saveGoogleMapsSettings=async function(){
     brand:   { icon: "🎨", label: "Logo & Ikon" },
     tarif:   { icon: "🏍️", label: "Tarif" },
     katalog: { icon: "🏪", label: "Mitra & Banner" },
-    pesanan: { icon: "🧾", label: "Pesanan" }
+    pesanan: { icon: "🧾", label: "Pesanan" },
+    "maps-driver": { icon: "🗺️", label: "Peta Driver" },
+    driver: { icon: "🛵", label: "Pendaftaran Driver" },
+    "users-wallet": { icon: "👥", label: "Pengguna & Goncapay" },
+    "food-partner": { icon: "🏪", label: "Pendaftaran Mitra Food" },
+    "food-wa": { icon: "📲", label: "WhatsApp Pemesanan" },
+    maps: { icon: "📍", label: "Google Maps" }
   };
 
   function renderAdminIconTiles() {
@@ -10860,6 +10858,7 @@ document.addEventListener('click', function(e){
     key=String(key||'all');
     if(!knownTabs.has(key)) return;
     try { if(typeof activeAdminTab!=='undefined') activeAdminTab=key; } catch(_) {}
+    window.activeAdminTab = key;
     document.querySelectorAll('#adminContent .gonce-admin-tab').forEach(b=>{
       const active=b.dataset.adminTab===key;
       b.classList.toggle('is-active',active);
@@ -10901,6 +10900,13 @@ document.addEventListener('click', function(e){
     ev.preventDefault(); ev.stopPropagation();
     activateAdminTab(btn.dataset.adminTab);
   },true);
+  document.addEventListener('keydown',function(ev){
+    if(ev.key!=='Enter' && ev.key!==' ') return;
+    const btn=ev.target.closest('#adminContent .gonce-admin-tab[data-admin-tab]');
+    if(!btn) return;
+    ev.preventDefault();
+    activateAdminTab(btn.dataset.adminTab);
+  },true);
   document.addEventListener('DOMContentLoaded',()=>{
     document.querySelectorAll('#adminContent .gonce-admin-tab[data-admin-tab]').forEach(b=>{
       b.setAttribute('role','button'); b.setAttribute('tabindex','0');
@@ -10908,5 +10914,48 @@ document.addEventListener('click', function(e){
   });
 })();
 </script>
+
+
+<style id="gonce-admin-grid-click-safeguard">
+#adminContent .gonce-admin-nav{
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:10px !important;
+  margin:12px 0 18px !important;
+}
+#adminContent .gonce-admin-tab{
+  min-width:0 !important;
+  min-height:104px !important;
+  display:flex !important;
+  flex-direction:column !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:7px !important;
+  padding:10px 5px !important;
+  border:1px solid #d6e9df !important;
+  border-radius:15px !important;
+  background:#fff !important;
+  color:#18352b !important;
+  cursor:pointer !important;
+  pointer-events:auto !important;
+  position:relative !important;
+  z-index:1 !important;
+  white-space:normal !important;
+  text-align:center !important;
+}
+#adminContent .gonce-admin-tab.is-active{
+  background:#079408 !important;
+  color:#fff !important;
+  border-color:#079408 !important;
+}
+#adminContent .gonce-admin-tab .admin-tile-icon{font-size:31px;line-height:1.15}
+#adminContent .gonce-admin-tab .admin-tile-label{font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:520px){
+  #adminContent .gonce-admin-nav{gap:8px !important}
+  #adminContent .gonce-admin-tab{min-height:90px !important;padding:8px 3px !important}
+  #adminContent .gonce-admin-tab .admin-tile-icon{font-size:27px}
+  #adminContent .gonce-admin-tab .admin-tile-label{font-size:10.5px}
+}
+</style>
 
 </body></html>
