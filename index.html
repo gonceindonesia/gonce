@@ -2504,7 +2504,7 @@
                         <button id="mitra-login-submit-btn" type="submit" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-xl shadow-md transition active:scale-95">
                             Masuk sebagai Mitra Driver
                         </button>
-                        <p class="text-[10px] text-slate-400 text-center">PIN default demo: <b>123456</b><br>Driver: 081234567890 · Food: 081234567891</p>
+                        
                     </form>
                 </div>
 
@@ -2591,7 +2591,7 @@
         </div>
 
         <!-- ==================== MODAL: LOGIN ADMIN ==================== -->
-        <div id="admin-login-modal" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-5">
+       <div id="admin-login-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-5"> 
             <div class="bg-white rounded-3xl p-5 w-full space-y-4 shadow-2xl border border-indigo-100">
                 <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5">
@@ -2801,6 +2801,7 @@
 
         // ==================== NAVIGATION ====================
         function switchPage(pageId, isBack = false) {
+        if(pageId.startsWith('admin')&&sessionStorage.getItem('gonce_admin')!=='1'){openAdminLoginModal();return;}
             // Simpan riwayat halaman jika bukan aksi kembali dan berpindah halaman
             if (!isBack && state.currentPage && state.currentPage !== pageId) {
                 state.pageHistory.push(state.currentPage);
@@ -5053,7 +5054,7 @@
             const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
             set('food-order-id', order.id || 'FOOD-0000');
             set('food-order-customer', order.customer || 'Pelanggan Gonce');
-            set('food-order-note', order.note || order.pickup || '-');
+            set('food-incoming-note', order.note || order.pickup || '-');
             set('food-order-addr', order.dest || '-');
             set('food-order-price', 'Rp ' + Number(order.price || 0).toLocaleString('id-ID'));
             if (typeof pushNotification === 'function') {
@@ -5617,6 +5618,12 @@ function submitMitraLoginForm(e) {
                 syncWithGoogleAppsScript('pull');
             }
         };
-    </script>
+    function closeAdminLoginModal(){const m=document.getElementById('admin-login-modal');m.classList.add('hidden');m.classList.remove('flex');}
+function saveGmapsSettings(){const k=document.getElementById('admin-gmaps-key-input').value.trim();if(!k){showToast('API Key masih kosong!','error');return;}localStorage.setItem('gonce_gmaps_key',k);showToast('API Key tersimpan!','success');}
+function testGmapsConnection(){const k=document.getElementById('admin-gmaps-key-input').value.trim();if(!k||k.includes('Demo')){showToast('API Key masih demo!','error');return;}showToast('Format API Key OK!','success');}
+
+function openAdminLoginModal(){const m=document.getElementById('admin-login-modal');m.classList.remove('hidden');m.classList.add('flex');}
+function submitAdminLogin(e){e.preventDefault();const p=document.getElementById('admin-login-pass').value;if(p==='070991'){sessionStorage.setItem('gonce_admin','1');closeAdminLoginModal();switchPage('admin');showToast('Selamat datang Admin!','success');}else{showToast('Password salah!','error');}}
+</script>
 </body>
 </html>
