@@ -120,11 +120,15 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <button onclick="showToast('Membuka pemindai QRIS...', 'info')" class="bg-white hover:bg-slate-50 text-slate-800 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition active:scale-95">
-                                <i class="fa-solid fa-qrcode text-[#00AA13]"></i> QRIS
+                            <button type="button" onclick="openNotifPanel('user')" class="relative w-9 h-9 bg-white hover:bg-slate-50 rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Notifikasi">
+                                <i class="fa-solid fa-bell text-[#00AA13] text-sm"></i>
+                                <span id="notif-badge-user" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none hidden">0</span>
                             </button>
-                            <button onclick="openUserAuthModal('login')" class="bg-white hover:bg-slate-50 text-slate-800 px-3 py-1.5 rounded-full text-xs font-extrabold shadow-sm flex items-center gap-1.5 transition active:scale-95">
-                                <i class="fa-solid fa-user text-[#00AA13]"></i> Masuk
+                            <button type="button" onclick="showToast('Membuka pemindai QRIS...', 'info')" class="w-9 h-9 bg-white hover:bg-slate-50 rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="QRIS">
+                                <i class="fa-solid fa-qrcode text-[#00AA13] text-sm"></i>
+                            </button>
+                            <button type="button" onclick="openUserAuthModal('login')" class="w-9 h-9 bg-white hover:bg-slate-50 rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Masuk">
+                                <i class="fa-solid fa-user text-[#00AA13] text-sm"></i>
                             </button>
                         </div>
                     </div>
@@ -156,7 +160,7 @@
                 <div class="px-4 -mt-1">
                     <div id="top-carousel" class="flex gap-3 overflow-x-auto no-scrollbar snap-x-mandatory scroll-smooth">
                         <!-- Banner 1: Tarif Hemat 8.000an -->
-                        <div onclick="openBooking('Ojek Motor')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-[#008A1C] via-[#00AA13] to-[#34D399] p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
+                        <div id="home-top-banner-1" onclick="openBooking('Ojek Motor')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-[#008A1C] via-[#00AA13] to-[#34D399] p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
                             <!-- Decorative Geometric Background -->
                             <div class="absolute -top-6 -left-6 w-28 h-28 bg-white/10 rounded-full"></div>
                             <div class="absolute bottom-0 right-16 w-24 h-24 bg-emerald-900/15 rounded-tl-full"></div>
@@ -273,7 +277,7 @@
                             <button onclick="openBooking('Ojek Motor')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-slate-900 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">HEMAT</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-[#E6F7E8] border border-[#00AA13]/20 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-[#00AA13] transition duration-200">
+                                    <div id="home-icon-1" class="w-14 h-14 rounded-2xl bg-[#E6F7E8] border border-[#00AA13]/20 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-[#00AA13] transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-motorcycle text-[#00AA13] group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -284,7 +288,7 @@
                             <button onclick="switchPage('gonfood')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-red-600 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">PROMO</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-red-50 border border-red-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-red-500 transition duration-200">
+                                    <div id="home-icon-2" class="w-14 h-14 rounded-2xl bg-red-50 border border-red-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-red-500 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-burger text-red-500 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -295,7 +299,7 @@
                             <button onclick="openBooking('Mobil')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-slate-900 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">NYAMAN</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-teal-600 transition duration-200">
+                                    <div id="home-icon-3" class="w-14 h-14 rounded-2xl bg-teal-50 border border-teal-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-teal-600 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-car-side text-teal-600 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -306,7 +310,7 @@
                             <button onclick="switchPage('nearby')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-red-600 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">GPS</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-sky-600 transition duration-200">
+                                    <div id="home-icon-4" class="w-14 h-14 rounded-2xl bg-sky-50 border border-sky-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-sky-600 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-location-dot text-sky-600 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -317,7 +321,7 @@
                             <button onclick="openBooking('Gonsen')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-slate-900 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">KIRIM</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-emerald-600 transition duration-200">
+                                    <div id="home-icon-5" class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-emerald-600 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-box-open text-emerald-600 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -328,7 +332,7 @@
                             <button onclick="openTopUpModal()" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-[#00AA13] text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">INSTAN</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-amber-500 transition duration-200">
+                                    <div id="home-icon-6" class="w-14 h-14 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-amber-500 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-credit-card text-amber-500 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -339,7 +343,7 @@
                             <button id="home-mitra-btn" type="button" onclick="openMitraChoiceModal()" class="relative z-20 flex flex-col items-center group cursor-pointer">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-slate-900 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">MITRA</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-orange-500 transition duration-200">
+                                    <div id="home-icon-7" class="w-14 h-14 rounded-2xl bg-orange-50 border border-orange-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-orange-500 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-handshake text-orange-500 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -350,7 +354,7 @@
                             <button onclick="switchPage('admin')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-indigo-600 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">ADMIN</span>
-                                    <div class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-indigo-600 transition duration-200">
+                                    <div id="home-icon-8" class="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-indigo-600 transition duration-200 overflow-hidden">
                                         <i class="fa-solid fa-shield-halved text-indigo-600 group-hover:text-white text-2xl transition"></i>
                                     </div>
                                 </div>
@@ -380,7 +384,7 @@
                 <div class="px-4 mt-4">
                     <div id="bottom-carousel" class="flex gap-3 overflow-x-auto no-scrollbar snap-x-mandatory scroll-smooth">
                         <!-- Bottom Banner 1: Ada Setiap Saat #GakPakeLama -->
-                        <div onclick="openBooking('Ojek Motor')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-[#00880F] via-[#00AA13] to-emerald-50 border border-emerald-100 shadow-sm relative overflow-hidden cursor-pointer flex items-center">
+                        <div id="home-bottom-banner-1" onclick="openBooking('Ojek Motor')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-[#00880F] via-[#00AA13] to-emerald-50 border border-emerald-100 shadow-sm relative overflow-hidden cursor-pointer flex items-center">
                             <!-- Left Green Panel -->
                             <div class="w-[54%] h-full bg-[#00AA13] p-4 flex flex-col justify-center relative z-10" style="clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);">
                                 <span class="inline-block w-fit bg-white text-slate-900 text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-sm">Ada Setiap Saat</span>
@@ -687,9 +691,10 @@
                             <h2 class="font-extrabold text-sm text-slate-800">Banner Promo</h2>
                             <p class="text-[11px] text-slate-500">Poster utama di halaman paling atas.</p>
                         </div>
-                        <button onclick="showToast('Membuka editor Banner Promo...', 'info')" class="bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
-                            Kelola Banner
-                        </button>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Utama
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top', event)">
+                        </label>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
                             Banner utama sedang aktif dan tampil di halaman Beranda.
                         </div>
@@ -701,9 +706,10 @@
                             <h2 class="font-extrabold text-sm text-slate-800">Banner Promo 2 (Bawah)</h2>
                             <p class="text-[11px] text-slate-500">Banner panjang di bawah menu layanan.</p>
                         </div>
-                        <button onclick="showToast('Membuka editor Banner Promo 2...', 'info')" class="bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95">
-                            Kelola Banner 2
-                        </button>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Bawah
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom', event)">
+                        </label>
                         <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
                             Banner 2 ditampilkan di bawah grid menu layanan dengan efek geser horizontal (carousel).
                         </div>
@@ -1061,13 +1067,22 @@
                     </div>
 
                     <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-between mb-2">
                             <h2 class="font-extrabold text-sm text-slate-900">Preview Peta</h2>
-                            <button onclick="toggleGmapsPreview()" class="text-[11px] font-bold text-[#00AA13] hover:underline">Muat Peta</button>
+                            <button type="button" onclick="reloadMapIframe('admin-gmaps-iframe', 'Surabaya')" class="text-[11px] font-bold text-[#00AA13] hover:underline">Muat Ulang</button>
                         </div>
-                        <div id="admin-gmaps-preview-box" class="w-full h-44 rounded-2xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center text-slate-400 gap-1.5">
-                            <i class="fa-solid fa-map-location-dot text-3xl text-slate-300"></i>
-                            <p class="text-[11px] font-semibold">Tekan "Muat Peta" untuk melihat preview</p>
+                        <div class="relative w-full h-44 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <iframe
+                                id="admin-gmaps-iframe"
+                                class="absolute inset-0 w-full h-full border-0"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                            <div class="absolute top-2 right-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10 pointer-events-none">
+                                <i class="fa-solid fa-location-dot"></i> Google Maps
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1105,23 +1120,24 @@
                             </button>
                         </div>
 
-                        <!-- Interactive SVG Map -->
-                        <div class="relative w-full h-60 rounded-2xl overflow-hidden border border-slate-200 bg-[#e8f0fe]">
-                            <svg viewBox="0 0 360 240" class="w-full h-full">
-                                <!-- Background Grid / City Blocks -->
-                                <rect width="360" height="240" fill="#eef4ee"/>
-                                <path d="M0 60 L360 60 M0 120 L360 120 M0 180 L360 180 M90 0 L90 240 M180 0 L180 240 M270 0 L270 240" stroke="#ffffff" stroke-width="6"/>
-                                <path d="M0 60 L360 60 M0 120 L360 120 M0 180 L360 180 M90 0 L90 240 M180 0 L180 240 M270 0 L270 240" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
-                                <!-- Water / Park Decor -->
-                                <rect x="18" y="16" width="56" height="32" rx="8" fill="#bbf7d0"/>
-                                <rect x="286" y="132" width="56" height="36" rx="8" fill="#bfdbfe"/>
-                                <!-- Dynamic Pins Container -->
-                                <g id="admin-map-pins"></g>
-                            </svg>
-                            <div class="absolute bottom-2 left-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[9px] font-bold flex items-center gap-2.5">
-                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-red-500 inline-block"></span> Online</span>
-                                <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span> Offline</span>
+                        <!-- Google Maps (sama seperti halaman utama) -->
+                        <div class="relative w-full h-60 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <iframe
+                                id="admin-driver-map-iframe"
+                                class="absolute inset-0 w-full h-full border-0"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=-7.257472,112.752088&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                            <div class="absolute top-2 right-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10 pointer-events-none">
+                                <i class="fa-solid fa-location-dot"></i> Google Maps
                             </div>
+                        </div>
+                        <div class="flex items-center gap-3 text-[10px] font-bold text-slate-500 px-1">
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00AA13] inline-block"></span> Driver Online</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-400 inline-block"></span> Driver Offline</span>
+                            <span class="ml-auto text-red-600 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> Google Maps</span>
                         </div>
 
                         <!-- Search Driver -->
@@ -1149,9 +1165,15 @@
                                 <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Formulir pendaftaran &amp; PIN driver Gonce</p>
                             </div>
                         </div>
-                        <button onclick="switchPage('home')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
-                            Kembali
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openNotifPanel('driver')" class="relative w-9 h-9 bg-white rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Notifikasi Driver">
+                                <i class="fa-solid fa-bell text-[#00AA13] text-sm"></i>
+                                <span class="notif-badge-driver-extra absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none hidden">0</span>
+                            </button>
+                            <button onclick="switchPage('home')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
+                                Kembali
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1214,7 +1236,271 @@
                 </div>
             </section>
 
+            <!-- ==================== PAGE: MITRA DRIVER DASHBOARD (SETELAH LOGIN) ==================== -->
+            <section id="page-mitra-driver-dashboard" class="page-section hidden bg-slate-50 pb-10">
+                <div class="px-5 pt-6 space-y-4">
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="w-9"></div>
+                        <h1 class="text-xl font-extrabold text-slate-800 text-center">Panel Mitra Driver</h1>
+                        <button type="button" onclick="openNotifPanel('driver')" class="relative w-9 h-9 bg-white border border-slate-200 rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Notifikasi Driver">
+                            <i class="fa-solid fa-bell text-[#00AA13] text-sm"></i>
+                            <span id="notif-badge-driver" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none hidden">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Kartu Profil Driver (gaya Profil Saya) -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 flex items-center justify-center text-3xl shrink-0">
+                            🛵
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 id="drv-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Dadang Hermawan</h2>
+                                <span id="drv-dash-badge" class="shrink-0 inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> OFFLINE
+                                </span>
+                            </div>
+                            <p id="drv-dash-phone" class="text-xs text-slate-500 mt-0.5">+62 812-0000-0004</p>
+                            <p id="drv-dash-meta" class="text-[11px] text-slate-400 mt-1 leading-snug">
+                                GNC-000004 · Motor (Ride &amp; Gonsen) · Bojonegoro Kecamatan Balen
+                            </p>
+                            <span class="inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-id-badge"></i> Mitra Driver
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Menu / Info kartu -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-100 overflow-hidden">
+                        <div class="w-full p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-wallet text-emerald-600 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Saldo Driver</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="drv-dash-saldo" class="text-sm font-bold text-emerald-600">Rp 0</span>
+                                <p class="text-[10px] text-slate-400 font-medium">Dikelola Admin GONCE</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-clipboard-list text-sky-500 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Status Order</span>
+                            </div>
+                            <span id="drv-dash-order-status" class="text-sm font-bold text-slate-400">Nonaktif</span>
+                        </div>
+
+                        <div class="p-4 space-y-2.5">
+                            <p class="text-sm font-semibold text-slate-700">Status Ketersediaan</p>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="drv-btn-online" onclick="setDriverOnlineStatus(true)" class="py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]">
+                                    Online
+                                </button>
+                                <button type="button" id="drv-btn-offline" onclick="setDriverOnlineStatus(false)" class="py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]">
+                                    Offline
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lokasi GPS + Maps -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-red-500"></i>
+                                <h3 class="font-extrabold text-sm text-slate-900">Lokasi GPS</h3>
+                            </div>
+                            <button type="button" onclick="refreshDriverGPS()" class="bg-emerald-50 hover:bg-emerald-100 text-[#00AA13] text-[11px] font-extrabold px-3 py-1.5 rounded-full transition active:scale-95">
+                                Perbarui GPS
+                            </button>
+                        </div>
+                        <div id="drv-dash-map" class="relative w-full h-44 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <iframe id="drv-dash-map-iframe" title="Peta lokasi driver" class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-7.158385,111.881596&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                            <div class="absolute top-2 right-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10 pointer-events-none">
+                                <i class="fa-solid fa-location-dot"></i> Google Maps
+                            </div>
+                        </div>
+                        <p id="drv-dash-gps-text" class="text-[11px] text-slate-400 leading-relaxed">
+                            Lokasi tersimpan Driver: -7.158385, 111.881596. Titik GPS dibagikan ke Admin (Status OFFLINE).
+                        </p>
+                    </div>
+
+
+                    <!-- Order Masuk untuk Driver -->
+                    <div id="drv-incoming-order" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-emerald-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-[#00AA13] animate-pulse"></span> Order Masuk
+                            </h3>
+                            <span id="drv-order-id" class="text-[10px] font-bold text-slate-400">ORD-0000</span>
+                        </div>
+                        <div class="bg-emerald-50 rounded-xl p-3 space-y-1.5 text-[11px]">
+                            <p><span class="font-bold text-slate-600">Layanan:</span> <span id="drv-order-service" class="font-extrabold text-[#00AA13]">Gonride</span></p>
+                            <p><span class="font-bold text-slate-600">Jemput:</span> <span id="drv-order-pickup">-</span></p>
+                            <p><span class="font-bold text-slate-600">Tujuan:</span> <span id="drv-order-dest">-</span></p>
+                            <p><span class="font-bold text-slate-600">Tarif:</span> <span id="drv-order-price" class="font-extrabold text-[#00AA13]">Rp 0</span></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="driverAcceptOrder()" class="py-2.5 rounded-xl bg-[#00AA13] text-white font-extrabold text-xs">Terima</button>
+                            <button type="button" onclick="driverRejectOrder()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 font-extrabold text-xs">Tolak</button>
+                        </div>
+                    </div>
+
+                    <!-- Perbaharui & Keluar -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-100 overflow-hidden">
+                        <button type="button" onclick="openDriverUpdateModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-rotate text-emerald-600 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Perbaharui</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                        </button>
+                        <button type="button" onclick="logoutMitraDriver()" class="w-full p-4 flex items-center justify-between hover:bg-red-50 transition text-red-600">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-right-from-bracket w-5"></i>
+                                <span class="text-sm font-semibold">Keluar</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-[11px] text-slate-400 pb-2">Gonce App v2.1 • Panel Mitra Driver</p>
+                </div>
+            </section>
+
             <!-- ==================== PAGE 15: DAFTAR MITRA FOOD ==================== -->
+            <!-- ==================== PAGE: MITRA FOOD DASHBOARD (SETELAH LOGIN) ==================== -->
+            <section id="page-mitra-food-dashboard" class="page-section hidden bg-slate-50 pb-10">
+                <div class="px-5 pt-6 space-y-4">
+                    <div class="flex items-center justify-between pt-1">
+                        <div class="w-9"></div>
+                        <h1 class="text-xl font-extrabold text-slate-800 text-center">Panel Mitra Food</h1>
+                        <button type="button" onclick="openNotifPanel('food')" class="relative w-9 h-9 bg-white border border-slate-200 rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Notifikasi Food">
+                            <i class="fa-solid fa-bell text-red-500 text-sm"></i>
+                            <span id="notif-badge-food-dash" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none hidden">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Kartu Profil Toko -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
+                        <div id="food-dash-logo" class="w-16 h-16 rounded-full bg-red-50 border-2 border-red-400 flex items-center justify-center text-3xl shrink-0">
+                            🍔
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-2">
+                                <h2 id="food-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Kedai Mbak Yanti</h2>
+                                <span id="food-dash-badge" class="shrink-0 inline-flex items-center gap-1 bg-emerald-50 text-[#00AA13] text-[10px] font-bold px-2.5 py-1 rounded-full">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> BUKA
+                                </span>
+                            </div>
+                            <p id="food-dash-phone" class="text-xs text-slate-500 mt-0.5">+62 812-3456-7890</p>
+                            <p id="food-dash-meta" class="text-[11px] text-slate-400 mt-1 leading-snug">Makanan Berat · Jl. Basuki Rahmat, Surabaya</p>
+                            <span class="inline-flex items-center gap-1 mt-1.5 bg-red-50 text-red-600 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                                <i class="fa-solid fa-store"></i> Mitra Food
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Info kartu -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-100 overflow-hidden">
+                        <div class="w-full p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-wallet text-emerald-600 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Saldo Toko</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="food-dash-saldo" class="text-sm font-bold text-emerald-600">Rp 0</span>
+                                <p class="text-[10px] text-slate-400 font-medium">Dikelola Admin GONCE</p>
+                            </div>
+                        </div>
+                        <div class="w-full p-4 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-receipt text-orange-500 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Pesanan Hari Ini</span>
+                            </div>
+                            <span id="food-dash-order-count" class="text-sm font-bold text-slate-700">0</span>
+                        </div>
+                        <div class="p-4 space-y-2.5">
+                            <p class="text-sm font-semibold text-slate-700">Status Toko</p>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="food-btn-open" onclick="setFoodStoreStatus(true)" class="py-2.5 rounded-xl bg-[#00AA13] text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]">
+                                    Buka
+                                </button>
+                                <button type="button" id="food-btn-close" onclick="setFoodStoreStatus(false)" class="py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]">
+                                    Tutup
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pesanan masuk -->
+                    <div id="food-incoming-order" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-red-200 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Pesanan Masuk
+                            </h3>
+                            <span id="food-order-id" class="text-[10px] font-bold text-slate-400">FOOD-0000</span>
+                        </div>
+                        <div class="bg-red-50 rounded-xl p-3 space-y-1.5 text-[11px]">
+                            <p><span class="font-bold text-slate-600">Pelanggan:</span> <span id="food-order-customer">-</span></p>
+                            <p><span class="font-bold text-slate-600">Pesanan:</span> <span id="food-order-note">-</span></p>
+                            <p><span class="font-bold text-slate-600">Alamat:</span> <span id="food-order-addr">-</span></p>
+                            <p><span class="font-bold text-slate-600">Ongkir:</span> <span id="food-order-price" class="font-extrabold text-[#00AA13]">Rp 0</span></p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="foodAcceptOrder()" class="py-2.5 rounded-xl bg-[#00AA13] text-white font-extrabold text-xs">Proses</button>
+                            <button type="button" onclick="foodRejectOrder()" class="py-2.5 rounded-xl bg-slate-100 text-slate-600 font-extrabold text-xs">Tolak</button>
+                        </div>
+                    </div>
+
+                    <!-- Maps lokasi toko -->
+                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-location-dot text-red-500"></i>
+                                <h3 class="font-extrabold text-sm text-slate-900">Lokasi Toko</h3>
+                            </div>
+                            <button type="button" onclick="refreshFoodStoreGPS()" class="bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-extrabold px-3 py-1.5 rounded-full transition">
+                                Perbarui GPS
+                            </button>
+                        </div>
+                        <div class="relative w-full h-44 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <iframe id="food-dash-map-iframe" class="absolute inset-0 w-full h-full border-0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-7.257472,112.752088&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+                            <div class="absolute top-2 right-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10 pointer-events-none">
+                                <i class="fa-solid fa-location-dot"></i> Google Maps
+                            </div>
+                        </div>
+                        <p id="food-dash-gps-text" class="text-[11px] text-slate-400 leading-relaxed">Lokasi toko: -7.257472, 112.752088</p>
+                    </div>
+
+                    <!-- Menu aksi -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-100 overflow-hidden">
+                        <button type="button" onclick="openFoodUpdateModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-rotate text-red-500 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Perbaharui Data Toko</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                        </button>
+                        <button type="button" onclick="switchPage('gonfood')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-store text-orange-500 w-5"></i>
+                                <span class="text-sm font-semibold text-slate-700">Lihat di Katalog Gonfood</span>
+                            </div>
+                            <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
+                        </button>
+                        <button type="button" onclick="logoutMitraFood()" class="w-full p-4 flex items-center justify-between hover:bg-red-50 transition text-red-600">
+                            <div class="flex items-center gap-3">
+                                <i class="fa-solid fa-right-from-bracket w-5"></i>
+                                <span class="text-sm font-semibold">Keluar</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <p class="text-center text-[11px] text-slate-400 pb-2">Gonce App v2.1 • Panel Mitra Food</p>
+                </div>
+            </section>
+
             <section id="page-mitra-food" class="page-section hidden bg-slate-50 pb-10 space-y-4">
                 <div class="home-hero-bg px-4 pt-5 pb-4">
                     <div class="flex items-center justify-between gap-2">
@@ -1227,9 +1513,15 @@
                                 <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Formulir pendaftaran &amp; PIN toko Gonce</p>
                             </div>
                         </div>
-                        <button onclick="switchPage('home')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
-                            Kembali
-                        </button>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openNotifPanel('food')" class="relative w-9 h-9 bg-white rounded-full shadow-sm flex items-center justify-center transition active:scale-95" aria-label="Notifikasi Mitra Food">
+                                <i class="fa-solid fa-bell text-red-500 text-sm"></i>
+                                <span id="notif-badge-food" class="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center leading-none hidden">0</span>
+                            </button>
+                            <button onclick="switchPage('home')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
+                                Kembali
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -1817,7 +2109,7 @@
                     loading="lazy"
                     allowfullscreen
                     referrerpolicy="no-referrer-when-downgrade"
-                    src="https://maps.google.com/maps?q=Stasiun+Gubeng+Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                    src="https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed">
                 </iframe>
 
                 <!-- Floating Map Legend -->
@@ -2059,12 +2351,20 @@
                         <label class="font-bold text-slate-700">Lokasi toko pada peta</label>
                         <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-2 bg-white">
                             <i class="fa-solid fa-magnifying-glass text-[#00AA13] text-xs"></i>
-                            <input id="edit-store-map-search" type="text" placeholder="Cari alamat toko..." class="w-full outline-none text-xs text-slate-700">
+                            <input id="edit-store-map-search" type="text" placeholder="Cari alamat toko..." oninput="if(this.value.length>2)reloadMapIframe('edit-store-map-iframe', this.value+' Surabaya', 14)" class="w-full outline-none text-xs text-slate-700">
                         </div>
-                        <div onclick="useStoreGPS()" class="h-32 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex flex-col items-center justify-center text-[#00AA13] cursor-pointer hover:bg-emerald-100/60 transition">
-                            <i class="fa-solid fa-location-dot text-2xl mb-1 text-red-500"></i>
-                            <p class="text-[11px] font-bold text-slate-600">Area Peta Lokasi Toko</p>
-                            <p class="text-[10px] text-slate-400">Ketuk untuk memperbarui titik koordinat</p>
+                        <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <iframe
+                                id="edit-store-map-iframe"
+                                class="absolute inset-0 w-full h-full border-0"
+                                loading="lazy"
+                                allowfullscreen
+                                referrerpolicy="no-referrer-when-downgrade"
+                                src="https://maps.google.com/maps?q=-7.257472,112.752088&t=&z=14&ie=UTF8&iwloc=&output=embed">
+                            </iframe>
+                            <div class="absolute top-2 right-2 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10 pointer-events-none">
+                                <i class="fa-solid fa-location-dot"></i> Google Maps
+                            </div>
                         </div>
                         <p class="text-[10px] text-slate-400 leading-snug">
                             <b>Pencarian lokasi Google Maps:</b> Ketuk peta untuk menandai lokasi toko. Admin juga bisa memasukkan koordinat manual.
@@ -2139,6 +2439,28 @@
             </div>
         </div>
 
+
+        <!-- ==================== MODAL: NOTIFIKASI ==================== -->
+        <div id="notif-panel" class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm z-[90] hidden flex-col justify-end">
+            <div class="bg-white rounded-t-3xl w-full max-h-[78%] flex flex-col shadow-2xl overflow-hidden">
+                <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between shrink-0">
+                    <div>
+                        <h3 id="notif-panel-title" class="font-extrabold text-base text-slate-900">Notifikasi</h3>
+                        <p id="notif-panel-sub" class="text-[11px] text-slate-400">Pemberitahuan terbaru</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="markAllNotifRead()" class="text-[11px] font-bold text-[#00AA13] px-2 py-1 rounded-lg hover:bg-emerald-50">Tandai dibaca</button>
+                        <button type="button" onclick="closeNotifPanel()" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center text-slate-600">
+                            <i class="fa-solid fa-xmark text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="notif-list" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-2.5">
+                    <!-- diisi JS -->
+                </div>
+            </div>
+        </div>
+
         <!-- ==================== MODAL: PILIHAN MITRA ==================== -->
         <div id="mitra-choice-modal" onclick="if(event.target===this)closeMitraChoiceModal()" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-[120] hidden items-center justify-center p-5" style="display: none;">
             <div class="bg-white rounded-3xl p-5 w-full max-w-[380px] space-y-4 shadow-2xl border border-slate-100">
@@ -2182,7 +2504,7 @@
                         <button id="mitra-login-submit-btn" type="submit" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-xl shadow-md transition active:scale-95">
                             Masuk sebagai Mitra Driver
                         </button>
-                        <p class="text-[10px] text-slate-400 text-center">PIN default demo: <b>123456</b></p>
+                        <p class="text-[10px] text-slate-400 text-center">PIN default demo: <b>123456</b><br>Driver: 081234567890 · Food: 081234567891</p>
                     </form>
                 </div>
 
@@ -2518,6 +2840,8 @@
             if (pageId === 'admin-riwayat') renderAdminRiwayatPage();
             if (pageId === 'nearby') renderNearbyStores();
             if (pageId === 'gonfood') renderGonfoodStores();
+            if (pageId === 'mitra-driver-dashboard') renderMitraDriverDashboard();
+            if (pageId === 'mitra-food-dashboard') renderMitraFoodDashboard();
         }
 
         // ==================== MANAJEMEN PENGGUNA (ADMIN) ====================
@@ -3153,10 +3477,21 @@
         }
 
         function renderAdminDriverMap() {
-            const pinsEl = document.getElementById('admin-map-pins');
+            const pinsEl = document.getElementById('admin-map-pins'); // optional legacy SVG
+            const adminMapIframe = document.getElementById('admin-driver-map-iframe');
+            // Sinkronkan peta Google Maps ke area driver online pertama
+            if (adminMapIframe) {
+                const online = (adminDrivers || []).filter(d => d.online);
+                if (online.length && online[0].lat && online[0].lng) {
+                    adminMapIframe.src = `https://maps.google.com/maps?q=${online[0].lat},${online[0].lng}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+                } else {
+                    adminMapIframe.src = 'https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed';
+                }
+            }
+
             const listEl = document.getElementById('admin-driver-list');
             const summaryEl = document.getElementById('admin-map-summary');
-            if (!pinsEl || !listEl) return;
+            if (!listEl) return;
 
             const query = (document.getElementById('admin-driver-search')?.value || '').toLowerCase();
             const filtered = adminDrivers
@@ -3173,17 +3508,19 @@
                 summaryEl.textContent = `${onlineCount} Driver Online di urutan teratas • ${offlineCount} Driver Offline`;
             }
 
-            // Render Pins on SVG Map
-            pinsEl.innerHTML = '';
-            filtered.forEach(d => {
-                const pinColor = d.online ? '#ea4335' : '#94a3b8';
-                pinsEl.innerHTML += `
-                    <g transform="translate(${d.x}, ${d.y})" class="cursor-pointer" onclick="showToast('${d.name} (${d.online ? 'Online' : 'Offline'}) • ${d.area}', 'info')">
-                        <circle r="10" fill="${pinColor}" opacity="0.2"/>
-                        <circle r="6.5" fill="${pinColor}" stroke="#ffffff" stroke-width="2"/>
-                        <text y="-10" text-anchor="middle" fill="#1e293b" font-size="8.5" font-weight="800">${d.name.split(' ')[0]}</text>
-                    </g>`;
-            });
+            // Legacy SVG pins (opsional, jika masih ada di DOM)
+            if (pinsEl) {
+                pinsEl.innerHTML = '';
+                filtered.forEach(d => {
+                    const pinColor = d.online ? '#ea4335' : '#94a3b8';
+                    pinsEl.innerHTML += `
+                        <g transform="translate(${d.x}, ${d.y})" class="cursor-pointer" onclick="showToast('${d.name} (${d.online ? 'Online' : 'Offline'}) • ${d.area}', 'info')">
+                            <circle r="10" fill="${pinColor}" opacity="0.2"/>
+                            <circle r="6.5" fill="${pinColor}" stroke="#ffffff" stroke-width="2"/>
+                            <text y="-10" text-anchor="middle" fill="#1e293b" font-size="8.5" font-weight="800">${d.name.split(' ')[0]}</text>
+                        </g>`;
+                });
+            }
 
             // Render Driver Cards List
             listEl.innerHTML = '';
@@ -3318,26 +3655,32 @@
         }
 
         function addNewMitraStore() {
-            const newId = Date.now();
-            const newName = 'Warung Baru #' + (mitraStores.length + 1);
-            mitraStores.unshift({
-                id: newId,
-                name: newName,
-                category: 'Makanan & Minuman',
-                active: true,
-                color: 'bg-[#00AA13]'
+            isAddingStore = true;
+            editingStoreId = null;
+            const title = document.getElementById('edit-store-modal-title');
+            if (title) title.textContent = 'Tambah Toko Baru';
+            const saveBtn = document.getElementById('edit-store-save-btn') || document.querySelector('#edit-store-modal button[onclick="saveEditStore()"]');
+            if (saveBtn) saveBtn.textContent = 'Simpan Toko';
+            ['edit-store-name','edit-store-wa','edit-store-address','edit-store-desc'].forEach(id => {
+                const el = document.getElementById(id); if (el) el.value = '';
             });
-            gonfoodStoresData.unshift({
-                id: newId,
-                name: newName,
-                icon: 'fa-store',
-                bg: 'bg-emerald-50',
-                color: 'text-[#00AA13]'
-            });
-            renderAdminStores();
-            renderGonfoodStores();
-            showToast('Toko mitra baru ditambahkan & tampil di Gonfood!', 'success');
+            const feat = document.getElementById('edit-store-featured'); if (feat) feat.checked = false;
+            const off = document.getElementById('edit-store-manual-off'); if (off) off.checked = false;
+            if (typeof renderStoreHoursInputs === 'function') renderStoreHoursInputs();
+            const modal = document.getElementById('edit-store-modal');
+            if (modal) { modal.classList.remove('hidden'); modal.classList.add('flex'); }
+            else {
+                // fallback cepat jika modal tidak ada
+                const newId = Date.now();
+                const newName = 'Toko Baru #' + (mitraStores.length + 1);
+                mitraStores.unshift({ id: newId, name: newName, category: 'Mitra Food', active: true, color: 'bg-[#00AA13]' });
+                gonfoodStoresData.unshift({ id: newId, name: newName, icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]' });
+                renderAdminStores(); renderGonfoodStores();
+                showToast('Toko mitra baru ditambahkan!', 'success');
+            }
         }
+        let isAddingStore = false;
+
 
         // ==================== EDIT TOKO MODAL LOGIC ====================
         let editingStoreId = null;
@@ -3409,9 +3752,14 @@
         }
 
         function useStoreGPS() {
-            document.getElementById('edit-store-lat').value = '-7.257472';
-            document.getElementById('edit-store-lng').value = '112.752088';
-            showToast('Koordinat GPS lokasi toko diperbarui!', 'success');
+            const lat = '-7.257472';
+            const lng = '112.752088';
+            const latEl = document.getElementById('edit-store-lat');
+            const lngEl = document.getElementById('edit-store-lng');
+            if (latEl) latEl.value = lat;
+            if (lngEl) lngEl.value = lng;
+            setMapByCoords('edit-store-map-iframe', lat, lng, 15);
+            showToast('Koordinat GPS lokasi toko diperbarui di Google Maps!', 'success');
         }
 
         function previewEditStoreLogo(event) {
@@ -3451,6 +3799,36 @@
         }
 
         function saveEditStore() {
+            if (isAddingStore) {
+                const name = (document.getElementById('edit-store-name')?.value || '').trim();
+                if (!name) { showToast('Nama toko wajib diisi!', 'error'); return; }
+                const newId = Date.now();
+                const active = !(document.getElementById('edit-store-manual-off')?.checked);
+                const featured = !!document.getElementById('edit-store-featured')?.checked;
+                const store = {
+                    id: newId,
+                    name,
+                    wa: (document.getElementById('edit-store-wa')?.value || '').trim(),
+                    address: (document.getElementById('edit-store-address')?.value || '').trim(),
+                    desc: (document.getElementById('edit-store-desc')?.value || '').trim(),
+                    category: 'Mitra Food',
+                    active,
+                    featured,
+                    color: 'bg-red-600'
+                };
+                if (featured) mitraStores.unshift(store); else mitraStores.push(store);
+                if (active) {
+                    const food = { id: newId, name, icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]' };
+                    if (featured) gonfoodStoresData.unshift(food); else gonfoodStoresData.push(food);
+                }
+                renderAdminStores(); renderGonfoodStores();
+                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+                isAddingStore = false;
+                closeEditStoreModal();
+                showToast(`Toko "${name}" ditambahkan & tampil di Gonfood!`, 'success');
+                return;
+            }
+
             const store = mitraStores.find(s => s.id === editingStoreId);
             if (!store) return;
             const oldName = store.name;
@@ -3509,21 +3887,78 @@
             if (!grid) return;
             grid.innerHTML = '';
             adminServiceIconsData.forEach(item => {
+                const preview = item.customImage
+                    ? `<img src="${item.customImage}" class="w-full h-full object-cover rounded-xl">`
+                    : `<i class="fa-solid ${item.icon} text-lg"></i>`;
                 grid.innerHTML += `
                     <div class="border border-slate-200/80 rounded-2xl p-1.5 flex flex-col items-center gap-1.5 bg-slate-50/40">
-                        <div class="w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center ${item.color} shadow-sm">
-                            <i class="fa-solid ${item.icon} text-lg"></i>
+                        <div id="admin-icon-preview-${item.id}" class="w-11 h-11 rounded-xl ${item.bg} flex items-center justify-center ${item.color} shadow-sm overflow-hidden">
+                            ${preview}
                         </div>
                         <p class="text-[9px] font-extrabold text-slate-700 text-center truncate w-full">${item.id}. ${item.name}</p>
-                        <button onclick="showToast('Pilih gambar untuk ikon ${item.name}', 'info')" class="w-full py-1 bg-white border border-slate-200 rounded-md text-[8px] font-bold text-slate-700 hover:bg-slate-100">
+                        <label class="w-full py-1 bg-white border border-slate-200 rounded-md text-[8px] font-bold text-slate-700 hover:bg-slate-100 text-center cursor-pointer">
                             Pilih File
-                        </button>
-                        <button onclick="showToast('Ikon ${item.name} direset ke bawaan', 'info')" class="w-full py-1 bg-emerald-50 rounded-md text-[8px] font-bold text-[#00AA13] hover:bg-red-50 hover:text-red-600">
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeServiceIcon(${item.id}, event)">
+                        </label>
+                        <button type="button" onclick="resetHomeServiceIcon(${item.id})" class="w-full py-1 bg-emerald-50 rounded-md text-[8px] font-bold text-[#00AA13] hover:bg-red-50 hover:text-red-600">
                             Reset
                         </button>
                     </div>`;
             });
         }
+
+        function applyHomeServiceIcon(id, event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const item = adminServiceIconsData.find(x => x.id === id);
+                if (item) item.customImage = e.target.result;
+                const homeBox = document.getElementById('home-icon-' + id);
+                if (homeBox) {
+                    homeBox.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover">`;
+                }
+                const adminPrev = document.getElementById('admin-icon-preview-' + id);
+                if (adminPrev) adminPrev.innerHTML = `<img src="${e.target.result}" class="w-full h-full object-cover rounded-xl">`;
+                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+                showToast(`Ikon ${item ? item.name : id} berhasil diganti & tampil di Beranda!`, 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        
+        function applyHomeBanner(which, event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                const id = which === 'top' ? 'home-top-banner-1' : 'home-bottom-banner-1';
+                const el = document.getElementById(id);
+                if (el) {
+                    el.style.backgroundImage = `url('${e.target.result}')`;
+                    el.style.backgroundSize = 'cover';
+                    el.style.backgroundPosition = 'center';
+                    // keep content readable with slight overlay
+                    el.classList.add('relative');
+                }
+                showToast(which === 'top' ? 'Banner utama Beranda diperbarui!' : 'Banner bawah Beranda diperbarui!', 'success');
+                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetHomeServiceIcon(id) {
+            const item = adminServiceIconsData.find(x => x.id === id);
+            if (item) item.customImage = null;
+            const homeBox = document.getElementById('home-icon-' + id);
+            if (homeBox && item) {
+                homeBox.innerHTML = `<i class="fa-solid ${item.icon} text-2xl transition"></i>`;
+            }
+            renderAdminServiceIcons();
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            showToast(`Ikon ${item ? item.name : id} direset ke bawaan`, 'info');
+        }
+
 
         function previewAdminMainLogo(event) {
             const file = event.target.files?.[0];
@@ -4181,6 +4616,26 @@
         }
 
         // ==================== REAL-TIME SIMULATION ====================
+
+        // ==================== GOOGLE MAPS HELPERS (SERAGAM) ====================
+        function buildGmapsEmbedUrl(query, zoom = 14) {
+            const q = encodeURIComponent(String(query || 'Surabaya'));
+            return `https://maps.google.com/maps?q=${q}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+        }
+
+        function reloadMapIframe(iframeId, query, zoom = 14) {
+            const iframe = document.getElementById(iframeId);
+            if (!iframe) return;
+            iframe.src = buildGmapsEmbedUrl(query, zoom);
+            showToast('Peta Google Maps dimuat ulang', 'success');
+        }
+
+        function setMapByCoords(iframeId, lat, lng, zoom = 15) {
+            const iframe = document.getElementById(iframeId);
+            if (!iframe) return;
+            iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&t=&z=${zoom}&ie=UTF8&iwloc=&output=embed`;
+        }
+
         function startOrderSimulation() {
             const pName = document.getElementById('select-pickup').value.trim();
             const dName = document.getElementById('select-dest').value.trim();
@@ -4207,7 +4662,26 @@
                 updateWalletUI();
             }
 
-            const driver = state.selectedService === 'Mobil' ? drivers[2] : drivers[Math.floor(Math.random() * 2)];
+            // Pilih driver ONLINE dari adminDrivers (prioritas), fallback ke array drivers
+            let driverObj = null;
+            const onlinePool = (typeof adminDrivers !== 'undefined' ? adminDrivers : []).filter(d => d.online);
+            if (state.selectedService === 'Mobil') {
+                const car = onlinePool.find(d => /avanza|calya|mobil|innova/i.test(d.plate || '')) || onlinePool[0];
+                driverObj = car || drivers[2] || drivers[0];
+            } else {
+                driverObj = onlinePool[Math.floor(Math.random() * Math.max(onlinePool.length, 1))] || drivers[Math.floor(Math.random() * drivers.length)];
+            }
+            if (!driverObj) {
+                showToast('Tidak ada driver online saat ini. Coba lagi nanti.', 'error');
+                return;
+            }
+            const driver = {
+                name: driverObj.name,
+                plate: driverObj.plate || 'L 0000 XX',
+                rating: driverObj.rating || 4.9,
+                seed: driverObj.seed || encodeURIComponent(driverObj.name.replace(/\s+/g, ''))
+            };
+
             state.activeOrder = {
                 id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
                 service: state.selectedService,
@@ -4220,6 +4694,12 @@
                 status: 'active'
             };
 
+            // Kirim order ke panel Mitra Driver jika sedang login & online
+            if (typeof currentMitraDriver !== 'undefined' && currentMitraDriver && currentMitraDriver.online) {
+                currentMitraDriver.incomingOrder = { ...state.activeOrder };
+                pushOrderToDriverDashboard(state.activeOrder);
+            }
+
             document.getElementById('state-searching').classList.remove('hidden');
             document.getElementById('state-active-trip').classList.add('hidden');
             document.getElementById('state-completed').classList.add('hidden');
@@ -4227,6 +4707,9 @@
             tracking.classList.remove('hidden');
             tracking.classList.add('flex');
             document.getElementById('home-active-order-card').classList.remove('hidden');
+            pushNotification('user', 'Pesanan dibuat', `Pesanan ${state.activeOrder.service} sedang mencari driver.`, 'fa-route', 'text-[#00AA13]');
+            pushNotification('driver', 'Order baru!', `${state.activeOrder.service}: ${pName} → ${dName}`, 'fa-motorcycle', 'text-[#00AA13]');
+
 
             document.getElementById('driver-name').textContent = driver.name;
             document.getElementById('driver-plate').textContent = driver.plate;
@@ -4262,9 +4745,42 @@
                 document.getElementById('state-active-trip').classList.add('hidden');
                 document.getElementById('state-completed').classList.remove('hidden');
                 document.getElementById('home-active-order-card').classList.add('hidden');
+                const inc = document.getElementById('drv-incoming-order');
+                if (inc) inc.classList.add('hidden');
+                if (currentMitraDriver) currentMitraDriver.incomingOrder = null;
                 setRating(5);
             }, 8500));
         }
+
+        function pushOrderToDriverDashboard(order) {
+            const box = document.getElementById('drv-incoming-order');
+            if (!box) return;
+            box.classList.remove('hidden');
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('drv-order-id', order.id);
+            set('drv-order-service', order.service);
+            set('drv-order-pickup', order.pickup);
+            set('drv-order-dest', order.dest);
+            set('drv-order-price', 'Rp ' + Number(order.price || 0).toLocaleString('id-ID'));
+            if (document.getElementById('drv-dash-order-status')) {
+                document.getElementById('drv-dash-order-status').textContent = 'Ada order masuk';
+                document.getElementById('drv-dash-order-status').className = 'text-sm font-bold text-[#00AA13]';
+            }
+        }
+
+        function driverAcceptOrder() {
+            showToast('Order diterima! Menuju lokasi penumpang...', 'success');
+            const st = document.getElementById('drv-dash-order-status');
+            if (st) { st.textContent = 'Menjemput penumpang'; st.className = 'text-sm font-bold text-[#00AA13]'; }
+        }
+
+        function driverRejectOrder() {
+            const box = document.getElementById('drv-incoming-order');
+            if (box) box.classList.add('hidden');
+            if (currentMitraDriver) currentMitraDriver.incomingOrder = null;
+            showToast('Order ditolak. Sistem mencari driver lain...', 'info');
+        }
+
 
         function minimizeTracking() {
             const tracking = document.getElementById('tracking-overlay');
@@ -4426,25 +4942,322 @@
             }
         }
 
-        function submitMitraLoginForm(e) {
+        
+        // ==================== AKUN MITRA TERDAFTAR ====================
+        let registeredDrivers = [
+            { id: 1, name: 'Dadang Hermawan', code: 'GNC-000004', vehicle: 'Motor (Ride & Gonsen)', plate: 'L 0004 DH', area: 'Bojonegoro Kecamatan Balen', phone: '081234567890', pin: '123456', saldo: 0, lat: -7.158385, lng: 111.881596 },
+            { id: 2, name: 'Agus Setiawan', code: 'GNC-000001', vehicle: 'Honda Beat', plate: 'L 4829 XY', area: 'Jl. Basuki Rahmat', phone: '081298765432', pin: '123456', saldo: 185000, lat: -7.257, lng: 112.752 }
+        ];
+        let registeredFoodStores = [
+            { id: 1, name: 'Kedai Mbak Yanti', category: 'Makanan Berat', address: 'Jl. Basuki Rahmat, Surabaya', wa: '081234567891', pin: '123456', saldo: 75000, active: true, orderCount: 3, lat: -7.257472, lng: 112.752088 },
+            { id: 2, name: 'Sederhana Chicken', category: 'Ayam & Cepat Saji', address: 'Surabaya Pusat', wa: '081211112222', pin: '123456', saldo: 120000, active: true, orderCount: 1, lat: -7.26, lng: 112.75 }
+        ];
+        let currentMitraFood = null;
+
+        function renderMitraFoodDashboard() {
+            const s = currentMitraFood;
+            if (!s) return;
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('food-dash-name', s.name);
+            set('food-dash-phone', s.phoneDisplay || s.phone || '-');
+            set('food-dash-meta', `${s.category} · ${s.address}`);
+            set('food-dash-saldo', 'Rp ' + Number(s.saldo || 0).toLocaleString('id-ID'));
+            set('food-dash-order-count', String(s.orderCount || 0));
+            set('food-dash-gps-text', `Lokasi toko: ${s.lat}, ${s.lng}`);
+
+            const badge = document.getElementById('food-dash-badge');
+            const btnOpen = document.getElementById('food-btn-open');
+            const btnClose = document.getElementById('food-btn-close');
+            if (s.open) {
+                if (badge) {
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> BUKA';
+                    badge.className = 'shrink-0 inline-flex items-center gap-1 bg-emerald-50 text-[#00AA13] text-[10px] font-bold px-2.5 py-1 rounded-full';
+                }
+                if (btnOpen) btnOpen.className = 'py-2.5 rounded-xl bg-[#00AA13] text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]';
+                if (btnClose) btnClose.className = 'py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]';
+            } else {
+                if (badge) {
+                    badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> TUTUP';
+                    badge.className = 'shrink-0 inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-[10px] font-bold px-2.5 py-1 rounded-full';
+                }
+                if (btnOpen) btnOpen.className = 'py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]';
+                if (btnClose) btnClose.className = 'py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]';
+            }
+            const map = document.getElementById('food-dash-map-iframe');
+            if (map) map.src = `https://maps.google.com/maps?q=${s.lat},${s.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+            const unread = ((typeof notifStore !== 'undefined' && notifStore.food) ? notifStore.food : []).filter(n => !n.read).length;
+            const b = document.getElementById('notif-badge-food-dash');
+            if (b) {
+                if (unread > 0) { b.textContent = unread > 9 ? '9+' : String(unread); b.classList.remove('hidden'); }
+                else b.classList.add('hidden');
+            }
+        }
+
+        function setFoodStoreStatus(open) {
+            if (!currentMitraFood) return;
+            currentMitraFood.open = open;
+            const store = (typeof mitraStores !== 'undefined' ? mitraStores : []).find(s => s.name === currentMitraFood.name);
+            if (store) store.active = open;
+            if (typeof renderGonfoodStores === 'function') renderGonfoodStores();
+            if (typeof renderAdminStores === 'function') renderAdminStores();
+            renderMitraFoodDashboard();
+            showToast(open ? 'Toko dibuka — siap menerima pesanan!' : 'Toko ditutup', open ? 'success' : 'info');
+            if (typeof pushNotification === 'function') {
+                pushNotification('food', open ? 'Toko BUKA' : 'Toko TUTUP', open ? 'Pelanggan dapat memesan dari katalog.' : 'Toko tidak menerima pesanan baru.', 'fa-store', 'text-red-500');
+            }
+        }
+
+        function refreshFoodStoreGPS() {
+            if (!currentMitraFood) return;
+            currentMitraFood.lat = Number((currentMitraFood.lat + (Math.random() * 0.001 - 0.0005)).toFixed(6));
+            currentMitraFood.lng = Number((currentMitraFood.lng + (Math.random() * 0.001 - 0.0005)).toFixed(6));
+            renderMitraFoodDashboard();
+            showToast('Lokasi GPS toko diperbarui!', 'success');
+        }
+
+        function openFoodUpdateModal() {
+            if (!currentMitraFood) return;
+            const name = prompt('Nama toko:', currentMitraFood.name);
+            if (name === null) return;
+            const address = prompt('Alamat toko:', currentMitraFood.address);
+            if (address === null) return;
+            if (name.trim()) currentMitraFood.name = name.trim();
+            if (address.trim()) currentMitraFood.address = address.trim();
+            renderMitraFoodDashboard();
+            showToast('Data toko berhasil diperbarui!', 'success');
+        }
+
+        function foodAcceptOrder() {
+            showToast('Pesanan diproses! Siapkan pesanan pelanggan.', 'success');
+            if (currentMitraFood) currentMitraFood.orderCount = (currentMitraFood.orderCount || 0) + 1;
+            renderMitraFoodDashboard();
+        }
+
+        function foodRejectOrder() {
+            const box = document.getElementById('food-incoming-order');
+            if (box) box.classList.add('hidden');
+            showToast('Pesanan ditolak.', 'info');
+        }
+
+        function logoutMitraFood() {
+            currentMitraFood = null;
+            showToast('Anda keluar dari Panel Mitra Food', 'info');
+            switchPage('home');
+        }
+
+        function pushOrderToFoodDashboard(order) {
+            if (!currentMitraFood || !currentMitraFood.open) return;
+            const box = document.getElementById('food-incoming-order');
+            if (!box) return;
+            box.classList.remove('hidden');
+            const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            set('food-order-id', order.id || 'FOOD-0000');
+            set('food-order-customer', order.customer || 'Pelanggan Gonce');
+            set('food-order-note', order.note || order.pickup || '-');
+            set('food-order-addr', order.dest || '-');
+            set('food-order-price', 'Rp ' + Number(order.price || 0).toLocaleString('id-ID'));
+            if (typeof pushNotification === 'function') {
+                pushNotification('food', 'Pesanan baru!', `${order.note || 'Pesanan'} untuk ${currentMitraFood.name}`, 'fa-burger', 'text-red-500');
+            }
+        }
+
+function submitMitraLoginForm(e) {
             e.preventDefault();
             const phone = document.getElementById('mitra-login-phone').value.trim();
             const pin = document.getElementById('mitra-login-pin').value.trim();
-
-            if (pin !== mitraPins[mitraLoginRole]) {
-                showToast('PIN salah! Cek kembali 6 digit PIN Anda.', 'error');
+            if (!phone || !pin) {
+                showToast('Isi nomor WhatsApp dan PIN!', 'error');
                 return;
             }
 
-            closeMitraChoiceModal();
-            e.target.reset();
             if (mitraLoginRole === 'driver') {
-                showToast(`Login Mitra Driver berhasil (${phone})!`, 'success');
-                switchPage('mitra-driver');
+                // Cari di akun terdaftar / pending approved / demo
+                let acc = registeredDrivers.find(d => (d.phone === phone || d.phone === phone.replace(/\D/g,'')) && d.pin === pin);
+                if (!acc && pin === mitraPins.driver) {
+                    acc = registeredDrivers[0] || {
+                        name: 'Dadang Hermawan',
+                        code: 'GNC-000004',
+                        vehicle: 'Motor (Ride & Gonsen)',
+                        area: 'Bojonegoro Kecamatan Balen',
+                        phone: phone,
+                        pin: pin,
+                        saldo: 0,
+                        lat: -7.158385,
+                        lng: 111.881596
+                    };
+                }
+                if (!acc) {
+                    showToast('Nomor/PIN Driver tidak cocok. Daftar dulu atau cek PIN.', 'error');
+                    return;
+                }
+                closeMitraChoiceModal();
+                e.target.reset();
+                currentMitraDriver = {
+                    name: acc.name,
+                    code: acc.code || ('GNC-' + String(acc.id || 4).padStart(6, '0')),
+                    vehicle: acc.vehicle || acc.plate || 'Motor (Ride & Gonsen)',
+                    area: acc.area || '-',
+                    phone: phone,
+                    phoneDisplay: formatPhoneDisplay(phone),
+                    saldo: acc.saldo || acc.balance || 0,
+                    online: false,
+                    lat: acc.lat || -7.158385,
+                    lng: acc.lng || 111.881596
+                };
+                showToast(`Login Mitra Driver berhasil — ${currentMitraDriver.name}`, 'success');
+                pushNotification('driver', 'Login berhasil', `Selamat datang, ${currentMitraDriver.name}`, 'fa-motorcycle', 'text-[#00AA13]');
+                switchPage('mitra-driver-dashboard');
+                renderMitraDriverDashboard();
             } else {
-                showToast(`Login Mitra Food berhasil (${phone})!`, 'success');
-                switchPage('mitra-food');
+                let acc = registeredFoodStores.find(s => (s.wa === phone || s.phone === phone) && s.pin === pin);
+                if (!acc && pin === mitraPins.food) {
+                    // cocokkan dari mitraStores jika ada
+                    const store = (mitraStores || []).find(s => s.wa === phone) || (mitraStores || [])[0];
+                    acc = registeredFoodStores[0] || {
+                        name: store ? store.name : 'Kedai Mbak Yanti',
+                        category: store ? (store.category || 'Mitra Food') : 'Makanan Berat',
+                        address: store ? (store.address || 'Surabaya') : 'Jl. Basuki Rahmat, Surabaya',
+                        wa: phone,
+                        pin: pin,
+                        saldo: 0,
+                        active: true,
+                        lat: -7.257472,
+                        lng: 112.752088
+                    };
+                }
+                if (!acc) {
+                    showToast('Nomor/PIN Mitra Food tidak cocok. Daftar dulu atau cek PIN.', 'error');
+                    return;
+                }
+                closeMitraChoiceModal();
+                e.target.reset();
+                currentMitraFood = {
+                    name: acc.name,
+                    category: acc.category || 'Mitra Food',
+                    address: acc.address || '-',
+                    phone: phone,
+                    phoneDisplay: formatPhoneDisplay(phone),
+                    saldo: acc.saldo || 0,
+                    open: acc.active !== false,
+                    orderCount: acc.orderCount || 0,
+                    lat: acc.lat || -7.257472,
+                    lng: acc.lng || 112.752088
+                };
+                showToast(`Login Mitra Food berhasil — ${currentMitraFood.name}`, 'success');
+                pushNotification('food', 'Login berhasil', `Selamat datang, ${currentMitraFood.name}`, 'fa-store', 'text-red-500');
+                switchPage('mitra-food-dashboard');
+                renderMitraFoodDashboard();
             }
+        }
+
+        function formatPhoneDisplay(phone) {
+            if (!phone) return '-';
+            if (phone.startsWith('0')) return '+62 ' + phone.slice(1).replace(/(\d{3})(\d{4})(\d+)/, '$1-$2-$3');
+            return phone;
+        }
+
+
+        // ==================== MITRA DRIVER DASHBOARD ====================
+        let currentMitraDriver = null;
+
+        function renderMitraDriverDashboard() {
+            const d = currentMitraDriver;
+            if (!d) return;
+
+            const nameEl = document.getElementById('drv-dash-name');
+            const metaEl = document.getElementById('drv-dash-meta');
+            const phoneEl = document.getElementById('drv-dash-phone');
+            const saldoEl = document.getElementById('drv-dash-saldo');
+            const badgeEl = document.getElementById('drv-dash-badge');
+            const orderEl = document.getElementById('drv-dash-order-status');
+            const gpsText = document.getElementById('drv-dash-gps-text');
+            const btnOnline = document.getElementById('drv-btn-online');
+            const btnOffline = document.getElementById('drv-btn-offline');
+            const mapIframe = document.getElementById('drv-dash-map-iframe');
+
+            if (nameEl) nameEl.textContent = d.name;
+            if (metaEl) metaEl.innerHTML = `${d.code} · ${d.vehicle} · ${d.area}`;
+            if (phoneEl) phoneEl.textContent = d.phoneDisplay || d.phone || '+62 812-0000-0004';
+            if (saldoEl) saldoEl.textContent = 'Rp ' + (d.saldo || 0).toLocaleString('id-ID');
+
+            if (d.online) {
+                if (badgeEl) {
+                    badgeEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ONLINE';
+                    badgeEl.className = 'shrink-0 inline-flex items-center gap-1 bg-emerald-50 text-[#00AA13] text-[10px] font-bold px-2.5 py-1 rounded-full';
+                }
+                if (orderEl) { orderEl.textContent = 'Siap menerima order'; orderEl.className = 'text-sm font-bold text-[#00AA13]'; }
+                if (btnOnline) btnOnline.className = 'py-2.5 rounded-xl bg-[#00AA13] text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]';
+                if (btnOffline) btnOffline.className = 'py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]';
+            } else {
+                if (badgeEl) {
+                    badgeEl.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> OFFLINE';
+                    badgeEl.className = 'shrink-0 inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-[10px] font-bold px-2.5 py-1 rounded-full';
+                }
+                if (orderEl) { orderEl.textContent = 'Nonaktif'; orderEl.className = 'text-sm font-bold text-slate-400'; }
+                if (btnOnline) btnOnline.className = 'py-2.5 rounded-xl bg-slate-50 text-slate-600 font-extrabold text-sm border border-slate-200 transition active:scale-[0.98]';
+                if (btnOffline) btnOffline.className = 'py-2.5 rounded-xl bg-slate-900 text-white font-extrabold text-sm shadow-sm transition active:scale-[0.98]';
+            }
+
+            if (gpsText) {
+                const status = d.online ? 'ONLINE' : 'OFFLINE';
+                gpsText.textContent = `Lokasi tersimpan Driver: ${d.lat}, ${d.lng}. Titik GPS dibagikan ke Admin (Status ${status}).`;
+            }
+            if (mapIframe) {
+                mapIframe.src = `https://maps.google.com/maps?q=${d.lat},${d.lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+            }
+        }
+
+        function setDriverOnlineStatus(online) {
+            if (!currentMitraDriver) return;
+            currentMitraDriver.online = online;
+            // Sinkron ke adminDrivers jika nama sama / buat entri
+            if (typeof adminDrivers !== 'undefined') {
+                let ad = adminDrivers.find(d => d.name === currentMitraDriver.name);
+                if (!ad) {
+                    ad = {
+                        id: Date.now(),
+                        name: currentMitraDriver.name,
+                        plate: currentMitraDriver.vehicle || 'Motor',
+                        area: currentMitraDriver.area || '-',
+                        online: online,
+                        x: 180, y: 120,
+                        rating: 4.9,
+                        seed: encodeURIComponent(currentMitraDriver.name.replace(/\s+/g, '')),
+                        balance: currentMitraDriver.saldo || 0
+                    };
+                    adminDrivers.unshift(ad);
+                } else {
+                    ad.online = online;
+                }
+            }
+            renderMitraDriverDashboard();
+            showToast(online ? 'Anda sekarang ONLINE — siap menerima order!' : 'Status diubah ke OFFLINE', online ? 'success' : 'info');
+        }
+
+        function refreshDriverGPS() {
+            if (!currentMitraDriver) return;
+            currentMitraDriver.lat = Number((currentMitraDriver.lat + (Math.random() * 0.002 - 0.001)).toFixed(6));
+            currentMitraDriver.lng = Number((currentMitraDriver.lng + (Math.random() * 0.002 - 0.001)).toFixed(6));
+            renderMitraDriverDashboard();
+            showToast('Lokasi GPS driver berhasil diperbarui!', 'success');
+        }
+
+        function openDriverUpdateModal() {
+            if (!currentMitraDriver) return;
+            const name = prompt('Update nama driver:', currentMitraDriver.name);
+            if (name === null) return;
+            const area = prompt('Update area operasi:', currentMitraDriver.area);
+            if (area === null) return;
+            if (name.trim()) currentMitraDriver.name = name.trim();
+            if (area.trim()) currentMitraDriver.area = area.trim();
+            renderMitraDriverDashboard();
+            showToast('Data driver berhasil di-update!', 'success');
+        }
+
+        function logoutMitraDriver() {
+            currentMitraDriver = null;
+            showToast('Anda keluar dari Panel Mitra Driver', 'info');
+            switchPage('home');
         }
 
         function changeMitraPin(e, role) {
@@ -4512,9 +5325,25 @@
                 pin,
                 seed: encodeURIComponent(name.replace(/\s+/g, '') || 'DriverBaru')
             });
+            registeredDrivers.unshift({
+                id: Date.now(),
+                name,
+                code: 'GNC-' + String(registeredDrivers.length + 10).padStart(6, '0'),
+                vehicle: plate,
+                plate,
+                area,
+                phone,
+                pin,
+                saldo: 0,
+                lat: -7.25,
+                lng: 112.75
+            });
+            mitraPins.driver = pin;
 
             e.target.reset();
             showToast(`Pendaftaran Mitra Driver "${name}" terkirim & PIN disimpan!`, 'success');
+            if (typeof renderAdminDriverPage === 'function') renderAdminDriverPage();
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
             switchPage('admin-driver');
         }
 
@@ -4542,6 +5371,20 @@
                 active: true,
                 color: 'bg-red-600'
             });
+            registeredFoodStores.unshift({
+                id: Date.now(),
+                name,
+                category,
+                address,
+                wa,
+                pin,
+                saldo: 0,
+                active: true,
+                orderCount: 0,
+                lat: -7.257472,
+                lng: 112.752088
+            });
+            mitraPins.food = pin;
 
             gonfoodStoresData.unshift({
                 id: Date.now(),
@@ -4553,8 +5396,137 @@
 
             e.target.reset();
             showToast(`Toko "${name}" berhasil terdaftar di Mitra Food & PIN disimpan!`, 'success');
+            if (typeof renderGonfoodStores === 'function') renderGonfoodStores();
+            if (typeof renderAdminStores === 'function') renderAdminStores();
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
             switchPage('gonfood');
         }
+
+
+        // ==================== NOTIFIKASI (USER / DRIVER / FOOD) ====================
+        let notifStore = {
+            user: [
+                { id: 1, title: 'Promo Gonride', body: 'Tarif hemat 8.000an masih berlaku hari ini.', time: 'Baru saja', read: false, icon: 'fa-tags', color: 'text-[#00AA13]' },
+                { id: 2, title: 'Saldo GoncePay', body: 'Saldo Anda Rp 125.000 siap digunakan.', time: '1 jam lalu', read: false, icon: 'fa-wallet', color: 'text-sky-500' },
+                { id: 3, title: 'Voucher tersedia', body: 'Kode KITAAMAN potongan Rp15.000 untuk Goncar.', time: 'Kemarin', read: true, icon: 'fa-ticket', color: 'text-orange-500' }
+            ],
+            driver: [
+                { id: 1, title: 'Order masuk', body: 'Siapkan diri — order Gonride dapat masuk kapan saja saat Online.', time: 'Baru saja', read: false, icon: 'fa-motorcycle', color: 'text-[#00AA13]' },
+                { id: 2, title: 'Status Offline', body: 'Anda sedang Offline. Aktifkan Online untuk menerima order.', time: '5 mnt lalu', read: false, icon: 'fa-circle', color: 'text-slate-400' },
+                { id: 3, title: 'Info Admin', body: 'Saldo driver dikelola Admin GONCE.', time: 'Kemarin', read: true, icon: 'fa-shield-halved', color: 'text-indigo-500' }
+            ],
+            food: [
+                { id: 1, title: 'Pesanan Gonfood', body: 'Siapkan menu — pesanan dapat masuk via katalog Gonfood.', time: 'Baru saja', read: false, icon: 'fa-burger', color: 'text-red-500' },
+                { id: 2, title: 'Toko di katalog', body: 'Pastikan data toko dan jam operasional sudah lengkap.', time: '2 jam lalu', read: false, icon: 'fa-store', color: 'text-amber-500' },
+                { id: 3, title: 'Tips Mitra', body: 'Upload poster menu agar pelanggan lebih mudah memesan.', time: 'Kemarin', read: true, icon: 'fa-image', color: 'text-sky-500' }
+            ]
+        };
+        let currentNotifRole = 'user';
+
+        function updateNotifBadges() {
+            ['user', 'driver', 'food'].forEach(role => {
+                const unread = (notifStore[role] || []).filter(n => !n.read).length;
+                const badge = document.getElementById('notif-badge-' + role);
+                if (badge) {
+                    if (unread > 0) {
+                        badge.textContent = unread > 9 ? '9+' : String(unread);
+                        badge.classList.remove('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
+                }
+                document.querySelectorAll('.notif-badge-driver-extra').forEach(el => {
+                    if (role !== 'driver') return;
+                    if (unread > 0) {
+                        el.textContent = unread > 9 ? '9+' : String(unread);
+                        el.classList.remove('hidden');
+                    } else el.classList.add('hidden');
+                });
+            });
+        }
+
+        function openNotifPanel(role = 'user') {
+            currentNotifRole = role;
+            const titles = {
+                user: ['Notifikasi', 'Pemberitahuan untuk pengguna'],
+                driver: ['Notifikasi Driver', 'Order & info operasional'],
+                food: ['Notifikasi Mitra Food', 'Pesanan & info toko']
+            };
+            const t = titles[role] || titles.user;
+            const titleEl = document.getElementById('notif-panel-title');
+            const subEl = document.getElementById('notif-panel-sub');
+            if (titleEl) titleEl.textContent = t[0];
+            if (subEl) subEl.textContent = t[1];
+            renderNotifList();
+            const panel = document.getElementById('notif-panel');
+            if (panel) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+            }
+        }
+
+        function closeNotifPanel() {
+            const panel = document.getElementById('notif-panel');
+            if (panel) {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
+        }
+
+        function renderNotifList() {
+            const list = document.getElementById('notif-list');
+            if (!list) return;
+            const items = notifStore[currentNotifRole] || [];
+            if (items.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Belum ada notifikasi</div>`;
+                return;
+            }
+            list.innerHTML = items.map(n => `
+                <button type="button" onclick="readNotif('${currentNotifRole}', ${n.id})" class="w-full text-left bg-slate-50 hover:bg-emerald-50/60 border ${n.read ? 'border-slate-100' : 'border-emerald-200'} rounded-2xl p-3.5 flex gap-3 transition">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid ${n.icon} ${n.color}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-extrabold text-slate-800 ${n.read ? '' : ''}">${n.title}</p>
+                            ${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0 mt-1"></span>'}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${n.body}</p>
+                        <p class="text-[10px] text-slate-400 mt-1 font-medium">${n.time}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function readNotif(role, id) {
+            const items = notifStore[role] || [];
+            const n = items.find(x => x.id === id);
+            if (n) n.read = true;
+            renderNotifList();
+            updateNotifBadges();
+        }
+
+        function markAllNotifRead() {
+            (notifStore[currentNotifRole] || []).forEach(n => n.read = true);
+            renderNotifList();
+            updateNotifBadges();
+            showToast('Semua notifikasi ditandai dibaca', 'success');
+        }
+
+        function pushNotification(role, title, body, icon = 'fa-bell', color = 'text-[#00AA13]') {
+            if (!notifStore[role]) notifStore[role] = [];
+            notifStore[role].unshift({
+                id: Date.now(),
+                title,
+                body,
+                time: 'Baru saja',
+                read: false,
+                icon,
+                color
+            });
+            updateNotifBadges();
+        }
+
 
         // ==================== LOGIN & DAFTAR PENGGUNA ====================
         function openUserAuthModal(tab = 'login') {
@@ -4623,6 +5595,7 @@
 
         // ==================== INIT ====================
         window.onload = function() {
+            updateNotifBadges();
             loadSharedStateFromLocal();
             const mitraBtn = document.getElementById('home-mitra-btn');
             if (mitraBtn) {
