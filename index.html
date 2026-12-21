@@ -1868,6 +1868,18 @@
                         </ol>
                     </div>
 
+                    <!-- Permintaan TopUp Menunggu Konfirmasi Admin -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="font-extrabold text-sm text-slate-900">Permintaan TopUp Menunggu</h2>
+                                <p class="text-[11px] text-slate-500">Setujui untuk menambah saldo pengguna</p>
+                            </div>
+                            <span id="admin-pending-topup-badge" class="bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Pending</span>
+                        </div>
+                        <div id="admin-pending-topup-list" class="space-y-2"></div>
+                    </div>
+
                     <!-- Tab Kategori -->
                     <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-100 flex gap-1.5">
                         <button id="saldo-tab-user" onclick="switchAdminSaldoTab('user')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-[#00AA13] text-white shadow-sm transition">
@@ -2284,20 +2296,40 @@
 
         <!-- ==================== MODAL: TOP UP GONCEPAY ==================== -->
         <div id="topup-modal" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-5">
-            <div class="bg-white rounded-3xl p-5 w-full space-y-4 shadow-2xl">
+            <div class="bg-white rounded-3xl p-5 w-full space-y-3.5 shadow-2xl">
                 <div class="flex items-center justify-between">
-                    <h3 class="font-extrabold text-base text-slate-800">Top Up GoncePay</h3>
+                    <div>
+                        <h3 class="font-extrabold text-base text-slate-800">Ajukan Top Up GoncePay</h3>
+                        <p class="text-[11px] text-slate-500">Saldo masuk setelah dikonfirmasi Admin</p>
+                    </div>
                     <button onclick="closeTopUpModal()" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-                <p class="text-xs text-slate-500">Pilih nominal isi ulang saldo instan:</p>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="processTopUp(25000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 25.000</button>
-                    <button onclick="processTopUp(50000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 50.000</button>
-                    <button onclick="processTopUp(100000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 100.000</button>
-                    <button onclick="processTopUp(200000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 200.000</button>
+
+                <div id="topup-amount-grid" class="grid grid-cols-2 gap-2">
+                    <button type="button" data-amount="25000" onclick="selectTopUpAmount(25000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border-2 border-[#00AA13] transition">Rp 25.000</button>
+                    <button type="button" data-amount="50000" onclick="selectTopUpAmount(50000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 50.000</button>
+                    <button type="button" data-amount="100000" onclick="selectTopUpAmount(100000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 100.000</button>
+                    <button type="button" data-amount="200000" onclick="selectTopUpAmount(200000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 200.000</button>
                 </div>
+
+                <div class="space-y-1 text-xs">
+                    <label class="font-bold text-slate-700">Metode Pembayaran</label>
+                    <select id="topup-method" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-700 outline-none focus:border-[#00AA13]">
+                        <option value="QRIS Gonce">QRIS Gonce</option>
+                        <option value="Transfer Bank">Transfer Bank</option>
+                    </select>
+                </div>
+
+                <div class="space-y-1 text-xs">
+                    <label class="font-bold text-slate-700">Catatan / Nama Pengirim</label>
+                    <input id="topup-note" type="text" placeholder="Contoh: Transfer a.n Budi Santoso" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-[#00AA13]">
+                </div>
+
+                <button type="button" onclick="submitTopUpRequest()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-2xl shadow-md transition active:scale-95">
+                    Kirim Permintaan Top Up
+                </button>
             </div>
         </div>
 
@@ -2656,6 +2688,7 @@
                     adminDriverOrderHistory,
                     adminTopupHistory,
                     adminUserOrderHistory,
+                    adminTopupRequests,
                     updatedAt: new Date().toISOString()
                 };
                 localStorage.setItem(CLOUD_SYNC_STORAGE_KEY, JSON.stringify(payload));
@@ -2680,6 +2713,7 @@
                 if (Array.isArray(d.adminDriverOrderHistory)) adminDriverOrderHistory = d.adminDriverOrderHistory;
                 if (Array.isArray(d.adminTopupHistory)) adminTopupHistory = d.adminTopupHistory;
                 if (Array.isArray(d.adminUserOrderHistory)) adminUserOrderHistory = d.adminUserOrderHistory;
+                if (Array.isArray(d.adminTopupRequests)) adminTopupRequests = d.adminTopupRequests;
             } catch (err) {
                 console.warn('Gagal memuat state lokal:', err);
             }
@@ -4378,22 +4412,142 @@
             }, 8500));
         }
 
-        // ==================== TOP UP GONCEPAY ====================
+        // ==================== TOP UP GONCEPAY (KONFIRMASI ADMIN) ====================
+        let selectedTopUpAmount = 25000;
+        let adminTopupRequests = [];
+
+        function selectTopUpAmount(amount) {
+            selectedTopUpAmount = amount;
+            document.querySelectorAll('.topup-amt-btn').forEach(btn => {
+                const active = Number(btn.dataset.amount) === amount;
+                btn.className = active
+                    ? 'topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border-2 border-[#00AA13] transition'
+                    : 'topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition';
+            });
+        }
+
         function openTopUpModal() {
+            selectTopUpAmount(25000);
             const modal = document.getElementById('topup-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
+
         function closeTopUpModal() {
             const modal = document.getElementById('topup-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
-        function processTopUp(amount) {
-            state.walletBalance += amount;
-            updateWalletUI();
+
+        function submitTopUpRequest() {
+            const method = document.getElementById('topup-method')?.value || 'QRIS Gonce';
+            const note = (document.getElementById('topup-note')?.value || '').trim();
+            const userObj = (typeof currentUser === 'function' && currentUser()) || { name: 'Budi Santoso', phone: '0812-3456-7890' };
+            const now = new Date();
+            const isoDate = now.toISOString().slice(0, 10);
+            const time = now.toTimeString().slice(0, 5);
+
+            const req = {
+                id: 'TOP-' + Math.floor(1000 + Math.random() * 9000),
+                userId: 1,
+                name: userObj.name,
+                phone: userObj.phone,
+                amount: selectedTopUpAmount,
+                method,
+                note: note || '-',
+                status: 'pending',
+                isoDate,
+                time
+            };
+
+            adminTopupRequests.unshift(req);
+            const noteInput = document.getElementById('topup-note');
+            if (noteInput) noteInput.value = '';
             closeTopUpModal();
-            showToast(`Top Up ${formatRp(amount)} berhasil!`, 'success');
+
+            if (typeof pushNotification === 'function') {
+                pushNotification('user', 'Top Up diajukan', `Pengajuan ${formatRp(req.amount)} menunggu konfirmasi Admin.`, 'fa-clock', 'text-amber-500');
+            }
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            renderAdminPendingTopups();
+            renderActivity();
+            showToast(`Pengajuan Top Up ${formatRp(req.amount)} dikirim. Menunggu konfirmasi Admin.`, 'info');
+        }
+
+        function processTopUp(amount) {
+            selectedTopUpAmount = amount;
+            submitTopUpRequest();
+        }
+
+        function renderAdminPendingTopups() {
+            const list = document.getElementById('admin-pending-topup-list');
+            const badge = document.getElementById('admin-pending-topup-badge');
+            if (!list) return;
+
+            const pending = adminTopupRequests.filter(r => r.status === 'pending');
+            if (badge) badge.textContent = `${pending.length} Pending`;
+
+            if (pending.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">Tidak ada permintaan TopUp menunggu.</p>`;
+                return;
+            }
+
+            list.innerHTML = pending.map(r => `
+                <div class="border border-amber-200/70 bg-amber-50/50 rounded-2xl p-3 space-y-2 text-xs">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-slate-800 truncate">${r.name} <span class="text-[10px] font-semibold text-slate-400">(${r.id})</span></p>
+                            <p class="text-[10px] text-slate-500">${r.method} • ${r.isoDate} ${r.time}</p>
+                            <p class="text-[10px] text-slate-600 truncate">Catatan: ${r.note}</p>
+                        </div>
+                        <span class="font-black text-[#00AA13] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">${formatRp(r.amount)}</span>
+                    </div>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="confirmTopUpRequest('${r.id}', true)" class="flex-1 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-[11px] py-2 rounded-xl transition">Setujui</button>
+                        <button type="button" onclick="confirmTopUpRequest('${r.id}', false)" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-extrabold text-[11px] py-2 rounded-xl transition">Tolak</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function confirmTopUpRequest(id, approved) {
+            const req = adminTopupRequests.find(r => r.id === id);
+            if (!req || req.status !== 'pending') return;
+
+            req.status = approved ? 'approved' : 'rejected';
+
+            if (approved) {
+                state.walletBalance += req.amount;
+                const targetUser = adminUsersData.find(u => u.id === req.userId) || adminUsersData[0];
+                if (targetUser) targetUser.balance = (targetUser.balance || 0) + req.amount;
+                updateWalletUI();
+
+                adminTopupHistory.unshift({
+                    id: req.id,
+                    name: req.name,
+                    role: 'Pengguna',
+                    amount: req.amount,
+                    type: 'Tambah',
+                    isoDate: req.isoDate,
+                    time: req.time
+                });
+
+                if (typeof pushNotification === 'function') {
+                    pushNotification('user', 'Top Up disetujui', `Saldo ${formatRp(req.amount)} telah masuk ke GoncePay.`, 'fa-circle-check', 'text-[#00AA13]');
+                }
+                showToast(`Top Up ${req.id} disetujui! Saldo ${req.name} bertambah ${formatRp(req.amount)}.`, 'success');
+            } else {
+                if (typeof pushNotification === 'function') {
+                    pushNotification('user', 'Top Up ditolak', `Pengajuan ${formatRp(req.amount)} (${req.id}) ditolak Admin.`, 'fa-circle-xmark', 'text-red-500');
+                }
+                showToast(`Top Up ${req.id} ditolak.`, 'info');
+            }
+
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            renderAdminPendingTopups();
+            renderAdminSaldoPage();
+            renderAdminRiwayatPage();
+            renderActivity();
         }
 
         // ==================== BOOKING & GOOGLE MAPS ====================
@@ -5591,6 +5745,48 @@ function submitMitraLoginForm(e) {
             showToast(`Akun ${name} berhasil didaftarkan!`, 'success');
             switchPage('profile');
         }
+
+
+        const _renderAdminSaldoPageBase = renderAdminSaldoPage;
+        renderAdminSaldoPage = function() {
+            renderAdminPendingTopups();
+            _renderAdminSaldoPageBase();
+        };
+
+        const _renderActivityBase = renderActivity;
+        renderActivity = function() {
+            _renderActivityBase();
+            const list = document.getElementById('activity-list');
+            if (!list) return;
+
+            const items = adminTopupRequests.filter(r =>
+                state.activityTab === 'active' ? r.status === 'pending' : r.status !== 'pending'
+            );
+            if (!items.length) return;
+
+            if (state.activityTab === 'active' && !state.activeOrder) {
+                list.innerHTML = '';
+            }
+
+            items.forEach(r => {
+                const isPending = r.status === 'pending';
+                const isApproved = r.status === 'approved';
+                const badgeCls = isPending
+                    ? 'bg-amber-100 text-amber-800'
+                    : isApproved ? 'bg-emerald-100 text-[#00AA13]' : 'bg-red-100 text-red-600';
+                const label = isPending ? 'Menunggu Admin' : isApproved ? 'Disetujui' : 'Ditolak';
+
+                list.innerHTML += `
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-800">Top Up GoncePay • ${r.id}</span>
+                            <span class="${badgeCls} text-[10px] font-bold px-2 py-0.5 rounded-full">${label}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">${r.method} • ${r.isoDate} ${r.time}</p>
+                        <p class="text-sm font-extrabold text-[#00AA13]">${formatRp(r.amount)}</p>
+                    </div>`;
+            });
+        };
 
         // ==================== INIT ====================
         window.onload = function() {
