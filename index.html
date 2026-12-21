@@ -285,7 +285,7 @@
                             </button>
 
                             <!-- 2) Gonfood -->
-                            <button onclick="openFoodDetail('Kopi On', 'Jl. Panglima Sudirman, Kauman, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62113', 'fa-coffee', 'bg-amber-400', 'text-slate-900')" class="flex flex-col items-center group">
+                            <button onclick="switchPage('gonfood')" class="flex flex-col items-center group">
                                 <div class="relative">
                                     <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-10 bg-red-600 text-white text-[8px] font-black px-2 py-0.5 rounded-full tracking-wider shadow-sm whitespace-nowrap">PROMO</span>
                                     <div id="home-icon-2" class="w-14 h-14 rounded-2xl bg-red-50 border border-red-200/70 flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:bg-red-500 transition duration-200 overflow-hidden">
@@ -1628,107 +1628,86 @@
             </section>
 
             <!-- ==================== PAGE 15C: DETAIL TOKO MITRA FOOD ==================== -->
-            <section id="page-food-detail" class="page-section hidden bg-slate-50 pb-10">
-                <!-- Header Navigasi Bersih -->
-                <div class="bg-slate-50/95 backdrop-blur-md sticky top-0 z-20 px-4 py-3 flex items-center justify-between border-b border-slate-100">
-                    <button type="button" onclick="switchPage('gonfood')" class="bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-sm flex items-center gap-1.5 transition active:scale-95">
-                        <i class="fa-solid fa-arrow-left text-[#00AA13]"></i> Semua Mitra Food
-                    </button>
-                    <button type="button" onclick="switchPage('home')" class="bg-emerald-50 hover:bg-emerald-100 text-[#00AA13] border border-emerald-200/70 text-[11px] font-extrabold px-3.5 py-1.5 rounded-full transition active:scale-95">
-                        Beranda
-                    </button>
+            <section id="page-food-detail" class="page-section hidden bg-slate-50 pb-10 space-y-4">
+                <div class="home-hero-bg px-4 pt-5 pb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <button onclick="goBack()" class="w-9 h-9 bg-white hover:bg-slate-50 rounded-xl flex items-center justify-center shadow-sm text-[#00AA13] shrink-0 transition active:scale-95">
+                                <i class="fa-solid fa-arrow-left text-sm"></i>
+                            </button>
+                            <div class="min-w-0">
+                                <h1 id="food-detail-name" class="text-white font-black text-lg tracking-tight leading-none truncate">Kopi On</h1>
+                                <p id="food-detail-address" class="text-emerald-50 text-[10px] font-medium mt-0.5 truncate">Jl. Panglima Sudirman, Kauman, Surabaya</p>
+                            </div>
+                        </div>
+                        <span class="bg-white/95 text-[#00AA13] text-[10px] font-black px-2.5 py-1 rounded-full shrink-0 shadow-sm">Gonfood</span>
+                    </div>
                 </div>
 
-                <div class="px-4 pt-3 space-y-4">
-                    <!-- Hero Banner Toko -->
-                    <div class="w-full h-36 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-400 p-5 relative overflow-hidden shadow-md flex items-center justify-between">
-                        <div class="absolute -right-6 -top-6 w-32 h-32 bg-white/25 rounded-full"></div>
-                        <div class="absolute -left-4 -bottom-6 w-24 h-24 bg-orange-500/20 rounded-full"></div>
-                        <div class="relative z-10 max-w-[65%]">
-                            <h2 class="font-black text-2xl text-slate-900 leading-none tracking-tight -rotate-2 drop-shadow-sm">
-                                Mood<br>Booster!
-                            </h2>
-                            <p id="food-detail-tagline" class="inline-block mt-2 bg-slate-900 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
-                                Kopi On selalu jadi pilihan
-                            </p>
+                <div class="px-4 space-y-4">
+                    <!-- Kartu Info Toko -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="food-detail-logo" class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-sm border border-slate-100">
+                                <i class="fa-solid fa-coffee text-2xl"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <p id="food-detail-tagline" class="text-xs font-extrabold text-slate-900 truncate">Kopi On selalu jadi pilihan favorit</p>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Buka • Harga real tanpa mark-up</p>
+                            </div>
                         </div>
-                        <div id="food-detail-banner-icon" class="relative z-10 w-20 h-20 rounded-2xl bg-white/90 border-4 border-amber-200 shadow-lg flex items-center justify-center text-slate-900 rotate-6">
+                        <div id="food-detail-banner-icon" class="text-slate-300 shrink-0">
                             <i class="fa-solid fa-coffee text-3xl"></i>
                         </div>
                     </div>
 
-                    <!-- Kartu Info Toko -->
-                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 flex items-center gap-3.5">
-                        <div id="food-detail-logo" class="w-14 h-14 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center shrink-0 shadow-sm border border-amber-300">
-                            <i class="fa-solid fa-coffee text-2xl"></i>
+                    <!-- Poster Menu Carousel -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-extrabold text-xs text-slate-800">Poster Daftar Menu</h2>
+                            <span id="food-poster-counter" class="text-[10px] font-extrabold bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full">1 / 3</span>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <h1 id="food-detail-name" class="font-extrabold text-base text-slate-900 leading-tight truncate">Kopi On</h1>
-                            <p id="food-detail-address" class="text-[11px] text-slate-500 mt-1 leading-snug">
-                                Jl. Panglima Sudirman, Kauman, Kec. Bojonegoro, Kabupaten Bojonegoro, Jawa Timur 62113
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Daftar Menu & Poster (3) -->
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between px-1">
-                            <h2 class="font-extrabold text-sm text-slate-900">Daftar Menu &amp; Poster (3)</h2>
-                            <span id="food-poster-counter" class="text-[11px] font-extrabold bg-emerald-50 border border-emerald-200/80 text-[#00AA13] px-2.5 py-0.5 rounded-full">1 / 3</span>
-                        </div>
-
-                        <div class="relative rounded-3xl overflow-hidden shadow-md border border-slate-200/80 bg-white">
+                        <div class="relative rounded-2xl overflow-hidden shadow-md">
                             <div id="food-poster-slide"></div>
-                            <button type="button" onclick="changeFoodPoster(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/55 hover:bg-slate-900/80 text-white flex items-center justify-center shadow backdrop-blur-sm transition">
+                            <button type="button" onclick="changeFoodPoster(-1)" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-slate-800 flex items-center justify-center shadow hover:bg-white transition">
                                 <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
-                            <button type="button" onclick="changeFoodPoster(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-slate-900/55 hover:bg-slate-900/80 text-white flex items-center justify-center shadow backdrop-blur-sm transition">
+                            <button type="button" onclick="changeFoodPoster(1)" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/90 text-slate-800 flex items-center justify-center shadow hover:bg-white transition">
                                 <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
                         </div>
-
-                        <div id="food-poster-dots" class="flex items-center justify-center gap-1.5 pt-0.5">
+                        <div id="food-poster-dots" class="flex items-center justify-center gap-1.5">
                             <span class="w-5 h-1.5 rounded-full bg-[#00AA13] transition-all"></span>
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"></span>
                             <span class="w-1.5 h-1.5 rounded-full bg-slate-300 transition-all"></span>
                         </div>
                     </div>
 
-                    <!-- Catatan Pesanan -->
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3.5 text-xs">
-                        <div>
-                            <h2 class="font-extrabold text-base text-slate-900">Catatan Pesanan</h2>
-                            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                                Tuliskan menu dan jumlah pesanan sesuai poster. Pesanan akan disimpan dan diteruskan ke WhatsApp Admin GONCE.
-                            </p>
+                    <!-- Form Pesan Gonfood -->
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3 text-xs">
+                        <h2 class="font-extrabold text-sm text-slate-900">Pesan Langsung ke Driver</h2>
+                        <div class="space-y-1">
+                            <label class="font-bold text-slate-700">Nama Pemesan</label>
+                            <input id="food-order-name" type="text" placeholder="Contoh: Budi Santoso" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
                         </div>
-
-                        <div class="space-y-1.5">
-                            <label class="font-bold text-slate-800">Nama pemesan <span class="text-red-500">*</span></label>
-                            <input id="food-order-name" type="text" placeholder="Masukkan nama lengkap" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800 placeholder:text-slate-400">
+                        <div class="space-y-1">
+                            <label class="font-bold text-slate-700">Catatan Pesanan (Menu &amp; Jumlah)</label>
+                            <textarea id="food-order-note" rows="2" placeholder="Contoh: 2 Kopi Aren Large, kurang es" class="w-full border border-slate-200 rounded-xl px-3.5 py-2 outline-none focus:border-[#00AA13] font-medium text-slate-800 resize-none"></textarea>
                         </div>
-
-                        <div class="space-y-1.5">
-                            <label class="font-bold text-slate-800">Catatan pesanan <span class="text-red-500">*</span></label>
-                            <textarea id="food-order-note" rows="3" placeholder="Contoh: 2 Es Degan Original, 1 Es Teler.&#10;Catatan: gula sedikit..." class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800 placeholder:text-slate-400 resize-none"></textarea>
-                        </div>
-
-                        <div class="space-y-1.5">
+                        <div class="space-y-1">
                             <div class="flex items-center justify-between">
-                                <label class="font-bold text-slate-800">Alamat pengantaran <span class="text-red-500">*</span></label>
-                                <button type="button" onclick="useFoodOrderGPS()" class="text-[10px] font-extrabold text-[#00AA13] bg-emerald-50 border border-emerald-200/70 px-2.5 py-1 rounded-full hover:bg-emerald-100 transition flex items-center gap-1">
+                                <label class="font-bold text-slate-700">Alamat Pengantaran</label>
+                                <button type="button" onclick="useFoodOrderGPS()" class="text-[10px] font-extrabold text-[#00AA13] bg-emerald-50 px-2.5 py-1 rounded-full hover:bg-emerald-100 transition">
                                     <i class="fa-solid fa-location-crosshairs"></i> Ambil GPS
                                 </button>
                             </div>
-                            <textarea id="food-order-address" rows="2" placeholder="Alamat akan diisi dari GPS, boleh dilengkapi patokan rumah" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800 placeholder:text-slate-400 resize-none"></textarea>
+                            <input id="food-order-address" type="text" placeholder="Ketuk Ambil GPS atau isi alamat" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
                         </div>
-
                         <div id="food-order-ongkir-box" class="bg-emerald-50/70 border border-emerald-200/60 rounded-xl p-3 text-[11px] font-semibold text-slate-700">
                             Ongkos kirim akan dihitung setelah lokasi GPS dipilih.
                         </div>
-
-                        <button type="button" onclick="submitFoodOrderToWA()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bag-shopping"></i> Pesan Sekarang
+                        <button type="button" onclick="submitFoodOrderToWA()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-xl shadow-md transition active:scale-95">
+                            Cari Driver &amp; Pesan Sekarang
                         </button>
                     </div>
                 </div>
@@ -1887,18 +1866,6 @@
                             <li>Cari nama akun, masukkan nominal, lalu klik <b>+ Tambah</b> atau <b>- Kurang</b>.</li>
                             <li>Saldo langsung berubah secara <i>real-time</i> &amp; tersinkron ke seluruh halaman.</li>
                         </ol>
-                    </div>
-
-                    <!-- Permintaan TopUp Menunggu Konfirmasi Admin -->
-                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-amber-200/80 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h2 class="font-extrabold text-sm text-slate-900">Permintaan TopUp Menunggu</h2>
-                                <p class="text-[11px] text-slate-500">Setujui untuk menambah saldo pengguna</p>
-                            </div>
-                            <span id="admin-pending-topup-badge" class="bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Pending</span>
-                        </div>
-                        <div id="admin-pending-topup-list" class="space-y-2"></div>
                     </div>
 
                     <!-- Tab Kategori -->
@@ -2317,40 +2284,20 @@
 
         <!-- ==================== MODAL: TOP UP GONCEPAY ==================== -->
         <div id="topup-modal" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-5">
-            <div class="bg-white rounded-3xl p-5 w-full space-y-3.5 shadow-2xl">
+            <div class="bg-white rounded-3xl p-5 w-full space-y-4 shadow-2xl">
                 <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="font-extrabold text-base text-slate-800">Ajukan Top Up GoncePay</h3>
-                        <p class="text-[11px] text-slate-500">Saldo masuk setelah dikonfirmasi Admin</p>
-                    </div>
+                    <h3 class="font-extrabold text-base text-slate-800">Top Up GoncePay</h3>
                     <button onclick="closeTopUpModal()" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center text-slate-500 hover:bg-slate-200">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
-
-                <div id="topup-amount-grid" class="grid grid-cols-2 gap-2">
-                    <button type="button" data-amount="25000" onclick="selectTopUpAmount(25000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border-2 border-[#00AA13] transition">Rp 25.000</button>
-                    <button type="button" data-amount="50000" onclick="selectTopUpAmount(50000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 50.000</button>
-                    <button type="button" data-amount="100000" onclick="selectTopUpAmount(100000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 100.000</button>
-                    <button type="button" data-amount="200000" onclick="selectTopUpAmount(200000)" class="topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition">Rp 200.000</button>
+                <p class="text-xs text-slate-500">Pilih nominal isi ulang saldo instan:</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="processTopUp(25000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 25.000</button>
+                    <button onclick="processTopUp(50000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 50.000</button>
+                    <button onclick="processTopUp(100000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 100.000</button>
+                    <button onclick="processTopUp(200000)" class="py-3 bg-emerald-50 hover:bg-[#00AA13] hover:text-white text-emerald-700 font-bold text-sm rounded-xl border border-emerald-200 transition">Rp 200.000</button>
                 </div>
-
-                <div class="space-y-1 text-xs">
-                    <label class="font-bold text-slate-700">Metode Pembayaran</label>
-                    <select id="topup-method" class="w-full border border-slate-200 rounded-xl px-3 py-2 font-semibold text-slate-700 outline-none focus:border-[#00AA13]">
-                        <option value="QRIS Gonce">QRIS Gonce</option>
-                        <option value="Transfer Bank">Transfer Bank</option>
-                    </select>
-                </div>
-
-                <div class="space-y-1 text-xs">
-                    <label class="font-bold text-slate-700">Catatan / Nama Pengirim</label>
-                    <input id="topup-note" type="text" placeholder="Contoh: Transfer a.n Budi Santoso" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-[#00AA13]">
-                </div>
-
-                <button type="button" onclick="submitTopUpRequest()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-2xl shadow-md transition active:scale-95">
-                    Kirim Permintaan Top Up
-                </button>
             </div>
         </div>
 
@@ -2709,7 +2656,6 @@
                     adminDriverOrderHistory,
                     adminTopupHistory,
                     adminUserOrderHistory,
-                    adminTopupRequests,
                     updatedAt: new Date().toISOString()
                 };
                 localStorage.setItem(CLOUD_SYNC_STORAGE_KEY, JSON.stringify(payload));
@@ -2734,7 +2680,6 @@
                 if (Array.isArray(d.adminDriverOrderHistory)) adminDriverOrderHistory = d.adminDriverOrderHistory;
                 if (Array.isArray(d.adminTopupHistory)) adminTopupHistory = d.adminTopupHistory;
                 if (Array.isArray(d.adminUserOrderHistory)) adminUserOrderHistory = d.adminUserOrderHistory;
-                if (Array.isArray(d.adminTopupRequests)) adminTopupRequests = d.adminTopupRequests;
             } catch (err) {
                 console.warn('Gagal memuat state lokal:', err);
             }
@@ -3707,7 +3652,8 @@
             }
             renderAdminStores();
             renderGonfoodStores();
-            showToast('Toko mitra dihapus & disinkronkan', 'info');
+            saveSharedStateToLocal();
+            showToast('Toko mitra dihapus', 'info');
         }
 
         function addNewMitraStore() {
@@ -3922,6 +3868,7 @@
 
             renderAdminStores();
             renderGonfoodStores();
+            saveSharedStateToLocal();
             closeEditStoreModal();
             showToast(`Perubahan toko "${store.name}" tersinkron ke halaman utama!`, 'success');
         }
@@ -3991,9 +3938,11 @@
                 const id = which === 'top' ? 'home-top-banner-1' : 'home-bottom-banner-1';
                 const el = document.getElementById(id);
                 if (el) {
-                    el.style.backgroundImage = 'none';
-                    el.classList.remove('p-4');
-                    el.innerHTML = `<img src="${e.target.result}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
+                    el.style.backgroundImage = `url('${e.target.result}')`;
+                    el.style.backgroundSize = 'cover';
+                    el.style.backgroundPosition = 'center';
+                    // keep content readable with slight overlay
+                    el.classList.add('relative');
                 }
                 showToast(which === 'top' ? 'Banner utama Beranda diperbarui!' : 'Banner bawah Beranda diperbarui!', 'success');
                 if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
@@ -4159,7 +4108,7 @@
         }
 
         // ==================== GONFOOD (GRID 3 KOLOM, 11 TOKO PER HALAMAN) ====================
-        const gonfoodStoresData = [
+        let gonfoodStoresData = [
             { id: 1, name: 'Beli Kopi', icon: 'fa-utensils', bg: 'bg-emerald-50', color: 'text-slate-600' },
             { id: 2, name: 'Rocket Chicken', icon: 'fa-drumstick-bite', bg: 'bg-white', color: 'text-red-600' },
             { id: 3, name: 'Tomoro', icon: 'fa-mug-hot', bg: 'bg-orange-500', color: 'text-white' },
@@ -4433,142 +4382,22 @@
             }, 8500));
         }
 
-        // ==================== TOP UP GONCEPAY (KONFIRMASI ADMIN) ====================
-        let selectedTopUpAmount = 25000;
-        let adminTopupRequests = [];
-
-        function selectTopUpAmount(amount) {
-            selectedTopUpAmount = amount;
-            document.querySelectorAll('.topup-amt-btn').forEach(btn => {
-                const active = Number(btn.dataset.amount) === amount;
-                btn.className = active
-                    ? 'topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border-2 border-[#00AA13] transition'
-                    : 'topup-amt-btn py-2.5 bg-emerald-50 text-emerald-700 font-bold text-xs rounded-xl border border-emerald-200 transition';
-            });
-        }
-
+        // ==================== TOP UP GONCEPAY ====================
         function openTopUpModal() {
-            selectTopUpAmount(25000);
             const modal = document.getElementById('topup-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
         }
-
         function closeTopUpModal() {
             const modal = document.getElementById('topup-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
-
-        function submitTopUpRequest() {
-            const method = document.getElementById('topup-method')?.value || 'QRIS Gonce';
-            const note = (document.getElementById('topup-note')?.value || '').trim();
-            const userObj = (typeof currentUser === 'function' && currentUser()) || { name: 'Budi Santoso', phone: '0812-3456-7890' };
-            const now = new Date();
-            const isoDate = now.toISOString().slice(0, 10);
-            const time = now.toTimeString().slice(0, 5);
-
-            const req = {
-                id: 'TOP-' + Math.floor(1000 + Math.random() * 9000),
-                userId: 1,
-                name: userObj.name,
-                phone: userObj.phone,
-                amount: selectedTopUpAmount,
-                method,
-                note: note || '-',
-                status: 'pending',
-                isoDate,
-                time
-            };
-
-            adminTopupRequests.unshift(req);
-            const noteInput = document.getElementById('topup-note');
-            if (noteInput) noteInput.value = '';
-            closeTopUpModal();
-
-            if (typeof pushNotification === 'function') {
-                pushNotification('user', 'Top Up diajukan', `Pengajuan ${formatRp(req.amount)} menunggu konfirmasi Admin.`, 'fa-clock', 'text-amber-500');
-            }
-            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-            renderAdminPendingTopups();
-            renderActivity();
-            showToast(`Pengajuan Top Up ${formatRp(req.amount)} dikirim. Menunggu konfirmasi Admin.`, 'info');
-        }
-
         function processTopUp(amount) {
-            selectedTopUpAmount = amount;
-            submitTopUpRequest();
-        }
-
-        function renderAdminPendingTopups() {
-            const list = document.getElementById('admin-pending-topup-list');
-            const badge = document.getElementById('admin-pending-topup-badge');
-            if (!list) return;
-
-            const pending = adminTopupRequests.filter(r => r.status === 'pending');
-            if (badge) badge.textContent = `${pending.length} Pending`;
-
-            if (pending.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-400 text-center py-2">Tidak ada permintaan TopUp menunggu.</p>`;
-                return;
-            }
-
-            list.innerHTML = pending.map(r => `
-                <div class="border border-amber-200/70 bg-amber-50/50 rounded-2xl p-3 space-y-2 text-xs">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="font-extrabold text-slate-800 truncate">${r.name} <span class="text-[10px] font-semibold text-slate-400">(${r.id})</span></p>
-                            <p class="text-[10px] text-slate-500">${r.method} • ${r.isoDate} ${r.time}</p>
-                            <p class="text-[10px] text-slate-600 truncate">Catatan: ${r.note}</p>
-                        </div>
-                        <span class="font-black text-[#00AA13] bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full shrink-0">${formatRp(r.amount)}</span>
-                    </div>
-                    <div class="flex gap-2">
-                        <button type="button" onclick="confirmTopUpRequest('${r.id}', true)" class="flex-1 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-[11px] py-2 rounded-xl transition">Setujui</button>
-                        <button type="button" onclick="confirmTopUpRequest('${r.id}', false)" class="flex-1 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 font-extrabold text-[11px] py-2 rounded-xl transition">Tolak</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function confirmTopUpRequest(id, approved) {
-            const req = adminTopupRequests.find(r => r.id === id);
-            if (!req || req.status !== 'pending') return;
-
-            req.status = approved ? 'approved' : 'rejected';
-
-            if (approved) {
-                state.walletBalance += req.amount;
-                const targetUser = adminUsersData.find(u => u.id === req.userId) || adminUsersData[0];
-                if (targetUser) targetUser.balance = (targetUser.balance || 0) + req.amount;
-                updateWalletUI();
-
-                adminTopupHistory.unshift({
-                    id: req.id,
-                    name: req.name,
-                    role: 'Pengguna',
-                    amount: req.amount,
-                    type: 'Tambah',
-                    isoDate: req.isoDate,
-                    time: req.time
-                });
-
-                if (typeof pushNotification === 'function') {
-                    pushNotification('user', 'Top Up disetujui', `Saldo ${formatRp(req.amount)} telah masuk ke GoncePay.`, 'fa-circle-check', 'text-[#00AA13]');
-                }
-                showToast(`Top Up ${req.id} disetujui! Saldo ${req.name} bertambah ${formatRp(req.amount)}.`, 'success');
-            } else {
-                if (typeof pushNotification === 'function') {
-                    pushNotification('user', 'Top Up ditolak', `Pengajuan ${formatRp(req.amount)} (${req.id}) ditolak Admin.`, 'fa-circle-xmark', 'text-red-500');
-                }
-                showToast(`Top Up ${req.id} ditolak.`, 'info');
-            }
-
-            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-            renderAdminPendingTopups();
-            renderAdminSaldoPage();
-            renderAdminRiwayatPage();
-            renderActivity();
+            state.walletBalance += amount;
+            updateWalletUI();
+            closeTopUpModal();
+            showToast(`Top Up ${formatRp(amount)} berhasil!`, 'success');
         }
 
         // ==================== BOOKING & GOOGLE MAPS ====================
@@ -5767,48 +5596,6 @@ function submitMitraLoginForm(e) {
             switchPage('profile');
         }
 
-
-        const _renderAdminSaldoPageBase = renderAdminSaldoPage;
-        renderAdminSaldoPage = function() {
-            renderAdminPendingTopups();
-            _renderAdminSaldoPageBase();
-        };
-
-        const _renderActivityBase = renderActivity;
-        renderActivity = function() {
-            _renderActivityBase();
-            const list = document.getElementById('activity-list');
-            if (!list) return;
-
-            const items = adminTopupRequests.filter(r =>
-                state.activityTab === 'active' ? r.status === 'pending' : r.status !== 'pending'
-            );
-            if (!items.length) return;
-
-            if (state.activityTab === 'active' && !state.activeOrder) {
-                list.innerHTML = '';
-            }
-
-            items.forEach(r => {
-                const isPending = r.status === 'pending';
-                const isApproved = r.status === 'approved';
-                const badgeCls = isPending
-                    ? 'bg-amber-100 text-amber-800'
-                    : isApproved ? 'bg-emerald-100 text-[#00AA13]' : 'bg-red-100 text-red-600';
-                const label = isPending ? 'Menunggu Admin' : isApproved ? 'Disetujui' : 'Ditolak';
-
-                list.innerHTML += `
-                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-1.5">
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs font-extrabold text-slate-800">Top Up GoncePay • ${r.id}</span>
-                            <span class="${badgeCls} text-[10px] font-bold px-2 py-0.5 rounded-full">${label}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500">${r.method} • ${r.isoDate} ${r.time}</p>
-                        <p class="text-sm font-extrabold text-[#00AA13]">${formatRp(r.amount)}</p>
-                    </div>`;
-            });
-        };
-
         // ==================== INIT ====================
         window.onload = function() {
             updateNotifBadges();
@@ -5868,11 +5655,7 @@ function applyBranding(){
   if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
   [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
     const el = document.getElementById(id);
-    if (el && src){
-      el.style.backgroundImage = "none";
-      el.classList.remove('p-4');
-      el.innerHTML = `<img src="${src}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
-    }
+    if (el && src){ el.style.backgroundImage = "url('"+src+"')"; el.style.backgroundSize='cover'; el.style.backgroundPosition='center'; }
   });
   Object.keys(branding.icons || {}).forEach(id => {
     const box = document.getElementById('home-icon-' + id);
@@ -6007,842 +5790,6 @@ function runPending(){
 }
 submitUserRegister = function(e){ _reg(e); runPending(); };
 submitUserLogin = function(e){ _login(e); runPending(); };
-</script>
-<script>
-function fixBanners(){
-  document.querySelectorAll('#top-carousel, #bottom-carousel').forEach(car => {
-    car.querySelectorAll('*').forEach(el => {
-      const isLeafText = el.children.length === 0 && el.textContent.trim() !== '';
-      const isSmallLogo = el.tagName === 'IMG' && el.offsetWidth > 0 && el.offsetWidth < 120;
-      if (isLeafText || isSmallLogo) el.style.display = 'none';
-    });
-  });
-}
-window.addEventListener('load', () => { setTimeout(fixBanners, 800); setTimeout(fixBanners, 1500); });
-</script>
-<script>
-function fixBanners2(){
-  document.querySelectorAll('#top-carousel, #bottom-carousel').forEach(car => {
-    car.querySelectorAll('*').forEach(el => {
-      const bg = getComputedStyle(el).backgroundImage;
-      const isBigBg = bg && bg !== 'none' && el.offsetWidth > 200;
-      const isBigImg = el.tagName === 'IMG' && el.offsetWidth > 200;
-      if (isBigBg || isBigImg) el.dataset.keepBanner = '1';
-    });
-    car.querySelectorAll('*').forEach(el => {
-      if (el.dataset.keepBanner) return;
-      if (el.querySelector('[data-keep-banner]')) return;
-      if (el.closest('[data-keep-banner]')) return;
-      el.style.display = 'none';
-    });
-  });
-}
-window.addEventListener('load', () => { setTimeout(fixBanners2, 900); setTimeout(fixBanners2, 1800); });
-</script>
-<script>
-// === GABUNG PENGGUNA DAFTAR KE DATA ADMIN ===
-function mergeUsersToAdmin(){
-  if (typeof adminUsersData === 'undefined') return;
-  getSavedUsers().forEach(u => {
-    if (!adminUsersData.some(x => normPhone(x.phone) === normPhone(u.phone))) {
-      adminUsersData.unshift({ id: Date.now() + Math.random(), name: u.name, phone: u.phone, balance: 0, seed: u.name, tier: u.tier || 'Member' });
-    }
-  });
-}
-const _renderAdminUsers = renderAdminUsersPage;
-renderAdminUsersPage = function(){ mergeUsersToAdmin(); _renderAdminUsers(); };
-window.addEventListener('load', () => {
-  mergeUsersToAdmin();
-  try { applyProfile(JSON.parse(localStorage.getItem('gonce_current_user') || 'null')); } catch(e){}
-});
-</script>
-<script>
-// === PERBAIKAN TAMBAH / KURANG SALDO ADMIN ===
-adjustAdminSaldo = function(id, sign){
-  mergeUsersToAdmin();
-  const input = document.getElementById('saldo-input-' + adminSaldoTab + '-' + id);
-  const amount = parseInt((input?.value || '').replace(/\D/g,''), 10) || 10000;
-  let target = null, role = 'Pengguna';
-  if (adminSaldoTab === 'user') {
-    target = adminUsersData.find(u => String(u.id) === String(id));
-  } else if (adminSaldoTab === 'driver') {
-    target = adminDrivers.find(d => String(d.id) === String(id)); role = 'Mitra Driver';
-  } else {
-    target = mitraStores.find(s => String(s.id) === String(id)); role = 'Mitra Food';
-    if (target && typeof target.balance !== 'number') target.balance = 150000;
-  }
-  if (!target) { showToast('Akun tidak ditemukan', 'error'); return; }
-  target.balance = Math.max(0, (target.balance || 0) + sign * amount);
-  const me = currentUser();
-  if (adminSaldoTab === 'user' && me && normPhone(target.phone) === normPhone(me.phone)) {
-    state.walletBalance = target.balance; updateWalletUI();
-  }
-  if (typeof adminTopupHistory !== 'undefined') adminTopupHistory.unshift({
-    id: 'TOP-' + Math.floor(100 + Math.random() * 900), name: target.name, role,
-    amount, type: sign > 0 ? 'Tambah' : 'Kurang',
-    isoDate: new Date().toISOString().slice(0,10),
-    time: new Date().toTimeString().slice(0,5)
-  });
-  if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-  renderAdminSaldoPage();
-  showToast('Saldo ' + target.name + (sign > 0 ? ' ditambah ' : ' dikurangi ') + formatRp(amount) + ', sekarang ' + formatRp(target.balance), 'success');
-};
-</script>
-<script>
-// === PERBAIKAN TAMBAH TOKO BARU, EDIT TOKO & SINKRON GONFOOD ===
-isAddingStore = false;
-let pendingStoreImages = { logo: '', banner: '', posters: [] };
-
-function readShrink(file, cb) {
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      const scale = Math.min(1, 450 / img.width);
-      c.width = img.width * scale;
-      c.height = img.height * scale;
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      cb(c.toDataURL('image/jpeg', 0.6));
-    };
-    img.onerror = () => cb('');
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-}
-
-function syncGonfoodWithMitraStores() {
-  if (!Array.isArray(mitraStores) || !Array.isArray(gonfoodStoresData)) return;
-
-  // Muat toko tambahan dari localStorage jika ada
-  try {
-    const saved = JSON.parse(localStorage.getItem('gonce_added_stores') || '[]');
-    if (Array.isArray(saved)) {
-      saved.forEach(s => {
-        if (!s || !s.name) return;
-        const idx = mitraStores.findIndex(x => (x.name || '').toLowerCase() === s.name.toLowerCase());
-        if (idx === -1) mitraStores.unshift(s);
-        else mitraStores[idx] = { ...mitraStores[idx], ...s };
-      });
-    }
-  } catch (e) {}
-
-  // Hapus toko dari katalog Gonfood jika dinonaktifkan/dihapus di Admin
-  const inactiveNames = new Set(
-    mitraStores.filter(s => s.active === false).map(s => (s.name || '').toLowerCase())
-  );
-  for (let i = gonfoodStoresData.length - 1; i >= 0; i--) {
-    if (inactiveNames.has((gonfoodStoresData[i].name || '').toLowerCase())) {
-      gonfoodStoresData.splice(i, 1);
-    }
-  }
-
-  // Deduplikasi gonfoodStoresData
-  const seen = new Set();
-  for (let i = gonfoodStoresData.length - 1; i >= 0; i--) {
-    const key = (gonfoodStoresData[i].name || '').toLowerCase();
-    if (seen.has(key)) gonfoodStoresData.splice(i, 1);
-    else seen.add(key);
-  }
-
-  // Pastikan semua toko aktif di mitraStores ada di gonfoodStoresData
-  mitraStores.forEach(s => {
-    if (s.active === false) return;
-    const key = (s.name || '').toLowerCase();
-    const idx = gonfoodStoresData.findIndex(f => (f.name || '').toLowerCase() === key);
-    const item = {
-      id: s.id,
-      name: s.name,
-      address: s.address || 'Surabaya',
-      icon: s.icon || 'fa-store',
-      bg: s.bg || 'bg-emerald-50',
-      color: s.color || 'text-[#00AA13]',
-      rating: s.rating || 5,
-      category: s.category || 'Mitra Food',
-      logo: s.logo || '',
-      banner: s.banner || '',
-      posters: Array.isArray(s.posters) ? s.posters : [],
-      wa: s.wa || '',
-      desc: s.desc || ''
-    };
-    if (idx === -1) {
-      if (s.featured) gonfoodStoresData.unshift(item);
-      else gonfoodStoresData.push(item);
-    } else {
-      gonfoodStoresData[idx] = { ...gonfoodStoresData[idx], ...item };
-    }
-  });
-}
-
-function persistAddedStores() {
-  try {
-    const toSave = mitraStores.filter(s => s && (s.real || s.id > 1000));
-    localStorage.setItem('gonce_added_stores', JSON.stringify(toSave));
-  } catch (e) {
-    try {
-      const lite = mitraStores.filter(s => s && (s.real || s.id > 1000)).map(s => ({ ...s, posters: [] }));
-      localStorage.setItem('gonce_added_stores', JSON.stringify(lite));
-    } catch (e2) {}
-  }
-}
-
-addNewMitraStore = function() {
-  isAddingStore = true;
-  editingStoreId = null;
-  pendingStoreImages = { logo: '', banner: '', posters: [] };
-
-  const title = document.querySelector('#edit-store-modal h3');
-  if (title) title.textContent = 'Tambah Toko Baru';
-
-  const saveBtn = document.querySelector('#edit-store-modal button[onclick="saveEditStore()"]');
-  if (saveBtn) saveBtn.textContent = 'Simpan Toko';
-
-  ['edit-store-name', 'edit-store-wa', 'edit-store-address', 'edit-store-desc', 'edit-store-map-search'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.value = '';
-  });
-
-  const feat = document.getElementById('edit-store-featured');
-  if (feat) feat.checked = true;
-  const off = document.getElementById('edit-store-manual-off');
-  if (off) off.checked = false;
-
-  const latEl = document.getElementById('edit-store-lat');
-  const lngEl = document.getElementById('edit-store-lng');
-  if (latEl) latEl.value = '-7.257472';
-  if (lngEl) lngEl.value = '112.752088';
-
-  const lp = document.getElementById('edit-store-logo-preview');
-  if (lp) lp.innerHTML = '<i class="fa-solid fa-store text-xl"></i>';
-  const bp = document.getElementById('poster-preview-box');
-  if (bp) bp.innerHTML = '';
-
-  if (typeof removeEditStoreLogo === 'function') removeEditStoreLogo();
-  if (typeof removeEditStoreBanner === 'function') removeEditStoreBanner();
-  if (typeof renderStoreHoursInputs === 'function') renderStoreHoursInputs();
-
-  const modal = document.getElementById('edit-store-modal');
-  if (modal) {
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    modal.style.display = 'flex';
-    modal.style.zIndex = '999';
-  }
-  setTimeout(() => document.getElementById('edit-store-name')?.focus(), 200);
-};
-
-const _origOpenEditStoreModal = openEditStoreModal;
-openEditStoreModal = function(storeId) {
-  isAddingStore = false;
-  pendingStoreImages = { logo: '', banner: '', posters: [] };
-  const title = document.querySelector('#edit-store-modal h3');
-  if (title) title.textContent = 'Edit Toko';
-  const saveBtn = document.querySelector('#edit-store-modal button[onclick="saveEditStore()"]');
-  if (saveBtn) saveBtn.textContent = 'Simpan Perubahan';
-  _origOpenEditStoreModal(storeId);
-  const bp = document.getElementById('poster-preview-box');
-  if (bp) bp.innerHTML = '';
-};
-
-saveEditStore = function() {
-  try {
-    const name = (document.getElementById('edit-store-name')?.value || '').trim();
-    if (!name) {
-      showToast('Nama toko wajib diisi!', 'error');
-      return;
-    }
-
-    const logoPreviewImg = document.querySelector('#edit-store-logo-preview img');
-    if (logoPreviewImg && logoPreviewImg.src.startsWith('data:')) {
-      pendingStoreImages.logo = logoPreviewImg.src;
-    }
-    const bannerPreviewImg = document.querySelector('#edit-store-banner-preview img');
-    if (bannerPreviewImg && bannerPreviewImg.src.startsWith('data:')) {
-      pendingStoreImages.banner = bannerPreviewImg.src;
-    }
-
-    const data = {
-      name,
-      wa: (document.getElementById('edit-store-wa')?.value || '').trim(),
-      address: (document.getElementById('edit-store-address')?.value || '').trim() || 'Surabaya',
-      desc: (document.getElementById('edit-store-desc')?.value || '').trim(),
-      active: !(document.getElementById('edit-store-manual-off')?.checked),
-      featured: !!(document.getElementById('edit-store-featured')?.checked),
-      lat: (document.getElementById('edit-store-lat')?.value || '-7.257472').trim(),
-      lng: (document.getElementById('edit-store-lng')?.value || '112.752088').trim()
-    };
-
-    let store;
-    if (isAddingStore || !editingStoreId) {
-      store = {
-        id: Date.now(),
-        real: true,
-        category: 'Mitra Food',
-        color: 'bg-red-600',
-        icon: 'fa-store',
-        bg: 'bg-emerald-50',
-        balance: 0,
-        rating: 5,
-        ...data
-      };
-      if (data.featured) mitraStores.unshift(store);
-      else mitraStores.push(store);
-    } else {
-      store = mitraStores.find(s => String(s.id) === String(editingStoreId))
-           || mitraStores.find(s => (s.name || '').toLowerCase() === name.toLowerCase());
-      if (!store) {
-        showToast('Toko tidak ditemukan, tutup lalu buka lagi', 'error');
-        return;
-      }
-      Object.assign(store, data);
-    }
-
-    if (pendingStoreImages.logo) store.logo = pendingStoreImages.logo;
-    if (pendingStoreImages.banner) store.banner = pendingStoreImages.banner;
-    if (pendingStoreImages.posters.length) store.posters = [...pendingStoreImages.posters];
-
-    syncGonfoodWithMitraStores();
-    persistAddedStores();
-    if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-
-    pendingStoreImages = { logo: '', banner: '', posters: [] };
-    isAddingStore = false;
-    editingStoreId = null;
-
-    const modal = document.getElementById('edit-store-modal');
-    if (modal) {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      modal.style.display = '';
-    }
-    if (typeof closeEditStoreModal === 'function') closeEditStoreModal();
-
-    gonfoodPage = 0;
-    renderAdminStores();
-    renderGonfoodStores();
-    showToast('Toko "' + name + '" tersimpan & tampil di Gonfood!', 'success');
-  } catch (err) {
-    showToast('Gagal simpan: ' + err.message, 'error');
-  }
-};
-
-// Pratinjau logo/banner/poster saat pilih file
-document.addEventListener('change', e => {
-  if (e.target.id === 'edit-store-logo-input' && e.target.files[0]) {
-    readShrink(e.target.files[0], src => pendingStoreImages.logo = src);
-  }
-  if (e.target.id === 'edit-store-banner-input' && e.target.files[0]) {
-    readShrink(e.target.files[0], src => pendingStoreImages.banner = src);
-  }
-});
-
-// Tombol tambah poster menu (hingga 10 poster)
-(function initPosterButton() {
-  const old = document.querySelector('#edit-store-modal input[type="file"][multiple]');
-  if (!old || document.getElementById('btn-add-poster-menu')) return;
-  old.style.display = 'none';
-  const btn = document.createElement('button');
-  btn.id = 'btn-add-poster-menu';
-  btn.type = 'button';
-  btn.textContent = '+ Tambah Poster Menu';
-  btn.className = 'w-full bg-emerald-50 border border-emerald-200 text-[#00AA13] font-extrabold text-xs py-3 rounded-xl';
-  old.after(btn);
-  btn.onclick = () => {
-    const picker = document.createElement('input');
-    picker.type = 'file';
-    picker.accept = 'image/*';
-    picker.onchange = () => {
-      const f = picker.files[0];
-      if (!f) return;
-      readShrink(f, src => {
-        if (!src) return;
-        if (pendingStoreImages.posters.length >= 10) {
-          showToast('Maksimal 10 poster Bosku', 'error');
-          return;
-        }
-        pendingStoreImages.posters.push(src);
-        let box = document.getElementById('poster-preview-box');
-        if (!box) {
-          box = document.createElement('div');
-          box.id = 'poster-preview-box';
-          box.className = 'grid grid-cols-3 gap-2 mt-2';
-          btn.after(box);
-        }
-        const img = document.createElement('img');
-        img.className = 'w-full h-20 object-cover rounded-xl';
-        img.src = src;
-        box.appendChild(img);
-        showToast('Poster ke-' + pendingStoreImages.posters.length + ' masuk, jangan lupa Simpan', 'success');
-      });
-    };
-    picker.click();
-  };
-})();
-
-// Render Gonfood dengan sinkronisasi & tampilan logo
-renderGonfoodStores = function() {
-  syncGonfoodWithMitraStores();
-  const grid = document.getElementById('gonfood-store-grid');
-  if (!grid) return;
-  const query = (document.getElementById('gonfood-search-input')?.value || '').toLowerCase();
-  const items = gonfoodStoresData.filter(s => (s.name || '').toLowerCase().includes(query));
-  grid.innerHTML = items.length ? items.map(s => `
-    <button onclick="openFoodDetail('${(s.name||'').replace(/'/g,"\'")}', '${(s.address||'Surabaya').replace(/'/g,"\'")}', '${s.icon||'fa-store'}', '${s.bg||'bg-emerald-50'}', '${s.color||'text-[#00AA13]'}')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col items-center gap-2">
-      <div class="w-14 h-14 ${s.bg||'bg-emerald-50'} rounded-2xl flex items-center justify-center overflow-hidden">
-        ${s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover">' : '<i class="fa-solid ' + (s.icon||'fa-store') + ' text-2xl ' + (s.color||'text-[#00AA13]') + '"></i>'}
-      </div>
-      <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">${s.name}</span>
-    </button>`).join('')
-    : '<div class="col-span-3 bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">Belum ada toko. Tambahkan dari Admin.</div>';
-  const count = document.getElementById('gonfood-count-text');
-  if (count) count.textContent = 'Menampilkan ' + items.length + ' toko — ketuk logo/toko untuk buka Menu Poster & WhatsApp';
-};
-
-// Logo tampil juga di daftar toko Admin
-const _origRenderAdminStores = renderAdminStores;
-renderAdminStores = function() {
-  _origRenderAdminStores();
-  document.querySelectorAll('#admin-store-list > div').forEach(card => {
-    const s = mitraStores.find(x => card.textContent.includes(x.name));
-    if (s && s.logo) {
-      const box = card.querySelector('div div');
-      if (box) box.innerHTML = '<img src="' + s.logo + '" class="w-full h-full object-cover rounded-lg">';
-    }
-  });
-};
-
-// Tampilkan banner & poster asli di halaman detail toko
-const _origOpenFoodDetail = openFoodDetail;
-openFoodDetail = function(name, ...rest) {
-  _origOpenFoodDetail(name, ...rest);
-  const s = mitraStores.find(x => x.name === name) || gonfoodStoresData.find(x => x.name === name);
-  setTimeout(() => {
-    const page = document.getElementById('page-food-detail');
-    if (!page) return;
-    page.querySelectorAll('h1,h2,h3').forEach(h => {
-      if (h.textContent.trim() === 'Gonce') h.textContent = name;
-    });
-    document.getElementById('store-media-box')?.remove();
-    const box = document.createElement('div');
-    box.id = 'store-media-box';
-    box.className = 'px-4 space-y-3 pb-4';
-    if (s && (s.banner || (s.posters && s.posters.length))) {
-      box.innerHTML = (s.banner ? '<img src="' + s.banner + '" class="w-full aspect-[2/1] object-cover rounded-2xl">' : '')
-        + (s.posters && s.posters.length
-          ? '<p class="font-extrabold text-sm text-slate-800">Poster Daftar Menu</p>'
-            + s.posters.map(p => '<img src="' + p + '" class="w-full rounded-2xl shadow-sm">').join('')
-          : '');
-    } else {
-      box.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-100">Poster menu belum diupload Admin.</div>';
-    }
-    if (page.children[1]) page.children[1].after(box);
-    else page.appendChild(box);
-  }, 350);
-};
-
-// Sinkronisasi saat pindah ke halaman Gonfood
-const _origSwitchPage = switchPage;
-switchPage = function(pageId, isBack) {
-  if (pageId === 'gonfood') {
-    gonfoodPage = 0;
-    const q = document.getElementById('gonfood-search-input');
-    if (q) q.value = '';
-    renderGonfoodStores();
-  }
-  _origSwitchPage(pageId, isBack);
-};
-
-// Sinkronisasi saat load local state
-const _origLoadSharedLocal = loadSharedStateFromLocal;
-loadSharedStateFromLocal = function() {
-  _origLoadSharedLocal();
-  syncGonfoodWithMitraStores();
-};
-
-// === FUNGSI PROFIL & KELUAR ===
-function logoutUser() {
-  localStorage.removeItem('gonce_current_user');
-  updateProfileAuthBtn();
-  switchPage('home');
-  showToast('Sudah keluar. Sampai jumpa lagi!', 'info');
-  setTimeout(() => openUserAuthModal('login'), 500);
-}
-
-function updateProfileAuthBtn() {
-  const me = currentUser();
-  document.querySelectorAll('#page-profile button').forEach(btn => {
-    const t = btn.textContent.trim();
-    if (t === 'Keluar' || t === 'Masuk / Daftar') {
-      const span = btn.querySelector('span');
-      if (me) {
-        if (span) span.textContent = 'Keluar';
-        btn.setAttribute('onclick', 'logoutUser()');
-      } else {
-        if (span) span.textContent = 'Masuk / Daftar';
-        btn.setAttribute('onclick', "openUserAuthModal('login')");
-      }
-    }
-  });
-  if (!me) {
-    const page = document.getElementById('page-profile');
-    if (page) {
-      const h2 = page.querySelector('h2'); if (h2) h2.textContent = 'Tamu';
-      const p = page.querySelector('p'); if (p) p.textContent = 'Belum masuk';
-      const badge = page.querySelector('span');
-      if (badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member';
-    }
-    const bal = document.getElementById('profile-wallet-balance');
-    if (bal) bal.textContent = 'Rp 0';
-  }
-}
-
-const _origApplyProfile = applyProfile;
-applyProfile = function(u) {
-  _origApplyProfile(u);
-  const badge = document.querySelector('#page-profile span');
-  if (badge && u) {
-    badge.innerHTML = '<i class="fa-solid fa-crown"></i> ' + (u.tier && u.tier !== 'Member' ? 'Member ' + u.tier : 'Member');
-  }
-  updateProfileAuthBtn();
-};
-
-document.querySelectorAll('button[aria-label="Masuk"]').forEach(btn => {
-  btn.setAttribute('aria-label', 'Profil');
-  btn.setAttribute('onclick', "switchPage('profile'); updateProfileAuthBtn();");
-});
-
-window.addEventListener('load', () => {
-  syncGonfoodWithMitraStores();
-  renderAdminStores();
-  renderGonfoodStores();
-  updateProfileAuthBtn();
-});
-</script>
-<script>
-// === HILANGKAN IKON GONFOOD ===
-function hideGonfoodIcon(){
-  document.querySelectorAll('#page-home *').forEach(el => {
-    if (el.textContent.trim() === 'Gonfood' && el.children.length === 0) {
-      let tile = el;
-      for (let i = 0; i < 5 && tile.parentElement; i++) {
-        tile = tile.parentElement;
-        if (tile.parentElement && tile.parentElement.className.includes('grid')) break;
-      }
-      tile.remove();
-    }
-  });
-}
-hideGonfoodIcon();
-window.addEventListener('load', hideGonfoodIcon);
-setTimeout(hideGonfoodIcon, 800);
-</script>
-<script>
-// === IKON GONFOOD SAMA GAYA ===
-function addGonfoodIcon2(){
-  document.getElementById('gonfood-home-icon')?.remove();
-  let gonrideTile = null;
-  document.querySelectorAll('#page-home *').forEach(el => {
-    if (el.textContent.trim() === 'Gonride' && el.children.length === 0) {
-      let tile = el;
-      for (let i = 0; i < 5 && tile.parentElement; i++) {
-        tile = tile.parentElement;
-        if (tile.parentElement && tile.parentElement.className.includes('grid')) { gonrideTile = tile; break; }
-      }
-    }
-  });
-  if (!gonrideTile) return;
-  const tile = gonrideTile.cloneNode(true);
-  tile.id = 'gonfood-home-icon';
-  tile.removeAttribute('onclick');
-  tile.onclick = () => switchPage('gonfood');
-  tile.querySelectorAll('*').forEach(el => {
-    if (el.textContent.trim() === 'Gonride' && el.children.length === 0) el.textContent = 'Gonfood';
-    if (el.tagName === 'I') el.className = 'fa-solid fa-burger text-2xl text-sky-600';
-    if (el.tagName === 'IMG') el.remove();
-  });
-  gonrideTile.after(tile);
-}
-addGonfoodIcon2();
-window.addEventListener('load', addGonfoodIcon2);
-setTimeout(addGonfoodIcon2, 900);
-</script>
-<script>
-// === GONFOOD HANYA TOKO ASLI, TITIK ===
-renderGonfoodStores = function(){
-  let saved = [];
-  try { saved = JSON.parse(localStorage.getItem('gonce_added_stores') || '[]'); } catch(e){}
-  saved.forEach(s => {
-    if (!mitraStores.some(x => x.name === s.name)) mitraStores.unshift(s);
-  });
-  const real = mitraStores.filter(s => s.real || saved.some(x => x.name === s.name));
-  const grid = document.getElementById('gonfood-store-grid'); if (!grid) return;
-  const query = (document.getElementById('gonfood-search-input')?.value || '').toLowerCase();
-  const items = real.filter(s => s.name.toLowerCase().includes(query));
-  grid.innerHTML = items.length ? items.map(s => `
-    <button onclick="openFoodDetail('${s.name.replace(/'/g,"\\'")}', '${(s.address||'Bojonegoro').replace(/'/g,"\\'")}', 'fa-store', 'bg-emerald-50', 'text-[#00AA13]')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col items-center gap-2 active:scale-95 transition">
-      <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center overflow-hidden">
-        ${s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover">' : '<i class="fa-solid fa-store text-2xl text-[#00AA13]"></i>'}
-      </div>
-      <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">${s.name}</span>
-    </button>`).join('')
-    : '<div class="col-span-3 bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">Belum ada toko. Tambahkan dari Admin.</div>';
-  const count = document.getElementById('gonfood-count-text');
-  if (count) count.textContent = 'Menampilkan ' + items.length + ' toko — ketuk logo/toko untuk buka Menu Poster & WhatsApp';
-};
-renderGonfoodStores();
-window.addEventListener('load', renderGonfoodStores);
-</script>
-<script>
-// === FINAL: BANNER & POSTER ASLI DI TEMPATNYA ===
-let posterAsli = [], posterIdx = 0;
-function tampilPosterAsli(){
-  const slide = document.getElementById('food-poster-slide');
-  if (!slide || !posterAsli.length) return;
-  slide.innerHTML = '<img src="' + posterAsli[posterIdx] + '" class="w-full object-contain bg-white">';
-  document.getElementById('food-poster-counter').textContent = (posterIdx + 1) + ' / ' + posterAsli.length;
-  document.getElementById('food-poster-dots').innerHTML = posterAsli.map((_, i) =>
-    '<span class="' + (i === posterIdx ? 'w-5 bg-[#00AA13]' : 'w-1.5 bg-slate-300') + ' h-1.5 rounded-full"></span>').join('');
-}
-window.changeFoodPoster = function(arah){
-  if (!posterAsli.length) return;
-  posterIdx = (posterIdx + arah + posterAsli.length) % posterAsli.length;
-  tampilPosterAsli();
-};
-const _openFoodFinal = openFoodDetail;
-openFoodDetail = function(name, ...rest){
-  _openFoodFinal(name, ...rest);
-  const s = mitraStores.find(x => x.name === name) || gonfoodStoresData.find(x => x.name === name) || {};
-  setTimeout(() => {
-    document.getElementById('store-media-box')?.remove();
-    // Banner kuning karangan diganti banner asli
-    const hero = document.querySelector('#page-food-detail .from-amber-300');
-    if (hero && s.banner) {
-      hero.className = 'w-full h-44 rounded-3xl overflow-hidden shadow-md';
-      hero.innerHTML = '<img src="' + s.banner + '" class="w-full h-full object-cover">';
-    }
-    // Logo asli di kartu toko
-    const logo = document.getElementById('food-detail-logo');
-    if (logo && s.logo) logo.innerHTML = '<img src="' + s.logo + '" class="w-full h-full object-cover rounded-2xl">';
-    // Poster karangan diganti poster asli
-    posterAsli = (s.posters && s.posters.length) ? s.posters : (s.poster ? [s.poster] : []);
-    posterIdx = 0;
-    document.querySelectorAll('#page-food-detail h2').forEach(h => {
-      if (h.textContent.includes('Daftar Menu')) h.textContent = 'Daftar Menu & Poster (' + posterAsli.length + ')';
-    });
-    if (posterAsli.length) tampilPosterAsli();
-    else document.getElementById('food-poster-slide').innerHTML =
-      '<div class="p-10 text-center text-xs text-slate-400">Poster belum diupload Admin</div>';
-    // Teks WhatsApp jadi online
-    document.querySelectorAll('#page-food-detail p').forEach(p => {
-      if (p.textContent.includes('WhatsApp Admin')) p.textContent =
-        'Tuliskan menu dan jumlah pesanan sesuai poster. Pesanan langsung masuk online ke toko.';
-    });
-  }, 500);
-};
-// Logo mitra Admin kecil sama yang lain
-const _renderAdminFinal = renderAdminStores;
-renderAdminStores = function(){
-  _renderAdminFinal();
-  document.querySelectorAll('#admin-store-list > div').forEach(card => {
-    const s = mitraStores.find(x => card.textContent.includes(x.name));
-    const box = card.querySelector('div div');
-    if (s && s.logo && box) {
-      box.style.cssText = 'width:56px;height:56px;flex-shrink:0;overflow:hidden;border-radius:14px;';
-      box.innerHTML = '<img src="' + s.logo + '" style="width:56px;height:56px;object-fit:cover;">';
-    }
-  });
-};
-</script>
-<style>
-#food-poster-counter, #food-poster-dots{ display:none !important; }
-#food-poster-slide{ height:auto !important; padding:0 !important; background:transparent !important; }
-#food-poster-slide img{ width:100% !important; height:auto !important; display:block; border-radius:24px; }
-</style>
-<script>
-// === UPLOAD GAMBAR JERNIH ===
-readShrink = function(file, cb){
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      const scale = Math.min(1, 1200 / img.width);
-      c.width = img.width * scale;
-      c.height = img.height * scale;
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      cb(c.toDataURL('image/jpeg', 0.92));
-    };
-    img.onerror = () => cb('');
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-};
-</script>
-<script>
-// === LOGO ADMIN SAMA TOKO BAWAHNYA, FINAL ===
-setInterval(() => {
-  document.querySelectorAll('#admin-store-list > div').forEach(card => {
-    const btn = card.querySelector('button[onclick*="openEditStoreModal"]');
-    if (!btn) return;
-    const id = btn.getAttribute('onclick').match(/\d+/)?.[0];
-    const s = mitraStores.find(x => String(x.id) === id);
-    if (!s || !s.logo) return;
-    const img = card.querySelector('img');
-    if (img && img.parentElement.className.includes('w-9')) return;
-    const header = card.children[0];
-    header.innerHTML = `
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-lg overflow-hidden shrink-0">
-          <img src="${s.logo}" class="w-full h-full object-cover">
-        </div>
-        <div class="min-w-0">
-          <p class="text-xs font-extrabold text-slate-800 truncate">${s.name}</p>
-          <p class="text-[10px] text-slate-500 truncate">${s.category || 'Mitra Food'}</p>
-        </div>
-      </div>
-      <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${s.active ? 'bg-emerald-100 text-[#00AA13]' : 'bg-red-100 text-red-600'}">
-        ${s.active ? 'Tampil' : 'Disembunyikan'}
-      </span>`;
-  });
-}, 500);
-</script>
-<style>
-#page-food-detail .from-amber-300{ display:none !important; }
-</style>
-<script>
-// === HILANGKAN BANNER MITRA FOOD ===
-setInterval(() => {
-  const page = document.getElementById('page-food-detail');
-  if (!page) return;
-  const hero = page.querySelector('.from-amber-300');
-  if (hero) hero.style.display = 'none';
-  // Kalau banner asli sudah menggantikan, sembunyikan juga wadahnya
-  const logo = document.getElementById('food-detail-logo');
-  const card = logo?.closest('div[class*="rounded-3xl"]');
-  let el = card?.previousElementSibling;
-  if (el && el.querySelector('img') && !el.textContent.trim()) el.style.display = 'none';
-}, 500);
-</script>
-<!--
-// === BANNER BUANG TOTAL, KARTU RAPAT ===
-setInterval(() => {
-  const page = document.getElementById('page-food-detail');
-  if (!page || page.offsetParent === null) return;
-  const logo = document.getElementById('food-detail-logo');
-  if (!logo) return;
-  const card = logo.parentElement;
-  const wrap = card.parentElement;
-  // Buang banner di atas kartu toko
-  let el = card.previousElementSibling;
-  while (el) { const prev = el.previousElementSibling; el.remove(); el = prev; }
-  wrap.classList.remove('space-y-4');
-  wrap.style.setProperty('padding-top', '14px', 'important');
-  card.style.setProperty('margin-top', '0', 'important');
-}, 400);
--->
-<style>
-#food-poster-slide{ height:auto !important; min-height:0 !important; }
-#food-poster-slide img{
-  width:100% !important; height:auto !important;
-  object-fit:contain !important; display:block;
-  image-rendering:auto;
-}
-</style>
-<!--
-// === UPLOAD POSTER SUPER JERNIH ===
-function jernih(file, cb){
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      const scale = Math.min(1, 1600 / img.width);
-      c.width = img.width * scale;
-      c.height = img.height * scale;
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      cb(c.toDataURL('image/jpeg', 0.95));
-    };
-    img.onerror = () => cb('');
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-}
-readShrink = jernih;
-if (typeof shrinkImage !== 'undefined') shrinkImage = jernih;
--->
-<!--
-// === UPLOAD PALING JERNIH ===
-function palingJernih(file, cb){
-  const r = new FileReader();
-  r.onload = e => {
-    if (file.size <= 900000) { cb(e.target.result); return; }
-    const img = new Image();
-    img.onload = () => {
-      const c = document.createElement('canvas');
-      const scale = Math.min(1, 1920 / img.width);
-      c.width = img.width * scale;
-      c.height = img.height * scale;
-      const ctx = c.getContext('2d');
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(img, 0, 0, c.width, c.height);
-      cb(c.toDataURL('image/webp', 0.95));
-    };
-    img.onerror = () => cb('');
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-}
-readShrink = palingJernih;
-if (typeof shrinkImage !== 'undefined') shrinkImage = palingJernih;
--->
-<script>
-// === POSTER AMAN TERSIMPAN ===
-function amanJernih(file, cb){
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      let w = Math.min(img.width, 1200), q = 0.85, out = '';
-      for (let i = 0; i < 6; i++) {
-        const c = document.createElement('canvas');
-        c.width = w; c.height = img.height * w / img.width;
-        const ctx = c.getContext('2d');
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, c.width, c.height);
-        out = c.toDataURL('image/jpeg', q);
-        if (out.length < 450000) break;
-        w = Math.round(w * 0.85); q -= 0.07;
-      }
-      cb(out);
-    };
-    img.onerror = () => cb('');
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-}
-readShrink = amanJernih;
-if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
-</script>
-<script>
-// === HAPUS TOKO BENERAN HILANG ===
-const _hapusAsli = deleteMitraStore;
-deleteMitraStore = function(id){
-  _hapusAsli(id);
-  try {
-    const toSave = mitraStores.filter(s => s && (s.real || s.id > 1000));
-    localStorage.setItem('gonce_added_stores', JSON.stringify(toSave));
-  } catch(e) {}
-  renderAdminStores();
-  renderGonfoodStores();
-};
 </script>
 </body>
 </html>
