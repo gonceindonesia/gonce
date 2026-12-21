@@ -6018,5 +6018,22 @@ function fixBanners2(){
 }
 window.addEventListener('load', () => { setTimeout(fixBanners2, 900); setTimeout(fixBanners2, 1800); });
 </script>
+<script>
+// === GABUNG PENGGUNA DAFTAR KE DATA ADMIN ===
+function mergeUsersToAdmin(){
+  if (typeof adminUsersData === 'undefined') return;
+  getSavedUsers().forEach(u => {
+    if (!adminUsersData.some(x => normPhone(x.phone) === normPhone(u.phone))) {
+      adminUsersData.unshift({ id: Date.now() + Math.random(), name: u.name, phone: u.phone, balance: 0, seed: u.name, tier: u.tier || 'Member' });
+    }
+  });
+}
+const _renderAdminUsers = renderAdminUsersPage;
+renderAdminUsersPage = function(){ mergeUsersToAdmin(); _renderAdminUsers(); };
+window.addEventListener('load', () => {
+  mergeUsersToAdmin();
+  try { applyProfile(JSON.parse(localStorage.getItem('gonce_current_user') || 'null')); } catch(e){}
+});
+</script>
 </body>
 </html>
