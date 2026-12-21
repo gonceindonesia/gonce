@@ -6743,5 +6743,64 @@ setInterval(() => {
   card.style.setProperty('margin-top', '0', 'important');
 }, 400);
 </script>
+<style>
+#food-poster-slide{ height:auto !important; min-height:0 !important; }
+#food-poster-slide img{
+  width:100% !important; height:auto !important;
+  object-fit:contain !important; display:block;
+  image-rendering:auto;
+}
+</style>
+<script>
+// === UPLOAD POSTER SUPER JERNIH ===
+function jernih(file, cb){
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const scale = Math.min(1, 1600 / img.width);
+      c.width = img.width * scale;
+      c.height = img.height * scale;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/jpeg', 0.95));
+    };
+    img.onerror = () => cb('');
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+readShrink = jernih;
+if (typeof shrinkImage !== 'undefined') shrinkImage = jernih;
+</script>
+<script>
+// === UPLOAD PALING JERNIH ===
+function palingJernih(file, cb){
+  const r = new FileReader();
+  r.onload = e => {
+    if (file.size <= 900000) { cb(e.target.result); return; }
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas');
+      const scale = Math.min(1, 1920 / img.width);
+      c.width = img.width * scale;
+      c.height = img.height * scale;
+      const ctx = c.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      cb(c.toDataURL('image/webp', 0.95));
+    };
+    img.onerror = () => cb('');
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+readShrink = palingJernih;
+if (typeof shrinkImage !== 'undefined') shrinkImage = palingJernih;
+</script>
 </body>
 </html>
