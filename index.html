@@ -6312,5 +6312,34 @@ const _rSaldo2 = renderAdminSaldoPage;
 renderAdminSaldoPage = function(){ cleanDummyData(); mergeUsersToAdmin(); cleanDummyData(); _rSaldo2(); };
 window.addEventListener('load', () => setTimeout(cleanDummyData, 600));
 </script>
+    <script>
+// === PERBAIKAN PENYIMPANAN PENUH ===
+syncStoresToGonfood = function(){
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('gonce_added_stores') || '[]'); } catch(e){}
+  const extra = mitraStores.filter(s => s.id > 1000);
+  saved.forEach(s => { if (!extra.some(x => x.name === s.name)) extra.push(s); });
+  extra.forEach(s => {
+    if (!mitraStores.some(x => x.name === s.name)) mitraStores.unshift(s);
+    if (s.active !== false && !gonfoodStoresData.some(x => x.name.toLowerCase() === s.name.toLowerCase()))
+      gonfoodStoresData.unshift({ id: s.id, name: s.name, address: s.address || 'Surabaya', icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]', rating: 5, logo: s.logo || '', banner: s.banner || '', posters: s.posters || [] });
+  });
+  try { localStorage.setItem('gonce_added_stores', JSON.stringify(extra)); }
+  catch(e) {
+    try { localStorage.setItem('gonce_added_stores', JSON.stringify(extra.map(s => ({...s, posters: []})))); } catch(e2){}
+  }
+};
+readShrink = function(file, cb){
+  const r = new FileReader();
+  r.onload = e => { const img = new Image(); img.onload = () => {
+    const c = document.createElement('canvas');
+    const scale = Math.min(1, 450 / img.width);
+    c.width = img.width * scale; c.height = img.height * scale;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.6));
+  }; img.src = e.target.result; };
+  r.readAsDataURL(file);
+};
+      </script>
 </body>
 </html>
