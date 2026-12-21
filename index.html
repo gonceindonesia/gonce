@@ -6727,41 +6727,21 @@ setInterval(() => {
 }, 500);
 </script>
 <script>
-// === RAPATKAN KARTU LOGO KE ATAS ===
+// === BANNER BUANG TOTAL, KARTU RAPAT ===
 setInterval(() => {
   const page = document.getElementById('page-food-detail');
   if (!page || page.offsetParent === null) return;
   const logo = document.getElementById('food-detail-logo');
   if (!logo) return;
-  let card = logo;
-  while (card.parentElement && card.parentElement !== page &&
-         !card.className.includes('rounded-3xl')) card = card.parentElement;
-  // Buang semua elemen kosong di atas kartu toko
+  const card = logo.parentElement;
+  const wrap = card.parentElement;
+  // Buang banner di atas kartu toko
   let el = card.previousElementSibling;
-  while (el) {
-    const prev = el.previousElementSibling;
-    if (!el.textContent.includes('Semua Mitra Food')) el.remove();
-    el = prev;
-  }
-  card.style.marginTop = '12px';
-  const wrap = page.firstElementChild;
-  if (wrap) { wrap.style.paddingTop = '16px'; wrap.style.rowGap = '12px'; }
-}, 500);
-</script>
-<script>
-// === TARIK KARTU LOGO RAPAT KE ATAS ===
-setInterval(() => {
-  const page = document.getElementById('page-food-detail');
-  if (!page || page.offsetParent === null) return;
-  const logo = document.getElementById('food-detail-logo');
-  if (!logo) return;
-  let card = logo;
-  while (card.parentElement && card.parentElement !== page &&
-         !card.className.includes('rounded-3xl')) card = card.parentElement;
-  card.style.marginTop = '-44px';
-  let p = card.parentElement;
-  while (p && p !== page) { p.style.paddingTop = '0'; p.style.marginTop = '0'; p = p.parentElement; }
-}, 500);
+  while (el) { const prev = el.previousElementSibling; el.remove(); el = prev; }
+  wrap.classList.remove('space-y-4');
+  wrap.style.setProperty('padding-top', '14px', 'important');
+  card.style.setProperty('margin-top', '0', 'important');
+}, 400);
 </script>
 </body>
 </html>
