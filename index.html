@@ -3936,11 +3936,9 @@
                 const id = which === 'top' ? 'home-top-banner-1' : 'home-bottom-banner-1';
                 const el = document.getElementById(id);
                 if (el) {
-                    el.style.backgroundImage = `url('${e.target.result}')`;
-                    el.style.backgroundSize = 'cover';
-                    el.style.backgroundPosition = 'center';
-                    // keep content readable with slight overlay
-                    el.classList.add('relative');
+                    el.style.backgroundImage = 'none';
+                    el.classList.remove('p-4');
+                    el.innerHTML = `<img src="${e.target.result}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
                 }
                 showToast(which === 'top' ? 'Banner utama Beranda diperbarui!' : 'Banner bawah Beranda diperbarui!', 'success');
                 if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
@@ -5653,7 +5651,11 @@ function applyBranding(){
   if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
   [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
     const el = document.getElementById(id);
-    if (el && src){ el.style.backgroundImage = "url('"+src+"')"; el.style.backgroundSize='cover'; el.style.backgroundPosition='center'; }
+    if (el && src){
+      el.style.backgroundImage = "none";
+      el.classList.remove('p-4');
+      el.innerHTML = `<img src="${src}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
+    }
   });
   Object.keys(branding.icons || {}).forEach(id => {
     const box = document.getElementById('home-icon-' + id);
@@ -5788,6 +5790,37 @@ function runPending(){
 }
 submitUserRegister = function(e){ _reg(e); runPending(); };
 submitUserLogin = function(e){ _login(e); runPending(); };
+</script>
+<script>
+function fixBanners(){
+  document.querySelectorAll('#top-carousel, #bottom-carousel').forEach(car => {
+    car.querySelectorAll('*').forEach(el => {
+      const isLeafText = el.children.length === 0 && el.textContent.trim() !== '';
+      const isSmallLogo = el.tagName === 'IMG' && el.offsetWidth > 0 && el.offsetWidth < 120;
+      if (isLeafText || isSmallLogo) el.style.display = 'none';
+    });
+  });
+}
+window.addEventListener('load', () => { setTimeout(fixBanners, 800); setTimeout(fixBanners, 1500); });
+</script>
+<script>
+function fixBanners2(){
+  document.querySelectorAll('#top-carousel, #bottom-carousel').forEach(car => {
+    car.querySelectorAll('*').forEach(el => {
+      const bg = getComputedStyle(el).backgroundImage;
+      const isBigBg = bg && bg !== 'none' && el.offsetWidth > 200;
+      const isBigImg = el.tagName === 'IMG' && el.offsetWidth > 200;
+      if (isBigBg || isBigImg) el.dataset.keepBanner = '1';
+    });
+    car.querySelectorAll('*').forEach(el => {
+      if (el.dataset.keepBanner) return;
+      if (el.querySelector('[data-keep-banner]')) return;
+      if (el.closest('[data-keep-banner]')) return;
+      el.style.display = 'none';
+    });
+  });
+}
+window.addEventListener('load', () => { setTimeout(fixBanners2, 900); setTimeout(fixBanners2, 1800); });
 </script>
 </body>
 </html>
