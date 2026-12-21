@@ -6364,5 +6364,107 @@ renderAdminStores = function(){
   });
 };
 </script>
+<script>
+// === KOSONGKAN SEMUA TOKO MITRA (SEKALI JALAN) ===
+if (!localStorage.getItem('gonce_stores_cleared')) {
+  localStorage.removeItem('gonce_added_stores');
+  for (let i = mitraStores.length - 1; i >= 0; i--) mitraStores.splice(i, 1);
+  for (let i = gonfoodStoresData.length - 1; i >= 0; i--)
+    if (gonfoodStoresData[i].id > 1000 || gonfoodStoresData[i].logo) gonfoodStoresData.splice(i, 1);
+  if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+  localStorage.setItem('gonce_stores_cleared', '1');
+  window.addEventListener('load', () => { renderAdminStores(); renderGonfoodStores(); });
+}
+</script>
+<script>
+// === TOMBOL KELUAR BENERAN ===
+function logoutUser(){
+  localStorage.removeItem('gonce_current_user');
+  const page = document.getElementById('page-profile');
+  if (page) {
+    const h2 = page.querySelector('h2'); if (h2) h2.textContent = 'Tamu';
+    const p = page.querySelector('p'); if (p) p.textContent = 'Belum masuk';
+    const badge = page.querySelector('span');
+    if (badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member';
+  }
+  switchPage('home');
+  showToast('Sudah keluar. Sampai jumpa lagi!', 'info');
+  setTimeout(() => openUserAuthModal('login'), 500);
+}
+document.querySelectorAll('#page-profile button').forEach(btn => {
+  if (btn.textContent.trim() === 'Keluar') btn.setAttribute('onclick', 'logoutUser()');
+});
+// Perbaiki badge "Member Member"
+const _applyProfile2 = applyProfile;
+applyProfile = function(u){
+  _applyProfile2(u);
+  const badge = document.querySelector('#page-profile span');
+  if (badge && u) badge.innerHTML = '<i class="fa-solid fa-crown"></i> ' + (u.tier && u.tier !== 'Member' ? 'Member ' + u.tier : 'Member');
+};
+</script>
+<script>
+// === TOMBOL MASUK DI PROFIL TAMU ===
+function updateProfileAuthBtn(){
+  const me = currentUser();
+  document.querySelectorAll('#page-profile button').forEach(btn => {
+    const t = btn.textContent.trim();
+    if (t === 'Keluar' || t === 'Masuk / Daftar') {
+      const span = btn.querySelector('span');
+      if (me) { if (span) span.textContent = 'Keluar'; btn.setAttribute('onclick', 'logoutUser()'); }
+      else { if (span) span.textContent = 'Masuk / Daftar'; btn.setAttribute('onclick', "openUserAuthModal('login')"); }
+    }
+  });
+  const bal = document.getElementById('profile-wallet-balance');
+  if (bal && !me) bal.textContent = 'Rp 0';
+}
+const _applyProfile3 = applyProfile;
+applyProfile = function(u){ _applyProfile3(u); updateProfileAuthBtn(); };
+const _logout2 = logoutUser;
+logoutUser = function(){ _logout2(); updateProfileAuthBtn(); };
+window.addEventListener('load', () => setTimeout(updateProfileAuthBtn, 400));
+updateProfileAuthBtn();
+</script>
+<script>
+// === HILANGKAN VOUCHER BAWAAN ===
+const defaultVoucherCodes = ['KITAHEMAT', 'KITAAMAN', 'KIRIMHOKI'];
+function removeDefaultVouchers(){
+  for (let i = vouchers.length - 1; i >= 0; i--)
+    if (defaultVoucherCodes.includes(vouchers[i].code)) vouchers.splice(i, 1);
+  if (state.appliedVoucher && defaultVoucherCodes.includes(state.appliedVoucher.code)) {
+    state.appliedVoucher = null;
+    const t = document.getElementById('applied-voucher-text');
+    if (t) t.textContent = 'Pakai Voucher';
+  }
+}
+const _renderPromos2 = renderPromos;
+renderPromos = function(){ removeDefaultVouchers(); _renderPromos2(); };
+removeDefaultVouchers();
+renderPromos();
+if (typeof renderAdminVouchers === 'function') renderAdminVouchers();
+if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+</script>
+<script>
+// === PROFIL TAMU DARI AWAL ===
+const _updAuthBtn2 = updateProfileAuthBtn;
+updateProfileAuthBtn = function(){
+  _updAuthBtn2();
+  if (!currentUser()) {
+    const page = document.getElementById('page-profile');
+    const h2 = page.querySelector('h2'); if (h2) h2.textContent = 'Tamu';
+    const p = page.querySelector('p'); if (p) p.textContent = 'Belum masuk';
+    const badge = page.querySelector('span');
+    if (badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member';
+  }
+};
+window.addEventListener('load', () => setTimeout(updateProfileAuthBtn, 500));
+updateProfileAuthBtn();
+</script>
+<script>
+// === IKON PROFIL ATAS = PROFIL BAWAH ===
+document.querySelectorAll('button[aria-label="Masuk"]').forEach(btn => {
+  btn.setAttribute('aria-label', 'Profil');
+  btn.setAttribute('onclick', "switchPage('profile'); updateProfileAuthBtn();");
+});
+</script>
 </body>
 </html>
