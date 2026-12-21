@@ -5625,5 +5625,169 @@ function testGmapsConnection(){const k=document.getElementById('admin-gmaps-key-
 function openAdminLoginModal(){const m=document.getElementById('admin-login-modal');m.classList.remove('hidden');m.classList.add('flex');}
 function submitAdminLogin(e){e.preventDefault();const p=document.getElementById('admin-login-pass').value;if(p==='070991'){sessionStorage.setItem('gonce_admin','1');closeAdminLoginModal();switchPage('admin');showToast('Selamat datang Admin!','success');}else{showToast('Password salah!','error');}}
 </script>
+<script>
+// === PERBAIKAN BRANDING GONCE: Logo, Banner, Ikon, QRIS ===
+const BRAND_KEY = 'gonce_branding_v1';
+let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', icons:{} };
+try { branding = Object.assign(branding, JSON.parse(localStorage.getItem(BRAND_KEY) || '{}')); } catch(e) {}
+
+function saveBranding(){
+  try { localStorage.setItem(BRAND_KEY, JSON.stringify(branding)); }
+  catch(e){ showToast('Gambar terlalu besar, pakai gambar lebih kecil ya', 'error'); }
+}
+function shrinkImage(file, cb){
+  const img = new Image();
+  img.onload = () => {
+    const max = 800, r = Math.min(1, max / Math.max(img.width, img.height));
+    const c = document.createElement('canvas');
+    c.width = img.width * r; c.height = img.height * r;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.82));
+  };
+  img.src = URL.createObjectURL(file);
+}
+function applyBranding(){
+  const logoBox = document.querySelector('.home-hero-bg .w-10.h-10');
+  if (logoBox && branding.logo) logoBox.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover rounded-xl">';
+  const prev = document.getElementById('admin-main-logo-preview');
+  if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
+  [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
+    const el = document.getElementById(id);
+    if (el && src){ el.style.backgroundImage = "url('"+src+"')"; el.style.backgroundSize='cover'; el.style.backgroundPosition='center'; }
+  });
+  Object.keys(branding.icons || {}).forEach(id => {
+    const box = document.getElementById('home-icon-' + id);
+    if (box) box.innerHTML = '<img src="'+branding.icons[id]+'" class="w-full h-full object-cover">';
+  });
+  const qPrev = document.getElementById('admin-qris-preview');
+  if (qPrev && branding.qris) qPrev.innerHTML = '<img src="'+branding.qris+'" class="w-full h-auto object-contain">';
+  let qImg = document.getElementById('topup-qris-img');
+  if (!qImg){
+    const modal = document.querySelector('#topup-modal .bg-white');
+    if (modal){ qImg = document.createElement('img'); qImg.id='topup-qris-img'; qImg.className='w-full max-w-[240px] mx-auto rounded-2xl border border-slate-200'; modal.insertBefore(qImg, modal.children[2]); }
+  }
+  if (qImg){ qImg.src = branding.qris || ''; qImg.style.display = branding.qris ? 'block' : 'none'; }
+}
+previewAdminMainLogo = function(event){
+  const f = event.target.files[0]; if(!f) return;
+  shrinkImage(f, src => { branding.logo = src; saveBranding(); applyBranding(); showToast('Logo utama tampil di Beranda!', 'success'); });
+};
+previewAdminQris = function(event){
+  const f = event.target.files[0]; if(!f) return;
+  shrinkImage(f, src => { branding.qris = src; saveBranding(); applyBranding(); showToast('QRIS tampil di Top Up!', 'success'); });
+};
+applyHomeBanner = function(which, event){
+  const f = event.target.files[0]; if(!f) return;
+  shrinkImage(f, src => {
+    if (which === 'top') branding.bannerTop = src; else branding.bannerBottom = src;
+    saveBranding(); applyBranding(); showToast('Banner tersimpan & tampil di Beranda!', 'success');
+  });
+};
+applyHomeServiceIcon = function(id, event){
+  const f = event.target.files[0]; if(!f) return;
+  shrinkImage(f, src => { branding.icons[id] = src; saveBranding(); applyBranding(); showToast('Ikon tersimpan & tampil di Beranda!', 'success'); });
+};
+resetHomeServiceIcon = function(id){ delete branding.icons[id]; saveBranding(); location.reload(); };
+window.addEventListener('load', applyBranding);
+applyBranding();
+</script>
+<script>
+// === PERBAIKAN PROFIL PENGGUNA GONCE ===
+function normPhone(p){ return (p||'').replace(/\D/g,'').replace(/^62/,'0'); }
+function getSavedUsers(){ try { return JSON.parse(localStorage.getItem('gonce_users')||'[]'); } catch(e){ return []; } }
+function applyProfile(u){
+  if(!u) return;
+  const page = document.getElementById('page-profile'); if(!page) return;
+  const img = page.querySelector('img');
+  if(img) img.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + encodeURIComponent(u.name);
+  const h2 = page.querySelector('h2'); if(h2) h2.textContent = u.name;
+  const p = page.querySelector('p'); if(p) p.textContent = u.phone;
+  const badge = page.querySelector('span');
+  if(badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member ' + (u.tier || 'Member');
+  localStorage.setItem('gonce_current_user', JSON.stringify(u));
+}
+submitUserRegister = function(e){
+  e.preventDefault();
+  const name = document.getElementById('user-reg-name').value.trim();
+  const phone = document.getElementById('user-reg-phone').value.trim();
+  if(!name || !phone) return;
+  const users = getSavedUsers().filter(u => normPhone(u.phone) !== normPhone(phone));
+  const u = { name, phone, tier:'Member' };
+  users.unshift(u);
+  localStorage.setItem('gonce_users', JSON.stringify(users));
+  if (typeof adminUsersData !== 'undefined') adminUsersData.unshift({ id:Date.now(), name, phone, balance:0, seed:name, tier:'Member' });
+  if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+  closeUserAuthModal(); e.target.reset(); applyProfile(u);
+  showToast('Akun ' + name + ' berhasil didaftarkan!', 'success');
+  switchPage('profile');
+};
+submitUserLogin = function(e){
+  e.preventDefault();
+  const id = document.getElementById('user-login-id').value.trim();
+  if(!id) return;
+  let u = getSavedUsers().find(x => normPhone(x.phone) === normPhone(id));
+  if(!u && typeof adminUsersData !== 'undefined')
+    u = adminUsersData.find(x => normPhone(x.phone) === normPhone(id));
+  if(!u){
+    showToast('Nomor belum terdaftar, daftar dulu ya', 'error');
+    switchUserAuthTab('register');
+    const ph = document.getElementById('user-reg-phone'); if(ph) ph.value = id;
+    return;
+  }
+  closeUserAuthModal(); e.target.reset(); applyProfile(u);
+  showToast('Berhasil masuk sebagai ' + u.name + '!', 'success');
+  switchPage('profile');
+};
+window.addEventListener('load', () => {
+  try { applyProfile(JSON.parse(localStorage.getItem('gonce_current_user')||'null')); } catch(e){}
+});
+</script>
+<script>
+// === PENJAGA ORDER: BELUM DAFTAR = POPUP DAFTAR ===
+let pendingOrderAction = null;
+function currentUser(){
+  try { return JSON.parse(localStorage.getItem('gonce_current_user') || 'null'); } catch(e){ return null; }
+}
+function guardOrder(action){
+  if (currentUser()) return true;
+  pendingOrderAction = action;
+  openUserAuthModal('register');
+  showToast('Daftar akun dulu ya, biar bisa order', 'info');
+  return false;
+}
+// Gonride, Goncar, Gonsen semua lewat sini
+const _openBooking = openBooking;
+openBooking = function(service){
+  if (!guardOrder(() => _openBooking(service))) return;
+  _openBooking(service);
+};
+// Gonfood: daftar toko tetap bisa dilihat, buka toko wajib daftar
+const _openFoodDetail = openFoodDetail;
+openFoodDetail = function(...args){
+  if (!guardOrder(() => _openFoodDetail(...args))) return;
+  _openFoodDetail(...args);
+};
+// Pengaman terakhir di tombol order
+const _startOrder = startOrderSimulation;
+startOrderSimulation = function(){
+  if (!guardOrder(() => _startOrder())) return;
+  _startOrder();
+};
+const _submitFood = submitFoodOrderToWA;
+submitFoodOrderToWA = function(){
+  if (!guardOrder(() => _submitFood())) return;
+  _submitFood();
+};
+// Habis daftar / masuk, order yang tadi tertahan langsung lanjut
+const _reg = submitUserRegister, _login = submitUserLogin;
+function runPending(){
+  if (currentUser() && pendingOrderAction){
+    const act = pendingOrderAction; pendingOrderAction = null;
+    setTimeout(act, 400);
+  }
+}
+submitUserRegister = function(e){ _reg(e); runPending(); };
+submitUserLogin = function(e){ _login(e); runPending(); };
+</script>
 </body>
 </html>
