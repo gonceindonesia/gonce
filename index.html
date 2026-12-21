@@ -6726,7 +6726,7 @@ setInterval(() => {
   if (el && el.querySelector('img') && !el.textContent.trim()) el.style.display = 'none';
 }, 500);
 </script>
-<script>
+<!--
 // === BANNER BUANG TOTAL, KARTU RAPAT ===
 setInterval(() => {
   const page = document.getElementById('page-food-detail');
@@ -6742,7 +6742,7 @@ setInterval(() => {
   wrap.style.setProperty('padding-top', '14px', 'important');
   card.style.setProperty('margin-top', '0', 'important');
 }, 400);
-</script>
+-->
 <style>
 #food-poster-slide{ height:auto !important; min-height:0 !important; }
 #food-poster-slide img{
@@ -6751,7 +6751,7 @@ setInterval(() => {
   image-rendering:auto;
 }
 </style>
-<script>
+<!--
 // === UPLOAD POSTER SUPER JERNIH ===
 function jernih(file, cb){
   const r = new FileReader();
@@ -6775,8 +6775,8 @@ function jernih(file, cb){
 }
 readShrink = jernih;
 if (typeof shrinkImage !== 'undefined') shrinkImage = jernih;
-</script>
-<script>
+-->
+<!--
 // === UPLOAD PALING JERNIH ===
 function palingJernih(file, cb){
   const r = new FileReader();
@@ -6801,7 +6801,7 @@ function palingJernih(file, cb){
 }
 readShrink = palingJernih;
 if (typeof shrinkImage !== 'undefined') shrinkImage = palingJernih;
-</script>
+-->
 <script>
 // === POSTER AMAN TERSIMPAN ===
 function amanJernih(file, cb){
