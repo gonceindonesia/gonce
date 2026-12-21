@@ -5791,5 +5791,49 @@ function runPending(){
 submitUserRegister = function(e){ _reg(e); runPending(); };
 submitUserLogin = function(e){ _login(e); runPending(); };
 </script>
+<script>
+// === GAMBAR TOKO: LOGO, BANNER, POSTER KESIMPAN ===
+let tmpLogo='', tmpBanner='', tmpPosters=[];
+previewEditStoreLogo=function(e){const f=e.target.files[0];if(!f)return;shrinkImage(f,s=>{tmpLogo=s;document.getElementById('edit-store-logo-preview').innerHTML='<img src="'+s+'" class="w-full h-full object-cover">';});};
+removeEditStoreLogo=function(){tmpLogo='';document.getElementById('edit-store-logo-preview').innerHTML='<i class="fa-solid fa-store text-xl"></i>';};
+previewEditStoreBanner=function(e){const f=e.target.files[0];if(!f)return;shrinkImage(f,s=>{tmpBanner=s;const b=document.getElementById('edit-store-banner-preview');b.className='w-full aspect-[2/1] rounded-2xl overflow-hidden shadow-sm';b.innerHTML='<img src="'+s+'" class="w-full h-full object-cover">';});};
+removeEditStoreBanner=function(){tmpBanner='';document.getElementById('edit-store-banner-preview').innerHTML='';};
+const posterInput=document.querySelector('#edit-store-modal input[multiple]');
+if(posterInput)posterInput.onchange=function(e){[...e.target.files].slice(0,10-tmpPosters.length).forEach(f=>shrinkImage(f,s=>{tmpPosters.push(s);showToast('Poster '+tmpPosters.length+' gambar siap disimpan','success');}));};
+const _openEdit=openEditStoreModal;
+openEditStoreModal=function(id){_openEdit(id);const s=mitraStores.find(x=>x.id===id)||{};tmpLogo=s.logo||'';tmpBanner=s.banner||'';tmpPosters=[...(s.posters||[])];
+ if(tmpLogo)document.getElementById('edit-store-logo-preview').innerHTML='<img src="'+tmpLogo+'" class="w-full h-full object-cover">';
+ if(tmpBanner){const b=document.getElementById('edit-store-banner-preview');b.className='w-full aspect-[2/1] rounded-2xl overflow-hidden shadow-sm';b.innerHTML='<img src="'+tmpBanner+'" class="w-full h-full object-cover">';}};
+const _saveEdit=saveEditStore;
+saveEditStore=function(){const id=editingStoreId,adding=isAddingStore;_saveEdit();
+ const s=adding?mitraStores[mitraStores.length-1]:mitraStores.find(x=>x.id===id);if(!s)return;
+ s.logo=tmpLogo;s.banner=tmpBanner;s.posters=[...tmpPosters];
+ const f=gonfoodStoresData.find(x=>x.name.toLowerCase()===s.name.toLowerCase());
+ if(f){f.logo=tmpLogo;f.banner=tmpBanner;f.posters=s.posters;}
+ saveSharedStateToLocal();renderGonfoodStores();showToast('Gambar toko kesimpan Bosku','success');};
+const _renderFood=renderGonfoodStores;
+renderGonfoodStores=function(){_renderFood();
+ document.querySelectorAll('#gonfood-store-grid button').forEach(btn=>{
+  const name=btn.querySelector('p')?.textContent.trim();
+  const s=mitraStores.find(x=>x.name===name);
+  if(s&&s.logo){const box=btn.querySelector('div');box.innerHTML='<img src="'+s.logo+'" class="w-full h-full object-cover rounded-xl">';}});};
+const _openDetail=openFoodDetail;
+openFoodDetail=function(name,...a){_openDetail(name,...a);
+ const s=mitraStores.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!s)return;
+ if(s.logo)document.getElementById('food-detail-logo').innerHTML='<img src="'+s.logo+'" class="w-full h-full object-cover rounded-2xl">';
+ if(s.banner){const b=document.getElementById('food-detail-banner-icon');b.innerHTML='<img src="'+s.banner+'" class="w-24 h-12 object-cover rounded-xl">';}
+ if(s.posters&&s.posters.length){foodPosterIndex=0;renderFoodPosterSlide();}};
+const _poster=renderFoodPosterSlide;
+renderFoodPosterSlide=function(){
+ const s=mitraStores.find(x=>x.name.toLowerCase()===(currentFoodStore.name||'').toLowerCase());
+ if(s&&s.posters&&s.posters.length){
+  foodPosterIndex=((foodPosterIndex%s.posters.length)+s.posters.length)%s.posters.length;
+  const slide=document.getElementById('food-poster-slide');
+  slide.className='w-full';slide.innerHTML='<img src="'+s.posters[foodPosterIndex]+'" class="w-full h-80 object-cover">';
+  document.getElementById('food-poster-counter').textContent=(foodPosterIndex+1)+' / '+s.posters.length;return;}
+ _poster();};
+changeFoodPoster=function(d){foodPosterIndex+=d;renderFoodPosterSlide();};
+renderGonfoodStores();
+</script>
 </body>
 </html>
