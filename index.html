@@ -6831,5 +6831,18 @@ function amanJernih(file, cb){
 readShrink = amanJernih;
 if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
 </script>
+<script>
+// === HAPUS TOKO BENERAN HILANG ===
+const _hapusAsli = deleteMitraStore;
+deleteMitraStore = function(id){
+  _hapusAsli(id);
+  try {
+    const toSave = mitraStores.filter(s => s && (s.real || s.id > 1000));
+    localStorage.setItem('gonce_added_stores', JSON.stringify(toSave));
+  } catch(e) {}
+  renderAdminStores();
+  renderGonfoodStores();
+};
+</script>
 </body>
 </html>
