@@ -6466,5 +6466,35 @@ document.querySelectorAll('button[aria-label="Masuk"]').forEach(btn => {
   btn.setAttribute('onclick', "switchPage('profile'); updateProfileAuthBtn();");
 });
 </script>
+<script>
+// === HAPUS MITRA BAWAAN UNTUK SEMUA PENGGUNA ===
+function purgeDefaultStores(){
+  const isDefault = s => (!s.id || s.id <= 1000) && !s.logo;
+  for (let i = mitraStores.length - 1; i >= 0; i--)
+    if (isDefault(mitraStores[i])) mitraStores.splice(i, 1);
+  for (let i = gonfoodStoresData.length - 1; i >= 0; i--)
+    if (isDefault(gonfoodStoresData[i])) gonfoodStoresData.splice(i, 1);
+}
+const _rAdminStores3 = renderAdminStores;
+renderAdminStores = function(){ purgeDefaultStores(); _rAdminStores3(); };
+const _rGonfood5 = renderGonfoodStores;
+renderGonfoodStores = function(){ purgeDefaultStores(); _rGonfood5(); };
+purgeDefaultStores();
+renderAdminStores(); renderGonfoodStores();
+</script>
+<script>
+// === SEMUA TOKO ADMIN MASUK GONFOOD ===
+syncStoresToGonfood = function(){
+  mitraStores.forEach(s => {
+    if (!s.id || s.id <= 1000) s.id = 1000 + Math.floor(Math.random() * 900000);
+    let g = gonfoodStoresData.find(x => x.name === s.name);
+    if (!g) { g = { name: s.name }; gonfoodStoresData.unshift(g); }
+    Object.assign(g, s);
+  });
+  try { localStorage.setItem('gonce_added_stores', JSON.stringify(mitraStores)); } catch(e){}
+};
+syncStoresToGonfood();
+renderGonfoodStores();
+</script>
 </body>
 </html>
