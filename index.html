@@ -5835,5 +5835,14 @@ renderFoodPosterSlide=function(){
 changeFoodPoster=function(d){foodPosterIndex+=d;renderFoodPosterSlide();};
 renderGonfoodStores();
 </script>
+<style>
+/* Poster tampil utuh, tidak kepotong */
+#food-poster-slide img{
+  width:100% !important;
+  height:auto !important;
+  object-fit:contain !important;
+  background:#fff;
+}
+</style>
 </body>
 </html>
