@@ -6802,5 +6802,34 @@ function palingJernih(file, cb){
 readShrink = palingJernih;
 if (typeof shrinkImage !== 'undefined') shrinkImage = palingJernih;
 </script>
+<script>
+// === POSTER AMAN TERSIMPAN ===
+function amanJernih(file, cb){
+  const r = new FileReader();
+  r.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      let w = Math.min(img.width, 1200), q = 0.85, out = '';
+      for (let i = 0; i < 6; i++) {
+        const c = document.createElement('canvas');
+        c.width = w; c.height = img.height * w / img.width;
+        const ctx = c.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        out = c.toDataURL('image/jpeg', q);
+        if (out.length < 450000) break;
+        w = Math.round(w * 0.85); q -= 0.07;
+      }
+      cb(out);
+    };
+    img.onerror = () => cb('');
+    img.src = e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+readShrink = amanJernih;
+if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
+</script>
 </body>
 </html>
