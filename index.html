@@ -6035,5 +6035,282 @@ window.addEventListener('load', () => {
   try { applyProfile(JSON.parse(localStorage.getItem('gonce_current_user') || 'null')); } catch(e){}
 });
 </script>
+<script>
+// === PERBAIKAN TAMBAH / KURANG SALDO ADMIN ===
+adjustAdminSaldo = function(id, sign){
+  mergeUsersToAdmin();
+  const input = document.getElementById('saldo-input-' + adminSaldoTab + '-' + id);
+  const amount = parseInt((input?.value || '').replace(/\D/g,''), 10) || 10000;
+  let target = null, role = 'Pengguna';
+  if (adminSaldoTab === 'user') {
+    target = adminUsersData.find(u => String(u.id) === String(id));
+  } else if (adminSaldoTab === 'driver') {
+    target = adminDrivers.find(d => String(d.id) === String(id)); role = 'Mitra Driver';
+  } else {
+    target = mitraStores.find(s => String(s.id) === String(id)); role = 'Mitra Food';
+    if (target && typeof target.balance !== 'number') target.balance = 150000;
+  }
+  if (!target) { showToast('Akun tidak ditemukan', 'error'); return; }
+  target.balance = Math.max(0, (target.balance || 0) + sign * amount);
+  const me = currentUser();
+  if (adminSaldoTab === 'user' && me && normPhone(target.phone) === normPhone(me.phone)) {
+    state.walletBalance = target.balance; updateWalletUI();
+  }
+  if (typeof adminTopupHistory !== 'undefined') adminTopupHistory.unshift({
+    id: 'TOP-' + Math.floor(100 + Math.random() * 900), name: target.name, role,
+    amount, type: sign > 0 ? 'Tambah' : 'Kurang',
+    isoDate: new Date().toISOString().slice(0,10),
+    time: new Date().toTimeString().slice(0,5)
+  });
+  if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+  renderAdminSaldoPage();
+  showToast('Saldo ' + target.name + (sign > 0 ? ' ditambah ' : ' dikurangi ') + formatRp(amount) + ', sekarang ' + formatRp(target.balance), 'success');
+};
+</script>
+<script>
+// === PERBAIKAN TAMBAH TOKO BARU ADMIN ===
+addNewMitraStore = function(){
+  isAddingStore = true; editingStoreId = null;
+  ['edit-store-name','edit-store-wa','edit-store-address','edit-store-desc'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  const feat = document.getElementById('edit-store-featured'); if (feat) feat.checked = true;
+  const off = document.getElementById('edit-store-manual-off'); if (off) off.checked = false;
+  if (typeof renderStoreHoursInputs === 'function') renderStoreHoursInputs();
+  const modal = document.getElementById('edit-store-modal');
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+  modal.style.display = 'flex'; modal.style.zIndex = '999';
+  setTimeout(() => document.getElementById('edit-store-name')?.focus(), 300);
+};
+const _saveEditStore = saveEditStore;
+saveEditStore = function(){
+  if (!isAddingStore) { _saveEditStore(); return; }
+  const name = (document.getElementById('edit-store-name')?.value || '').trim();
+  if (!name) { showToast('Nama toko wajib diisi!', 'error'); return; }
+  const id = Date.now();
+  const address = (document.getElementById('edit-store-address')?.value || '').trim() || 'Surabaya';
+  mitraStores.unshift({
+    id, name, address, category: 'Mitra Food', active: true, featured: true,
+    wa: (document.getElementById('edit-store-wa')?.value || '').trim(),
+    desc: (document.getElementById('edit-store-desc')?.value || '').trim(),
+    color: 'bg-red-600', balance: 0, rating: 5, lat: -7.257472, lng: 112.752088
+  });
+  gonfoodStoresData.unshift({ id, name, address, icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]', rating: 5, category: 'Mitra Food' });
+  isAddingStore = false;
+  const modal = document.getElementById('edit-store-modal');
+  modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = '';
+  renderAdminStores(); renderGonfoodStores();
+  if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+  showToast('Toko "' + name + '" ditambahkan, tampil paling atas & di Gonfood!', 'success');
+};
+</script>
+<script>
+// === SINKRON TOKO ADMIN KE GONFOOD ===
+function syncStoresToGonfood(){
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem('gonce_added_stores') || '[]'); } catch(e){}
+  const extra = mitraStores.filter(s => s.id > 1000);
+  saved.forEach(s => { if (!extra.some(x => x.name === s.name)) extra.push(s); });
+  localStorage.setItem('gonce_added_stores', JSON.stringify(extra));
+  extra.forEach(s => {
+    if (!mitraStores.some(x => x.name === s.name)) mitraStores.unshift(s);
+    if (s.active !== false && !gonfoodStoresData.some(x => x.name.toLowerCase() === s.name.toLowerCase())) {
+      gonfoodStoresData.unshift({ id: s.id, name: s.name, address: s.address || 'Surabaya', icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]', rating: 5, category: s.category || 'Mitra Food' });
+    }
+  });
+}
+const _renderGonfood = renderGonfoodStores;
+renderGonfoodStores = function(){ syncStoresToGonfood(); _renderGonfood(); };
+const _switchPage = switchPage;
+switchPage = function(pageId, isBack){
+  if (pageId === 'gonfood') {
+    gonfoodPage = 0;
+    const q = document.getElementById('gonfood-search-input'); if (q) q.value = '';
+  }
+  _switchPage(pageId, isBack);
+};
+window.addEventListener('load', () => setTimeout(() => { syncStoresToGonfood(); renderGonfoodStores(); }, 500));
+</script>
+<script>
+// === SIMPAN LOGO, BANNER & POSTER MENU TOKO ===
+let pendingStoreImages = { logo:'', banner:'', posters:[] };
+function readShrink(file, cb){
+  const r = new FileReader();
+  r.onload = e => { const img = new Image(); img.onload = () => {
+    const c = document.createElement('canvas');
+    const scale = Math.min(1, 700 / img.width);
+    c.width = img.width * scale; c.height = img.height * scale;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    cb(c.toDataURL('image/jpeg', 0.75));
+  }; img.src = e.target.result; };
+  r.readAsDataURL(file);
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'edit-store-logo-input' && e.target.files[0])
+    readShrink(e.target.files[0], src => pendingStoreImages.logo = src);
+  if (e.target.id === 'edit-store-banner-input' && e.target.files[0])
+    readShrink(e.target.files[0], src => pendingStoreImages.banner = src);
+  if (e.target.type === 'file' && e.target.multiple && e.target.closest('#edit-store-modal')) {
+    pendingStoreImages.posters = [];
+    [...e.target.files].slice(0,10).forEach(f => readShrink(f, src => pendingStoreImages.posters.push(src)));
+  }
+});
+const _saveStore2 = saveEditStore;
+saveEditStore = function(){
+  const name = (document.getElementById('edit-store-name')?.value || '').trim();
+  _saveStore2();
+  const apply = list => { const s = list.find(x => x.name === name); if (s) Object.assign(s, pendingStoreImages); };
+  apply(mitraStores); apply(gonfoodStoresData);
+  syncStoresToGonfood();
+  try { localStorage.setItem('gonce_added_stores', JSON.stringify(mitraStores.filter(s => s.id > 1000))); } catch(e){}
+  pendingStoreImages = { logo:'', banner:'', posters:[] };
+  renderAdminStores(); renderGonfoodStores();
+};
+// Tampilkan logo di kotak Gonfood + hapus toko dobel
+const _renderGonfood2 = renderGonfoodStores;
+renderGonfoodStores = function(){
+  const seen = new Set();
+  gonfoodStoresData = gonfoodStoresData.filter(s => seen.has(s.name) ? false : seen.add(s.name));
+  _renderGonfood2();
+  document.querySelectorAll('#gonfood-store-grid > *').forEach(tile => {
+    const s = gonfoodStoresData.find(x => tile.textContent.includes(x.name));
+    if (s && s.logo) {
+      const box = tile.querySelector('div');
+      if (box) box.innerHTML = '<img src="' + s.logo + '" class="w-full h-full object-cover rounded-2xl">';
+    }
+  });
+};
+// Tampilkan banner + poster di halaman detail toko
+const _openFood2 = openFoodDetail;
+openFoodDetail = function(name, ...rest){
+  _openFood2(name, ...rest);
+  const s = mitraStores.find(x => x.name === name) || gonfoodStoresData.find(x => x.name === name);
+  if (!s) return;
+  setTimeout(() => {
+    const page = document.getElementById('page-food-detail'); if (!page) return;
+    document.getElementById('store-media-box')?.remove();
+    if (!s.banner && !(s.posters && s.posters.length)) return;
+    const box = document.createElement('div');
+    box.id = 'store-media-box'; box.className = 'px-4 space-y-3';
+    box.innerHTML = (s.banner ? '<img src="' + s.banner + '" class="w-full aspect-[2/1] object-cover rounded-2xl">' : '')
+      + (s.posters || []).map(p => '<img src="' + p + '" class="w-full rounded-2xl">').join('');
+    page.children[1]?.after(box);
+  }, 300);
+};
+</script>
+<script>
+// === SIMPAN TOKO VERSI FINAL (TAMBAH + EDIT) ===
+saveEditStore = function(){
+  try {
+    const name = (document.getElementById('edit-store-name')?.value || '').trim();
+    if (!name) { showToast('Nama toko wajib diisi!', 'error'); return; }
+    const data = {
+      name,
+      wa: (document.getElementById('edit-store-wa')?.value || '').trim(),
+      address: (document.getElementById('edit-store-address')?.value || '').trim() || 'Surabaya',
+      desc: (document.getElementById('edit-store-desc')?.value || '').trim(),
+      active: !(document.getElementById('edit-store-manual-off')?.checked),
+      featured: !!(document.getElementById('edit-store-featured')?.checked)
+    };
+    let store;
+    if (isAddingStore) {
+      store = { id: Date.now(), category: 'Mitra Food', color: 'bg-red-600', balance: 0, rating: 5, ...data };
+      mitraStores.unshift(store);
+    } else {
+      store = mitraStores.find(s => String(s.id) === String(editingStoreId))
+           || mitraStores.find(s => s.name === name);
+      if (!store) { showToast('Toko tidak ditemukan, tutup lalu buka lagi', 'error'); return; }
+      Object.assign(store, data);
+    }
+    if (pendingStoreImages.logo) store.logo = pendingStoreImages.logo;
+    if (pendingStoreImages.banner) store.banner = pendingStoreImages.banner;
+    if (pendingStoreImages.posters.length) store.posters = pendingStoreImages.posters;
+    let food = gonfoodStoresData.find(x => String(x.id) === String(store.id) || x.name === name);
+    if (!food) { food = { id: store.id, icon: 'fa-store', bg: 'bg-emerald-50', color: 'text-[#00AA13]', rating: 5 }; gonfoodStoresData.unshift(food); }
+    Object.assign(food, { name: store.name, address: store.address, logo: store.logo || '', banner: store.banner || '', posters: store.posters || [] });
+    pendingStoreImages = { logo:'', banner:'', posters:[] };
+    isAddingStore = false; editingStoreId = null;
+    const modal = document.getElementById('edit-store-modal');
+    modal.classList.add('hidden'); modal.classList.remove('flex'); modal.style.display = '';
+    try { localStorage.setItem('gonce_added_stores', JSON.stringify(mitraStores.filter(s => s.id > 1000))); } catch(e){}
+    if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+    renderAdminStores(); renderGonfoodStores();
+    showToast('Toko "' + name + '" tersimpan!', 'success');
+  } catch(err) {
+    showToast('Gagal simpan: ' + err.message, 'error');
+  }
+};
+</script>
+<script>
+// === PERBAIKAN ERROR CONSTANT GONFOOD ===
+const _renderGonfood3 = renderGonfoodStores;
+renderGonfoodStores = function(){
+  const seen = new Set();
+  for (let i = gonfoodStoresData.length - 1; i >= 0; i--) {
+    if (seen.has(gonfoodStoresData[i].name)) gonfoodStoresData.splice(i, 1);
+    else seen.add(gonfoodStoresData[i].name);
+  }
+  syncStoresToGonfood();
+  document.querySelectorAll('#gonfood-store-grid');
+  _renderGonfood3.__proto__; // no-op
+  // panggil render asli lewat switch halaman gonfood
+  const grid = document.getElementById('gonfood-store-grid');
+  if (grid) {
+    const query = (document.getElementById('gonfood-search-input')?.value || '').toLowerCase();
+    const items = gonfoodStoresData.filter(s => s.name.toLowerCase().includes(query));
+    grid.innerHTML = items.slice(0, 11).map(s => `
+      <button onclick="openFoodDetail('${s.name.replace(/'/g,"\\'")}', '${(s.address||'Surabaya').replace(/'/g,"\\'")}', '${s.icon||'fa-store'}', '${s.bg||'bg-emerald-50'}', '${s.color||'text-[#00AA13]'}')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col items-center gap-2">
+        <div class="w-14 h-14 ${s.bg||'bg-emerald-50'} rounded-2xl flex items-center justify-center overflow-hidden">
+          ${s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover">' : '<i class="fa-solid ' + (s.icon||'fa-store') + ' text-2xl ' + (s.color||'text-[#00AA13]') + '"></i>'}
+        </div>
+        <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">${s.name}</span>
+      </button>`).join('');
+    const count = document.getElementById('gonfood-count-text');
+    if (count) count.textContent = 'Menampilkan ' + items.length + ' toko — ketuk logo/toko untuk buka Menu Poster & WhatsApp';
+  }
+};
+</script>
+<script>
+// === GONFOOD HANYA TOKO ASLI DARI ADMIN ===
+const _renderGonfood4 = renderGonfoodStores;
+renderGonfoodStores = function(){
+  syncStoresToGonfood();
+  const grid = document.getElementById('gonfood-store-grid'); if (!grid) return;
+  const query = (document.getElementById('gonfood-search-input')?.value || '').toLowerCase();
+  const items = gonfoodStoresData.filter(s =>
+    (s.id > 1000 || s.logo) && s.name.toLowerCase().includes(query));
+  grid.innerHTML = items.length ? items.map(s => `
+    <button onclick="openFoodDetail('${s.name.replace(/'/g,"\\'")}', '${(s.address||'Surabaya').replace(/'/g,"\\'")}', 'fa-store', 'bg-emerald-50', 'text-[#00AA13]')" class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex flex-col items-center gap-2">
+      <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center overflow-hidden">
+        ${s.logo ? '<img src="' + s.logo + '" class="w-full h-full object-cover">' : '<i class="fa-solid fa-store text-2xl text-[#00AA13]"></i>'}
+      </div>
+      <span class="text-[11px] font-bold text-slate-800 text-center leading-tight">${s.name}</span>
+    </button>`).join('')
+    : '<div class="col-span-3 bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">Belum ada toko. Tambahkan dari Admin.</div>';
+  const count = document.getElementById('gonfood-count-text');
+  if (count) count.textContent = 'Menampilkan ' + items.length + ' toko — ketuk logo/toko untuk buka Menu Poster & WhatsApp';
+};
+</script>
+<script>
+// === HILANGKAN DRIVER & PENGGUNA BAWAAN ===
+function cleanDummyData(){
+  if (typeof adminDrivers !== 'undefined')
+    for (let i = adminDrivers.length - 1; i >= 0; i--)
+      if (!(adminDrivers[i].id > 1000)) adminDrivers.splice(i, 1);
+  if (typeof adminUsersData !== 'undefined')
+    for (let i = adminUsersData.length - 1; i >= 0; i--)
+      if (!(adminUsersData[i].id > 1000)) adminUsersData.splice(i, 1);
+  if (typeof pendingDrivers !== 'undefined')
+    for (let i = pendingDrivers.length - 1; i >= 0; i--)
+      if (!(pendingDrivers[i].id > 1000)) pendingDrivers.splice(i, 1);
+}
+const _rDriver = renderAdminDriverPage;
+renderAdminDriverPage = function(){ cleanDummyData(); _rDriver(); };
+const _rUsers2 = renderAdminUsersPage;
+renderAdminUsersPage = function(){ cleanDummyData(); mergeUsersToAdmin(); cleanDummyData(); _rUsers2(); };
+const _rSaldo2 = renderAdminSaldoPage;
+renderAdminSaldoPage = function(){ cleanDummyData(); mergeUsersToAdmin(); cleanDummyData(); _rSaldo2(); };
+window.addEventListener('load', () => setTimeout(cleanDummyData, 600));
+</script>
 </body>
 </html>
