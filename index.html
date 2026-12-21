@@ -6340,6 +6340,29 @@ readShrink = function(file, cb){
   }; img.src = e.target.result; };
   r.readAsDataURL(file);
 };
-      </script>
+</script>
+<script>
+// === AMBIL LOGO/BANNER DARI PRATINJAU FORM ===
+const _saveStore3 = saveEditStore;
+saveEditStore = function(){
+  const logoImg = document.querySelector('#edit-store-logo-preview img');
+  if (logoImg && logoImg.src.startsWith('data:')) pendingStoreImages.logo = logoImg.src;
+  const bannerImg = document.querySelector('#edit-store-banner-preview img');
+  if (bannerImg && bannerImg.src.startsWith('data:')) pendingStoreImages.banner = bannerImg.src;
+  _saveStore3();
+};
+// Logo tampil juga di daftar toko Admin
+const _rAdminStores = renderAdminStores;
+renderAdminStores = function(){
+  _rAdminStores();
+  document.querySelectorAll('#admin-store-list > div').forEach(card => {
+    const s = mitraStores.find(x => card.textContent.includes(x.name));
+    if (s && s.logo) {
+      const box = card.querySelector('div div');
+      if (box) box.innerHTML = '<img src="' + s.logo + '" class="w-full h-full object-cover rounded-lg">';
+    }
+  });
+};
+</script>
 </body>
 </html>
