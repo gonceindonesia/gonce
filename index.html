@@ -2404,9 +2404,10 @@
                         <label class="font-bold text-slate-700">Lokasi toko pada peta</label>
                         <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-2 bg-white">
                             <i class="fa-solid fa-magnifying-glass text-[#00AA13] text-xs"></i>
-                            <input id="edit-store-map-search" type="text" placeholder="Cari alamat toko..." oninput="if(this.value.length>2)reloadMapIframe('edit-store-map-iframe', this.value+' Surabaya', 14)" class="w-full outline-none text-xs text-slate-700">
+                            <input id="edit-store-map-search" type="text" placeholder="Cari nama toko atau alamat lengkap..." autocomplete="off" class="w-full outline-none text-xs text-slate-700">
                         </div>
                         <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                            <div id="edit-store-live-map" style="position:absolute;inset:0;z-index:2"></div>
                             <iframe
                                 id="edit-store-map-iframe"
                                 class="absolute inset-0 w-full h-full border-0"
@@ -8479,54 +8480,7 @@ document.addEventListener('click', function(e){
   },1000);
 })();
 </script>
-<script>
-// Edit Toko Admin & Mitra Food: peta ikut koordinat toko
-(function(){
-  let titikTerakhir='', cariTerakhir='';
 
-  setInterval(()=>{
-    const f=document.getElementById('edit-store-map-iframe');
-    if(!f || !f.offsetParent) return;
-
-    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
-    const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
-    const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
-    const cari=document.getElementById('edit-store-map-search');
-
-    if(cari && cari.value.trim().length>2 && cari.value!==cariTerakhir){
-      cariTerakhir=cari.value;
-      setTimeout(()=>{
-        f.src='https://maps.google.com/maps?q='+
-          encodeURIComponent(cari.value.trim())+'&z=16&output=embed';
-      },600);
-      return;
-    }
-
-    if(!latEl || !lngEl) return;
-    const titik=latEl.value+','+lngEl.value;
-    if(titik!==titikTerakhir){
-      titikTerakhir=titik;
-      f.src='https://maps.google.com/maps?q='+titik+'&z=16&output=embed';
-    }
-  },800);
-
-  document.addEventListener('click',e=>{
-    if(!/Gunakan GPS Lokasi Saya/i.test(e.target.textContent)) return;
-    navigator.geolocation?.getCurrentPosition(p=>{
-      const lat=p.coords.latitude, lng=p.coords.longitude;
-      localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
-      const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
-      const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
-      const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
-      if(latEl) latEl.value=lat.toFixed(6);
-      if(lngEl) lngEl.value=lng.toFixed(6);
-      const f=document.getElementById('edit-store-map-iframe');
-      if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
-    },err=>alert('GPS gagal: '+err.message),
-    {enableHighAccuracy:true,timeout:15000});
-  },true);
-})();
-</script>
 <script>
 // Bersihkan data demo
 (function(){
@@ -8580,62 +8534,7 @@ document.addEventListener('click', function(e){
   },800);
 })();
 </script>
-<script>
-// Edit Toko: pencarian alamat di peta
-(function(){
-  let timer=null;
 
-  function kolomKoordinat(){
-    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
-    return {
-      lat:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12),
-      lng:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142)
-    };
-  }
-
-  function pindah(lat,lng,nama){
-    const k=kolomKoordinat();
-    if(k.lat) k.lat.value=(+lat).toFixed(6);
-    if(k.lng) k.lng.value=(+lng).toFixed(6);
-    const f=document.getElementById('edit-store-map-iframe');
-    if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
-    const alamat=[...document.querySelectorAll('input')]
-      .find(i=>i.offsetParent && i.value==='Bojonegoro');
-    if(alamat && nama) alamat.value=nama;
-    document.getElementById('gonce-hasil-cari')?.remove();
-  }
-
-  document.addEventListener('input',e=>{
-    if(e.target.id!=='edit-store-map-search') return;
-    e.stopPropagation(); e.stopImmediatePropagation();
-    const kata=e.target.value.trim();
-    clearTimeout(timer);
-    document.getElementById('gonce-hasil-cari')?.remove();
-    if(kata.length<3) return;
-
-    timer=setTimeout(async()=>{
-      try{
-        const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q='+encodeURIComponent(kata));
-        const hasil=await r.json();
-        const kotak=document.createElement('div');
-        kotak.id='gonce-hasil-cari';
-        kotak.style.cssText='background:#fff;border:1px solid #ddd;border-radius:12px;margin:6px 0;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12)';
-        kotak.innerHTML=hasil.length
-          ? hasil.map((h,i)=>'<div data-i="'+i+'" style="padding:10px 12px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer">📍 '+h.display_name+'</div>').join('')
-          : '<div style="padding:10px 12px;font-size:13px">Alamat tidak ditemukan, coba tambah nama kota</div>';
-        e.target.insertAdjacentElement('afterend',kotak);
-        kotak.querySelectorAll('[data-i]').forEach(el=>{
-          el.onclick=()=>{
-            const h=hasil[+el.dataset.i];
-            e.target.value=h.display_name;
-            pindah(h.lat,h.lon,h.display_name);
-          };
-        });
-      }catch(_){}
-    },700);
-  },true);
-})();
-</script>
 <script>
 // Tombol silang Edit/Tambah Toko bisa diklik
 (function(){
@@ -8728,5 +8627,101 @@ document.addEventListener('click', function(e){
   },800);
 })();
 </script>
+<script>
+// Perbaiki tampilan hasil pencarian Edit Toko
+(function(){
+  setInterval(()=>{
+    ['gonce-hasil-cari','gonce-hasil-cari2'].forEach(id=>{
+      const kotak=document.getElementById(id);
+      const cari=document.getElementById('edit-store-map-search');
+      if(!kotak || !cari) return;
+      const baris=cari.closest('div');
+      if(kotak.parentElement===baris){
+        baris.insertAdjacentElement('afterend',kotak);
+      }
+      kotak.style.cssText='display:block;width:100%;background:#fff;'
+        +'border:1px solid #ddd;border-radius:12px;margin:6px 0;'
+        +'max-height:240px;overflow-y:auto;box-shadow:0 4px 14px rgba(0,0,0,.12)';
+    });
+  },400);
+})();
+</script>
+
+<script>
+// Google Maps untuk Edit/Tambah Toko: gunakan SDK dan API key Admin yang sama.
+(function(){
+ const el=id=>document.getElementById(id);
+ let map, marker, autocomplete, ready=false, lastOpen=false;
+ const latEl=()=>el('edit-store-lat'), lngEl=()=>el('edit-store-lng');
+ const modal=()=>el('edit-store-modal');
+ const visible=()=>modal() && !modal().classList.contains('hidden') && getComputedStyle(modal()).display!=='none';
+ function coords(){
+   const a=latEl().value.trim(), b=lngEl().value.trim();
+   if(!a||!b) return null;
+   const lat=Number(a),lng=Number(b);
+   return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat,lng}:null;
+ }
+ function setPoint(p,center=true){
+   if(!p) return;
+   latEl().value=Number(p.lat).toFixed(6);
+   lngEl().value=Number(p.lng).toFixed(6);
+   if(marker) marker.setPosition(p);
+   if(map && center){map.setCenter(p);map.setZoom(17);}
+ }
+ function init(){
+   if(!visible() || typeof loadGoogleMapsAPI!=='function') return;
+   loadGoogleMapsAPI(ok=>{
+     if(!ok || !window.google?.maps?.Map || !visible()) return;
+     const p=coords()||{lat:-7.150000,lng:111.880000};
+     if(!map){
+       map=new google.maps.Map(el('edit-store-live-map'),{center:p,zoom:16,mapTypeControl:true,streetViewControl:false,fullscreenControl:true});
+       marker=new google.maps.Marker({map,position:p,draggable:true});
+       marker.addListener('dragend',e=>{if(e.latLng)setPoint({lat:e.latLng.lat(),lng:e.latLng.lng()},false);});
+       map.addListener('click',e=>{if(e.latLng)setPoint({lat:e.latLng.lat(),lng:e.latLng.lng()},false);});
+     } else {google.maps.event.trigger(map,'resize');setPoint(p);}
+     if(!autocomplete && google.maps.places?.Autocomplete){
+       const search=el('edit-store-map-search');
+       autocomplete=new google.maps.places.Autocomplete(search,{componentRestrictions:{country:'id'},fields:['name','formatted_address','geometry','place_id']});
+       autocomplete.bindTo('bounds',map);
+       autocomplete.addListener('place_changed',()=>{
+         const place=autocomplete.getPlace();
+         if(!place.geometry?.location){if(typeof showToast==='function')showToast('Pilih toko dari hasil Google Maps','error');return;}
+         setPoint({lat:place.geometry.location.lat(),lng:place.geometry.location.lng()});
+         search.value=[place.name,place.formatted_address].filter(Boolean).join(' — ');
+         if(place.formatted_address) el('edit-store-address').value=place.formatted_address;
+         if(place.name) el('edit-store-name').value=place.name;
+       });
+     }
+   });
+ }
+ // Keep coordinates and marker in sync when edited manually.
+ document.addEventListener('change',e=>{
+   if(e.target===latEl()||e.target===lngEl()) {const p=coords();if(p)setPoint(p);}
+ });
+ // The original GPS handler uses a fixed point; replace it for this modal.
+ document.addEventListener('click',e=>{
+   const b=e.target.closest('button');
+   if(!b||!modal()?.contains(b)||!/Gunakan GPS Lokasi Saya/i.test(b.textContent))return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(!navigator.geolocation){if(typeof showToast==='function')showToast('GPS tidak tersedia','error');return;}
+   navigator.geolocation.getCurrentPosition(p=>setPoint({lat:p.coords.latitude,lng:p.coords.longitude}),err=>{if(typeof showToast==='function')showToast('GPS gagal: '+err.message,'error');},{enableHighAccuracy:true,timeout:15000});
+ },true);
+ // Detect modal opening after existing Admin form has populated the store.
+ const observer=new MutationObserver(()=>{
+   const open=visible();
+   if(open&&!lastOpen){
+     lastOpen=true;
+     el('edit-store-map-search').value='';
+     setTimeout(init,100);
+   } else if(!open)lastOpen=false;
+ });
+ if(modal())observer.observe(modal(),{attributes:true,attributeFilter:['class','style']});
+ // Google Maps suggestions must remain above the modal.
+ const style=document.createElement('style');
+ style.textContent='.pac-container{z-index:1000000!important;}';
+ document.head.appendChild(style);
+})();
+</script>
+
 </html>
 
