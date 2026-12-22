@@ -2136,14 +2136,8 @@
 
             <!-- Google Maps View for Gonride / Goncar / Gonsen -->
             <div class="relative flex-1 bg-slate-200 overflow-hidden">
-                <iframe
-                    id="booking-gmaps-iframe"
-                    class="w-full h-full border-0"
-                    loading="lazy"
-                    allowfullscreen
-                    referrerpolicy="no-referrer-when-downgrade"
-                    src="https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed">
-                </iframe>
+                <div id="booking-gmaps-real" class="w-full h-full" aria-label="Google Maps lokasi jemput dan tujuan"></div>
+                <div id="booking-map-status" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm text-slate-600 p-4 text-center">Memuat Google Maps…</div>
 
                 <!-- Floating Map Legend -->
                 <div class="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow text-[10px] font-bold flex items-center gap-3 z-10">
@@ -4640,10 +4634,9 @@
                         const lat = pos.coords.latitude.toFixed(5);
                         const lng = pos.coords.longitude.toFixed(5);
                         pickupInput.value = 'Lokasi saya (GPS)';
-                        const iframe = document.getElementById('booking-gmaps-iframe');
-                        const destVal = document.getElementById('select-dest')?.value.trim();
-                        if (iframe && !destVal) {
-                            iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+                        if (typeof gmapsPickupPos !== 'undefined') {
+                            gmapsPickupPos = {lat: Number(lat), lng: Number(lng)};
+                            if (typeof updateBookingMapMarkers === 'function') updateBookingMapMarkers();
                         }
                         if (!silent) showToast('Lokasi penjemputan diperbarui ke posisi Anda!', 'success');
                         updateBookingCalculation();
@@ -4794,14 +4787,6 @@
 
             const pName = pickupInput.value.trim();
             const dName = destInput.value.trim();
-
-            // Update Google Maps iframe when user types a destination or pickup
-            const iframe = document.getElementById('booking-gmaps-iframe');
-            if (iframe && (dName.length > 2 || pName.length > 2)) {
-                const targetQuery = dName.length > 2 ? dName : pName;
-                const query = encodeURIComponent(`${targetQuery} Surabaya`);
-                iframe.src = `https://maps.google.com/maps?q=${query}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-            }
 
             const p = locations.find(l => l.name.toLowerCase() === pName.toLowerCase());
             const d = locations.find(l => l.name.toLowerCase() === dName.toLowerCase());
@@ -8158,8 +8143,10 @@ function ensureMapDiv(iframeId, divId) {
 // 1. Peta Booking (Gonride / Goncar / Gonsen) + Places Autocomplete
 function initBookingGoogleMap() {
     if (!gmapsLoaded) return;
-    const container = ensureMapDiv('booking-gmaps-iframe', 'booking-gmaps-real');
+    const container = document.getElementById('booking-gmaps-real');
     if (!container) return;
+    const status = document.getElementById('booking-map-status');
+    if (status) status.style.display = 'none';
 
     const defaultCenter = { lat: -7.1500, lng: 111.8800 }; // Bojonegoro
     if (!gmapsBookingMap) {
@@ -8167,11 +8154,12 @@ function initBookingGoogleMap() {
             center: defaultCenter,
             zoom: 13,
             mapTypeControl: true,
-            mapTypeControlOptions:{style:google.maps.MapTypeControlStyle.DROPDOWN_MENU,position:google.maps.ControlPosition.TOP_LEFT,mapTypeIds:['roadmap','satellite','hybrid']},
             streetViewControl: false,
-            fullscreenControl: false
+            fullscreenControl: true
         });
     }
+    google.maps.event.trigger(gmapsBookingMap, 'resize');
+    updateBookingMapMarkers();
 
     const pickupInput = document.getElementById('select-pickup');
     const destInput = document.getElementById('select-dest');
@@ -8271,6 +8259,19 @@ function updateBookingMapMarkers() {
         gmapsBookingMap.setZoom(15);
     }
 }
+
+// Jangan gunakan koordinat lama jika alamat booking diketik ulang.
+document.addEventListener('input', function(e) {
+    if (e.target.id !== 'select-pickup' && e.target.id !== 'select-dest') return;
+    if (e.target.id === 'select-pickup') {
+        gmapsPickupPos = null;
+        if (gmapsPickupMarker) { gmapsPickupMarker.setMap(null); gmapsPickupMarker = null; }
+    } else {
+        gmapsDestPos = null;
+        if (gmapsDestMarker) { gmapsDestMarker.setMap(null); gmapsDestMarker = null; }
+    }
+    if (gmapsRouteLine) { gmapsRouteLine.setMap(null); gmapsRouteLine = null; }
+});
 
 // 2. Peta Driver Admin (Menampilkan SEMUA Titik Lokasi Driver Online & Offline)
 function renderRealAdminDriverMarkers() {
@@ -8381,7 +8382,13 @@ if (typeof openBooking === 'function') {
     const _origOpenBookingGM = openBooking;
     openBooking = function(service) {
         _origOpenBookingGM(service);
-        loadGoogleMapsAPI(() => initBookingGoogleMap());
+        loadGoogleMapsAPI((ok) => {
+            if (ok) requestAnimationFrame(() => initBookingGoogleMap());
+            else {
+                const status = document.getElementById('booking-map-status');
+                if (status) { status.style.display = 'flex'; status.textContent = 'Google Maps belum tersedia. Periksa API Key di Admin → Google Maps.'; }
+            }
+        });
     };
 }
 
