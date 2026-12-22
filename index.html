@@ -8580,5 +8580,99 @@ document.addEventListener('click', function(e){
   },800);
 })();
 </script>
+<script>
+// Edit Toko: pencarian alamat di peta
+(function(){
+  let timer=null;
+
+  function kolomKoordinat(){
+    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+    return {
+      lat:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12),
+      lng:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142)
+    };
+  }
+
+  function pindah(lat,lng,nama){
+    const k=kolomKoordinat();
+    if(k.lat) k.lat.value=(+lat).toFixed(6);
+    if(k.lng) k.lng.value=(+lng).toFixed(6);
+    const f=document.getElementById('edit-store-map-iframe');
+    if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+    const alamat=[...document.querySelectorAll('input')]
+      .find(i=>i.offsetParent && i.value==='Bojonegoro');
+    if(alamat && nama) alamat.value=nama;
+    document.getElementById('gonce-hasil-cari')?.remove();
+  }
+
+  document.addEventListener('input',e=>{
+    if(e.target.id!=='edit-store-map-search') return;
+    e.stopPropagation(); e.stopImmediatePropagation();
+    const kata=e.target.value.trim();
+    clearTimeout(timer);
+    document.getElementById('gonce-hasil-cari')?.remove();
+    if(kata.length<3) return;
+
+    timer=setTimeout(async()=>{
+      try{
+        const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q='+encodeURIComponent(kata));
+        const hasil=await r.json();
+        const kotak=document.createElement('div');
+        kotak.id='gonce-hasil-cari';
+        kotak.style.cssText='background:#fff;border:1px solid #ddd;border-radius:12px;margin:6px 0;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12)';
+        kotak.innerHTML=hasil.length
+          ? hasil.map((h,i)=>'<div data-i="'+i+'" style="padding:10px 12px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer">📍 '+h.display_name+'</div>').join('')
+          : '<div style="padding:10px 12px;font-size:13px">Alamat tidak ditemukan, coba tambah nama kota</div>';
+        e.target.insertAdjacentElement('afterend',kotak);
+        kotak.querySelectorAll('[data-i]').forEach(el=>{
+          el.onclick=()=>{
+            const h=hasil[+el.dataset.i];
+            e.target.value=h.display_name;
+            pindah(h.lat,h.lon,h.display_name);
+          };
+        });
+      }catch(_){}
+    },700);
+  },true);
+})();
+</script>
+<script>
+// Tombol silang Edit/Tambah Toko bisa diklik
+(function(){
+  function tutup(el){
+    let kotak=el;
+    for(let n=0;n<8 && kotak.parentElement;n++){
+      kotak=kotak.parentElement;
+      const gaya=getComputedStyle(kotak);
+      if((gaya.position==='fixed' || gaya.position==='absolute')
+         && /Nama toko/.test(kotak.textContent)) break;
+    }
+    kotak.classList.add('hidden');
+    kotak.classList.remove('flex','block','open','active','show');
+    kotak.style.display='none';
+    setTimeout(()=>{ kotak.style.display=''; },500);
+  }
+
+  setInterval(()=>{
+    document.querySelectorAll('h1,h2,h3,div,span').forEach(judul=>{
+      if(judul.children.length) return;
+      if(!/^(Edit Toko|Tambah Toko)$/.test(judul.textContent.trim())) return;
+      if(!judul.offsetParent) return;
+
+      const baris=judul.parentElement;
+      const silang=[...baris.querySelectorAll('button,div,span')]
+        .find(el=>/^[✕×xX]$/.test(el.textContent.trim()));
+      if(!silang || silang.dataset.gonceSilang) return;
+
+      silang.dataset.gonceSilang='1';
+      silang.style.cssText+=';position:relative;z-index:99999;pointer-events:auto;cursor:pointer';
+      silang.addEventListener('click',e=>{
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        tutup(silang);
+      },true);
+    });
+  },600);
+})();
+</script>
 </html>
 
