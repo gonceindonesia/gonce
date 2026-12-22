@@ -8479,4 +8479,53 @@ document.addEventListener('click', function(e){
   },1000);
 })();
 </script>
+<script>
+// Edit Toko Admin & Mitra Food: peta ikut koordinat toko
+(function(){
+  let titikTerakhir='', cariTerakhir='';
+
+  setInterval(()=>{
+    const f=document.getElementById('edit-store-map-iframe');
+    if(!f || !f.offsetParent) return;
+
+    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+    const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
+    const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
+    const cari=document.getElementById('edit-store-map-search');
+
+    if(cari && cari.value.trim().length>2 && cari.value!==cariTerakhir){
+      cariTerakhir=cari.value;
+      setTimeout(()=>{
+        f.src='https://maps.google.com/maps?q='+
+          encodeURIComponent(cari.value.trim())+'&z=16&output=embed';
+      },600);
+      return;
+    }
+
+    if(!latEl || !lngEl) return;
+    const titik=latEl.value+','+lngEl.value;
+    if(titik!==titikTerakhir){
+      titikTerakhir=titik;
+      f.src='https://maps.google.com/maps?q='+titik+'&z=16&output=embed';
+    }
+  },800);
+
+  document.addEventListener('click',e=>{
+    if(!/Gunakan GPS Lokasi Saya/i.test(e.target.textContent)) return;
+    navigator.geolocation?.getCurrentPosition(p=>{
+      const lat=p.coords.latitude, lng=p.coords.longitude;
+      localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
+      const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+      const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
+      const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
+      if(latEl) latEl.value=lat.toFixed(6);
+      if(lngEl) lngEl.value=lng.toFixed(6);
+      const f=document.getElementById('edit-store-map-iframe');
+      if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+    },err=>alert('GPS gagal: '+err.message),
+    {enableHighAccuracy:true,timeout:15000});
+  },true);
+})();
+</script>
 </html>
+
