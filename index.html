@@ -8107,5 +8107,327 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
   });
 })();
 </script>
+
+<script>
+// ==================== GOOGLE MAPS ASLI (SERAGAM & DRIVER MARKERS) ====================
+let gmapsLoaded = false;
+let gmapsBookingMap = null, gmapsPickupMarker = null, gmapsDestMarker = null, gmapsRouteLine = null;
+let gmapsPickupPos = null, gmapsDestPos = null;
+let gmapsAdminDriverMap = null, gmapsDriverMarkers = [];
+
+function getSavedGmapsKey() {
+    const k = (localStorage.getItem('gonce_gmaps_key') || '').trim();
+    if (!k || k.includes('Demo')) return '';
+    return k;
+}
+
+function loadGoogleMapsAPI(callback) {
+    const key = getSavedGmapsKey();
+    if (!key) {
+        if (typeof callback === 'function') callback(false);
+        return;
+    }
+    if (window.google && window.google.maps) {
+        gmapsLoaded = true;
+        if (typeof callback === 'function') callback(true);
+        return;
+    }
+    if (document.getElementById('gonce-gmaps-sdk')) {
+        const wait = setInterval(() => {
+            if (window.google && window.google.maps) {
+                clearInterval(wait);
+                gmapsLoaded = true;
+                if (typeof callback === 'function') callback(true);
+            }
+        }, 200);
+        return;
+    }
+    window.__initGonceGMaps = function() {
+        gmapsLoaded = true;
+        initAllRealGoogleMaps();
+        if (typeof callback === 'function') callback(true);
+    };
+    const s = document.createElement('script');
+    s.id = 'gonce-gmaps-sdk';
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&libraries=places&callback=__initGonceGMaps`;
+    s.async = true;
+    s.defer = true;
+    s.onerror = () => {
+        if (typeof showToast === 'function') {
+            showToast('Gagal memuat Google Maps. Periksa API Key di Admin → Google Maps.', 'error');
+        }
+        if (typeof callback === 'function') callback(false);
+    };
+    document.head.appendChild(s);
+}
+
+// Helper: ganti container iframe menjadi div peta asli Google Maps
+function ensureMapDiv(iframeId, divId) {
+    let div = document.getElementById(divId);
+    if (div) return div;
+    const iframe = document.getElementById(iframeId);
+    if (!iframe) return null;
+    div = document.createElement('div');
+    div.id = divId;
+    div.className = 'w-full h-full';
+    iframe.parentNode.insertBefore(div, iframe);
+    iframe.style.display = 'none';
+    return div;
+}
+
+// 1. Peta Booking (Gonride / Goncar / Gonsen) + Places Autocomplete
+function initBookingGoogleMap() {
+    if (!gmapsLoaded) return;
+    const container = ensureMapDiv('booking-gmaps-iframe', 'booking-gmaps-real');
+    if (!container) return;
+
+    const defaultCenter = { lat: -7.1500, lng: 111.8800 }; // Bojonegoro
+    if (!gmapsBookingMap) {
+        gmapsBookingMap = new google.maps.Map(container, {
+            center: defaultCenter,
+            zoom: 13,
+            mapTypeControl: true,
+            streetViewControl: false,
+            fullscreenControl: false
+        });
+    }
+
+    const pickupInput = document.getElementById('select-pickup');
+    const destInput = document.getElementById('select-dest');
+
+    if (pickupInput && !pickupInput.dataset.gmapsBound) {
+        pickupInput.dataset.gmapsBound = '1';
+        const acPickup = new google.maps.places.Autocomplete(pickupInput, {
+            componentRestrictions: { country: 'id' },
+            fields: ['geometry', 'name', 'formatted_address']
+        });
+        acPickup.addListener('place_changed', () => {
+            const place = acPickup.getPlace();
+            if (!place.geometry || !place.geometry.location) return;
+            gmapsPickupPos = {
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
+            };
+            updateBookingMapMarkers();
+            if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
+        });
+    }
+
+    if (destInput && !destInput.dataset.gmapsBound) {
+        destInput.dataset.gmapsBound = '1';
+        const acDest = new google.maps.places.Autocomplete(destInput, {
+            componentRestrictions: { country: 'id' },
+            fields: ['geometry', 'name', 'formatted_address']
+        });
+        acDest.addListener('place_changed', () => {
+            const place = acDest.getPlace();
+            if (!place.geometry || !place.geometry.location) return;
+            gmapsDestPos = {
+                lat: place.geometry.location.lat(),
+                lng: place.geometry.location.lng()
+            };
+            updateBookingMapMarkers();
+            if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
+        });
+    }
+}
+
+function updateBookingMapMarkers() {
+    if (!gmapsBookingMap) return;
+    const bounds = new google.maps.LatLngBounds();
+
+    if (gmapsPickupPos) {
+        if (!gmapsPickupMarker) {
+            gmapsPickupMarker = new google.maps.Marker({
+                map: gmapsBookingMap,
+                title: 'Titik Jemput',
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 9,
+                    fillColor: '#00AA13',
+                    fillOpacity: 1,
+                    strokeColor: '#ffffff',
+                    strokeWeight: 3
+                }
+            });
+        }
+        gmapsPickupMarker.setPosition(gmapsPickupPos);
+        bounds.extend(gmapsPickupPos);
+    }
+
+    if (gmapsDestPos) {
+        if (!gmapsDestMarker) {
+            gmapsDestMarker = new google.maps.Marker({
+                map: gmapsBookingMap,
+                title: 'Titik Tujuan',
+                icon: {
+                    path: google.maps.SymbolPath.CIRCLE,
+                    scale: 9,
+                    fillColor: '#f97316',
+                    fillOpacity: 1,
+                    strokeColor: '#ffffff',
+                    strokeWeight: 3
+                }
+            });
+        }
+        gmapsDestMarker.setPosition(gmapsDestPos);
+        bounds.extend(gmapsDestPos);
+    }
+
+    if (gmapsPickupPos && gmapsDestPos) {
+        if (!gmapsRouteLine) {
+            gmapsRouteLine = new google.maps.Polyline({
+                map: gmapsBookingMap,
+                strokeColor: '#00AA13',
+                strokeOpacity: 0.9,
+                strokeWeight: 4
+            });
+        }
+        gmapsRouteLine.setPath([gmapsPickupPos, gmapsDestPos]);
+        gmapsBookingMap.fitBounds(bounds, 50);
+    } else if (gmapsPickupPos || gmapsDestPos) {
+        gmapsBookingMap.setCenter(gmapsPickupPos || gmapsDestPos);
+        gmapsBookingMap.setZoom(15);
+    }
+}
+
+// 2. Peta Driver Admin (Menampilkan SEMUA Titik Lokasi Driver Online & Offline)
+function renderRealAdminDriverMarkers() {
+    if (!gmapsLoaded) return;
+    const container = ensureMapDiv('admin-driver-map-iframe', 'admin-driver-map-real');
+    if (!container) return;
+
+    const defaultCenter = { lat: -7.1500, lng: 111.8800 };
+    if (!gmapsAdminDriverMap) {
+        gmapsAdminDriverMap = new google.maps.Map(container, {
+            center: defaultCenter,
+            zoom: 12,
+            mapTypeControl: true,
+            streetViewControl: false
+        });
+    }
+
+    // Hapus marker lama
+    gmapsDriverMarkers.forEach(m => m.setMap(null));
+    gmapsDriverMarkers = [];
+
+    const bounds = new google.maps.LatLngBounds();
+    const list = (typeof adminDrivers !== 'undefined' && Array.isArray(adminDrivers)) ? adminDrivers : [];
+
+    list.forEach(d => {
+        const lat = parseFloat(d.lat);
+        const lng = parseFloat(d.lng);
+        if (isNaN(lat) || isNaN(lng)) return;
+
+        const pos = { lat, lng };
+        const color = d.online ? '#00AA13' : '#64748b';
+        const marker = new google.maps.Marker({
+            position: pos,
+            map: gmapsAdminDriverMap,
+            title: `${d.name} (${d.online ? 'ONLINE' : 'OFFLINE'})`,
+            label: {
+                text: (d.name || 'D').charAt(0).toUpperCase(),
+                color: '#ffffff',
+                fontWeight: 'bold',
+                fontSize: '11px'
+            },
+            icon: {
+                path: google.maps.SymbolPath.CIRCLE,
+                scale: 13,
+                fillColor: color,
+                fillOpacity: 1,
+                strokeColor: '#ffffff',
+                strokeWeight: 2.5
+            }
+        });
+
+        const info = new google.maps.InfoWindow({
+            content: `<div style="font-family:Inter,sans-serif;font-size:12px;line-height:1.4">
+                <strong>${d.name}</strong><br>
+                <span style="color:${color};font-weight:800">${d.online ? '● ONLINE' : '● OFFLINE'}</span><br>
+                ${d.plate || '-'}<br>
+                <span style="color:#64748b">${d.area || '-'}</span>
+            </div>`
+        });
+        marker.addListener('click', () => info.open(gmapsAdminDriverMap, marker));
+        gmapsDriverMarkers.push(marker);
+        bounds.extend(pos);
+    });
+
+    if (gmapsDriverMarkers.length > 0) {
+        gmapsAdminDriverMap.fitBounds(bounds, 50);
+    }
+}
+
+// 3. Sinkronkan jarak booking jika koordinat Google Maps sudah terisi
+if (typeof updateBookingCalculation === 'function') {
+    const _origUpdateBookingCalc = updateBookingCalculation;
+    updateBookingCalculation = function() {
+        if (gmapsPickupPos && gmapsDestPos && typeof haversineKm === 'function') {
+            const km = Math.max(0.5, haversineKm(gmapsPickupPos.lat, gmapsPickupPos.lng, gmapsDestPos.lat, gmapsDestPos.lng));
+            const activeTariff = state.selectedService === 'Mobil' ? serviceTariffs.goncar :
+                                 state.selectedService === 'Gonsen' ? serviceTariffs.gonsen :
+                                 serviceTariffs.gonride;
+            const rawPrice = Math.round((activeTariff.base + km * activeTariff.perKm) / 500) * 500;
+            const discount = state.appliedVoucher ? state.appliedVoucher.discount : 0;
+            const finalPrice = Math.max(0, rawPrice - discount);
+
+            const distEl = document.getElementById('est-distance');
+            const priceEl = document.getElementById('est-price');
+            const oldPriceEl = document.getElementById('est-old-price');
+            if (distEl) distEl.textContent = km.toFixed(1);
+            if (priceEl) priceEl.textContent = formatRp(finalPrice);
+            if (oldPriceEl) {
+                if (discount > 0) {
+                    oldPriceEl.textContent = formatRp(rawPrice);
+                    oldPriceEl.classList.remove('hidden');
+                } else {
+                    oldPriceEl.classList.add('hidden');
+                }
+            }
+            return { km: km.toFixed(1), rawPrice, finalPrice };
+        }
+        return _origUpdateBookingCalc();
+    };
+}
+
+function initAllRealGoogleMaps() {
+    initBookingGoogleMap();
+    renderRealAdminDriverMarkers();
+}
+
+if (typeof openBooking === 'function') {
+    const _origOpenBookingGM = openBooking;
+    openBooking = function(service) {
+        _origOpenBookingGM(service);
+        loadGoogleMapsAPI(() => initBookingGoogleMap());
+    };
+}
+
+if (typeof renderAdminDriverMap === 'function') {
+    const _origRenderAdminDriverMapGM = renderAdminDriverMap;
+    renderAdminDriverMap = function() {
+        _origRenderAdminDriverMapGM();
+        loadGoogleMapsAPI(() => renderRealAdminDriverMarkers());
+    };
+}
+
+if (typeof saveGmapsSettings === 'function') {
+    const _origSaveGmapsSettings = saveGmapsSettings;
+    saveGmapsSettings = function() {
+        _origSaveGmapsSettings();
+        loadGoogleMapsAPI((ok) => {
+            if (ok && typeof showToast === 'function') {
+                showToast('Google Maps API berhasil diaktifkan di seluruh aplikasi!', 'success');
+            }
+        });
+    };
+}
+
+window.addEventListener('load', () => {
+    if (getSavedGmapsKey()) loadGoogleMapsAPI();
+});
+</script>
+
 </body>
 </html>
