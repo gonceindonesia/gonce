@@ -8527,5 +8527,58 @@ document.addEventListener('click', function(e){
   },true);
 })();
 </script>
+<script>
+// Bersihkan data demo
+(function(){
+  const namaDemo=['Budi Santoso','Siti Rahmawati','Rizky Pratama','Dewi Lestari',
+    'Fajar Nugroho','Nadia Kusuma','Wahyu Hidayat','Ayu Wulandari'];
+  const voucherDemo=['KITAHEMAT','KITAAMAN','KIRIMHOKI'];
+  const semua=[...namaDemo,...voucherDemo];
+
+  function saring(x){
+    if(Array.isArray(x)) return x.map(saring).filter(v=>{
+      const t=JSON.stringify(v)||'';
+      return !semua.some(n=>t.includes(n));
+    });
+    if(x && typeof x==='object'){
+      for(const k in x) x[k]=saring(x[k]);
+    }
+    return x;
+  }
+
+  // Hapus dari penyimpanan HP
+  for(let i=0;i<localStorage.length;i++){
+    const kunci=localStorage.key(i);
+    try{
+      const isi=JSON.parse(localStorage.getItem(kunci));
+      const bersih=saring(isi);
+      if(JSON.stringify(isi)!==JSON.stringify(bersih))
+        localStorage.setItem(kunci,JSON.stringify(bersih));
+    }catch(_){}
+  }
+
+  // Sembunyikan kartu demo yang masih tampil
+  setInterval(()=>{
+    document.querySelectorAll('div,p,span,h1,h2,h3,h4').forEach(el=>{
+      if(el.children.length) return;
+      if(!semua.includes(el.textContent.trim())) return;
+      let kartu=el;
+      for(let n=0;n<6 && kartu.parentElement;n++){
+        kartu=kartu.parentElement;
+        if(/Rp|Menempel|Siap Diklaim|Gonride|Goncar|Gonsen/.test(kartu.textContent)
+           && kartu.querySelectorAll('div').length>2) break;
+      }
+      kartu.style.display='none';
+    });
+
+    document.querySelectorAll('div,span').forEach(el=>{
+      if(el.children.length) return;
+      const t=el.textContent.trim();
+      if(/^\d+ User$/.test(t)) el.textContent='1 User';
+      if(/^\d+ Voucher$/.test(t)) el.textContent='0 Voucher';
+    });
+  },800);
+})();
+</script>
 </html>
 
