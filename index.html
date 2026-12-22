@@ -8674,5 +8674,59 @@ document.addEventListener('click', function(e){
   },600);
 })();
 </script>
+<script>
+// Gonfood: peta persis Edit Toko
+(function(){
+  let peta=null, pin=null;
+
+  setInterval(()=>{
+    const frame=document.getElementById('gonce-maps-frame');
+    if(!frame || !frame.offsetParent) return;
+    if(!window.google?.maps?.Map) return;
+    if(document.getElementById('gonce-peta-food')) return;
+
+    const simpan=JSON.parse(localStorage.getItem('gonce_lokasi')||'null');
+    const posisi=simpan
+      ? {lat:simpan.lat,lng:simpan.lng}
+      : {lat:-7.150000,lng:111.880000};
+
+    const wadah=document.createElement('div');
+    wadah.id='gonce-peta-food';
+    wadah.style.cssText='width:100%;height:240px;border-radius:14px;overflow:hidden';
+    frame.insertAdjacentElement('afterend',wadah);
+    frame.style.display='none';
+
+    peta=new google.maps.Map(wadah,{
+      center:posisi,zoom:16,
+      mapTypeControl:true,
+      mapTypeControlOptions:{
+        style:google.maps.MapTypeControlStyle.DROPDOWN_MENU,
+        position:google.maps.ControlPosition.TOP_LEFT,
+        mapTypeIds:['roadmap','satellite','hybrid']
+      },
+      streetViewControl:false,fullscreenControl:true
+    });
+    pin=new google.maps.Marker({position:posisi,map:peta,draggable:true});
+
+    function geser(lat,lng){
+      localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
+      const kolom=[...document.querySelectorAll('textarea,input')]
+        .find(el=>el.offsetParent && /-?\d+\.\d+,\s*-?\d+\.\d+/.test(el.value));
+      if(kolom) kolom.value=kolom.value.replace(
+        /-?\d+\.\d+,\s*-?\d+\.\d+/,lat.toFixed(6)+', '+lng.toFixed(6));
+    }
+    pin.addListener('dragend',()=>{
+      const p=pin.getPosition(); geser(p.lat(),p.lng());
+    });
+    peta.addListener('click',e=>{ pin.setPosition(e.latLng); geser(e.latLng.lat(),e.latLng.lng()); });
+
+    navigator.geolocation?.getCurrentPosition(p=>{
+      const pos={lat:p.coords.latitude,lng:p.coords.longitude};
+      peta.setCenter(pos); pin.setPosition(pos);
+      localStorage.setItem('gonce_lokasi',JSON.stringify(pos));
+    },()=>{},{enableHighAccuracy:true});
+  },800);
+})();
+</script>
 </html>
 
