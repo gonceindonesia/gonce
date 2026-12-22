@@ -204,7 +204,7 @@
                         </div>
 
                         <!-- Banner 2: Pesan Makan Hemat Diskon s/d 50% -->
-                        <div onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
+                        <div id="home-top-banner-2" onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
                             <div class="absolute -bottom-8 -right-8 w-36 h-36 bg-white/10 rounded-full"></div>
                             <div class="relative z-10 text-white max-w-[60%]">
                                 <span class="bg-white text-orange-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Kuliner Hemat</span>
@@ -237,7 +237,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-[10px] font-semibold text-slate-400 leading-none">GoncePay</p>
-                                <p id="home-wallet-balance" class="text-[15px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 truncate">Rp 125.000</p>
+                                <p id="home-wallet-balance" class="text-[15px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 truncate">Rp 0</p>
                                 <p class="text-[10px] font-bold text-[#00AA13] leading-none mt-0.5">Klik &amp; cek riwayat</p>
                             </div>
                         </button>
@@ -425,7 +425,7 @@
                         </div>
 
                         <!-- Bottom Banner 2: Voucher Baru -->
-                        <div onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
+                        <div id="home-bottom-banner-2" onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
                             <div class="relative z-10">
                                 <span class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Spesial Hari Ini</span>
                                 <h3 class="font-black text-lg mt-2 leading-tight">Potongan Rp15.000</h3>
@@ -496,7 +496,7 @@
                             <i class="fa-solid fa-wallet text-emerald-600 w-5"></i>
                             <span class="text-sm font-semibold text-slate-700">Saldo GoncePay</span>
                         </div>
-                        <span id="profile-wallet-balance" class="text-sm font-bold text-emerald-600">Rp 125.000</span>
+                        <span id="profile-wallet-balance" class="text-sm font-bold text-emerald-600">Rp 0</span>
                     </button>
                     <button onclick="switchPage('promo')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
                         <div class="flex items-center gap-3">
@@ -685,34 +685,41 @@
                 </div>
 
                 <div class="px-4 space-y-4">
-                    <!-- 1. Banner Promo -->
+                    <!-- Banner Halaman Utama: masing-masing posisi memiliki 2 slot -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo</h2>
-                            <p class="text-[11px] text-slate-500">Poster utama di halaman paling atas.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner 1 — Bagian Atas</h2>
+                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian atas.</p>
                         </div>
-                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
-                            <i class="fa-solid fa-image"></i> Ganti Banner Utama
-                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top', event)">
-                        </label>
-                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
-                            Banner utama sedang aktif dan tampil di halaman Beranda.
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
+                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 1A
+                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top1', event)">
+                            </label>
+                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
+                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 1B
+                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top2', event)">
+                            </label>
                         </div>
+                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian saat pengguna menggeser banner di bagian atas halaman utama.</p>
                     </div>
 
-                    <!-- 2. Banner Promo 2 (Bawah) -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo 2 (Bawah)</h2>
-                            <p class="text-[11px] text-slate-500">Banner panjang di bawah menu layanan.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner 2 — Bagian Bawah</h2>
+                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian bawah.</p>
                         </div>
-                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
-                            <i class="fa-solid fa-image"></i> Ganti Banner Bawah
-                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom', event)">
-                        </label>
-                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
-                            Banner 2 ditampilkan di bawah grid menu layanan dengan efek geser horizontal (carousel).
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
+                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 2A
+                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom1', event)">
+                            </label>
+                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
+                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 2B
+                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom2', event)">
+                            </label>
                         </div>
+                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian di bawah menu layanan dengan carousel geser horizontal.</p>
                     </div>
 
                     <!-- 3. Banner Mitra Food -->
@@ -2354,7 +2361,7 @@
                 <!-- Header Sticky -->
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                     <h3 class="font-extrabold text-base text-slate-900">Edit Toko</h3>
-                    <button onclick="closeEditStoreModal()" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center justify-center text-slate-600 transition">
+                    <button type="button" aria-label="Tutup Edit Toko" data-store-close class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center justify-center text-slate-600 transition">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
@@ -2478,10 +2485,10 @@
 
                 <!-- Footer Sticky -->
                 <div class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center gap-2.5 shrink-0 relative z-[60] pointer-events-auto">
-                    <button type="button" onclick="closeEditStoreModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                    <button type="button" data-store-close class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
                         Batal
                     </button>
-                    <button type="button" id="edit-store-save-btn" onclick="event.preventDefault(); event.stopPropagation(); window.saveEditStore && saveEditStore();" class="flex-1 py-2.5 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs rounded-xl shadow-md transition active:scale-95 relative z-[60]">
+                    <button type="button" id="edit-store-save-btn"  class="flex-1 py-2.5 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs rounded-xl shadow-md transition active:scale-95 relative z-[60]">
                         Simpan Perubahan
                     </button>
                 </div>
@@ -2681,7 +2688,7 @@
         let adminSyncEndpoint = localStorage.getItem('gonce_gas_endpoint') || '';
 
         let state = {
-            walletBalance: 125000,
+            walletBalance: 0,
             selectedService: 'Ojek Motor',
             appliedVoucher: null,
             activeOrder: null,
@@ -2706,6 +2713,7 @@
                     adminTopupHistory,
                     adminUserOrderHistory,
                     adminTopupRequests,
+                    notifications: (typeof notifStore !== 'undefined' ? notifStore : { user: [], driver: [], food: [] }),
                     updatedAt: new Date().toISOString()
                 };
                 localStorage.setItem(CLOUD_SYNC_STORAGE_KEY, JSON.stringify(payload));
@@ -2757,7 +2765,7 @@
                     return;
                 }
                 const d = JSON.parse(raw);
-                if (typeof d.walletBalance === 'number') state.walletBalance = d.walletBalance;
+                
                 if (d.serviceTariffs) serviceTariffs = d.serviceTariffs;
                 if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
                 if (Array.isArray(d.mitraStores)) mitraStores = d.mitraStores.filter(s => !isDemoMitraStore(s));
@@ -2772,6 +2780,9 @@
                 if (Array.isArray(d.adminTopupHistory)) adminTopupHistory = d.adminTopupHistory;
                 if (Array.isArray(d.adminUserOrderHistory)) adminUserOrderHistory = d.adminUserOrderHistory;
                 if (Array.isArray(d.adminTopupRequests)) adminTopupRequests = d.adminTopupRequests;
+                if (d.notifications && typeof d.notifications === 'object') {
+                    ['user','driver','food'].forEach(role => { if (Array.isArray(d.notifications[role])) notifStore[role] = d.notifications[role]; });
+                }
                 purgeDemoMitraStores();
                 // simpan ulang tanpa data demo
                 try { saveSharedStateToLocal(); } catch (e) {}
@@ -2792,13 +2803,15 @@
                     const json = await res.json();
                     if (json && json.ok && json.data) {
                         const d = json.data;
-                        if (typeof d.walletBalance === 'number') state.walletBalance = d.walletBalance;
+                        
                         if (d.serviceTariffs) serviceTariffs = d.serviceTariffs;
                         if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
                         if (Array.isArray(d.mitraStores)) mitraStores = d.mitraStores;
                         if (Array.isArray(d.gonfoodStoresData)) gonfoodStoresData = d.gonfoodStoresData;
                         if (Array.isArray(d.adminDrivers)) adminDrivers = d.adminDrivers;
                         if (Array.isArray(d.adminUsersData)) adminUsersData = d.adminUsersData;
+                        if (d.notifications && typeof d.notifications === 'object') { ['user','driver','food'].forEach(role => { if (Array.isArray(d.notifications[role])) notifStore[role] = d.notifications[role]; }); }
+                        persistNotifStore();
                         saveSharedStateToLocal();
                         updateWalletUI();
                         renderAdminStores();
@@ -2865,7 +2878,15 @@
             setTimeout(() => toast.classList.add('hidden'), 2800);
         }
 
+        // Saldo selalu milik akun aktif; nilai global lama bukan saldo akun.
+        function walletAccount() {
+            const me = typeof currentUser === 'function' ? currentUser() : null;
+            if (!me || !me.phone) return null;
+            return adminUsersData.find(u => normPhone(u.phone) === normPhone(me.phone)) || null;
+        }
         function updateWalletUI() {
+            const account = walletAccount();
+            state.walletBalance = account ? Math.max(0, Number(account.balance) || 0) : 0;
             document.getElementById('home-wallet-balance').textContent = formatRp(state.walletBalance);
             document.getElementById('profile-wallet-balance').textContent = formatRp(state.walletBalance);
             const adminBal = document.getElementById('admin-wallet-balance');
@@ -4512,14 +4533,17 @@
         function submitTopUpRequest() {
             const method = document.getElementById('topup-method')?.value || 'QRIS Gonce';
             const note = (document.getElementById('topup-note')?.value || '').trim();
-            const userObj = (typeof currentUser === 'function' && currentUser()) || { name: 'Budi Santoso', phone: '0812-3456-7890' };
+            const userObj = currentUser();
+            const account = walletAccount();
+            if (!userObj || !account) { openUserAuthModal('login'); showToast('Masuk untuk mengajukan Top Up.', 'info'); return; }
+            if (!Number.isFinite(Number(selectedTopUpAmount)) || Number(selectedTopUpAmount) <= 0) { showToast('Nominal Top Up tidak valid.', 'error'); return; }
             const now = new Date();
             const isoDate = now.toISOString().slice(0, 10);
             const time = now.toTimeString().slice(0, 5);
 
             const req = {
                 id: 'TOP-' + Math.floor(1000 + Math.random() * 9000),
-                userId: 1,
+                userId: account.id,
                 name: userObj.name,
                 phone: userObj.phone,
                 amount: selectedTopUpAmount,
@@ -4587,9 +4611,9 @@
             req.status = approved ? 'approved' : 'rejected';
 
             if (approved) {
-                state.walletBalance += req.amount;
-                const targetUser = adminUsersData.find(u => u.id === req.userId) || adminUsersData[0];
-                if (targetUser) targetUser.balance = (targetUser.balance || 0) + req.amount;
+                const targetUser = adminUsersData.find(u => String(u.id) === String(req.userId) && normPhone(u.phone) === normPhone(req.phone));
+                if (!targetUser) { req.status = 'pending'; showToast('Akun pengajuan tidak ditemukan.', 'error'); return; }
+                targetUser.balance = (Number(targetUser.balance) || 0) + Number(req.amount);
                 updateWalletUI();
 
                 adminTopupHistory.unshift({
@@ -4871,10 +4895,7 @@
                 return;
             }
 
-            if (payment === 'GoncePay') {
-                state.walletBalance -= finalPrice;
-                updateWalletUI();
-            }
+            if (payment === 'GoncePay' && !walletAccount()) { showToast('Akun saldo tidak ditemukan.', 'error'); return; }
 
             // Pilih driver ONLINE dari adminDrivers (prioritas), fallback ke array drivers
             let driverObj = null;
@@ -4888,6 +4909,12 @@
             if (!driverObj) {
                 showToast('Tidak ada driver online saat ini. Coba lagi nanti.', 'error');
                 return;
+            }
+            if (payment === 'GoncePay') {
+                const account = walletAccount();
+                account.balance = Math.max(0, (Number(account.balance) || 0) - finalPrice);
+                updateWalletUI();
+                saveSharedStateToLocal();
             }
             const driver = {
                 name: driverObj.name,
@@ -5313,7 +5340,6 @@ function submitMitraLoginForm(e) {
                     lng: acc.lng || 111.881596
                 };
                 showToast(`Login Mitra Driver berhasil — ${currentMitraDriver.name}`, 'success');
-                pushNotification('driver', 'Login berhasil', `Selamat datang, ${currentMitraDriver.name}`, 'fa-motorcycle', 'text-[#00AA13]');
                 switchPage('mitra-driver-dashboard');
                 renderMitraDriverDashboard();
             } else {
@@ -5352,7 +5378,6 @@ function submitMitraLoginForm(e) {
                     lng: acc.lng || 112.752088
                 };
                 showToast(`Login Mitra Food berhasil — ${currentMitraFood.name}`, 'success');
-                pushNotification('food', 'Login berhasil', `Selamat datang, ${currentMitraFood.name}`, 'fa-store', 'text-red-500');
                 switchPage('mitra-food-dashboard');
                 renderMitraFoodDashboard();
             }
@@ -5612,129 +5637,115 @@ function submitMitraLoginForm(e) {
 
 
         // ==================== NOTIFIKASI (USER / DRIVER / FOOD) ====================
-        let notifStore = {
-            user: [
-                { id: 1, title: 'Promo Gonride', body: 'Tarif hemat 8.000an masih berlaku hari ini.', time: 'Baru saja', read: false, icon: 'fa-tags', color: 'text-[#00AA13]' },
-                { id: 2, title: 'Saldo GoncePay', body: 'Saldo Anda Rp 125.000 siap digunakan.', time: '1 jam lalu', read: false, icon: 'fa-wallet', color: 'text-sky-500' },
-                { id: 3, title: 'Voucher tersedia', body: 'Kode KITAAMAN potongan Rp15.000 untuk Goncar.', time: 'Kemarin', read: true, icon: 'fa-ticket', color: 'text-orange-500' }
-            ],
-            driver: [
-                { id: 1, title: 'Order masuk', body: 'Siapkan diri — order Gonride dapat masuk kapan saja saat Online.', time: 'Baru saja', read: false, icon: 'fa-motorcycle', color: 'text-[#00AA13]' },
-                { id: 2, title: 'Status Offline', body: 'Anda sedang Offline. Aktifkan Online untuk menerima order.', time: '5 mnt lalu', read: false, icon: 'fa-circle', color: 'text-slate-400' },
-                { id: 3, title: 'Info Admin', body: 'Saldo driver dikelola Admin GONCE.', time: 'Kemarin', read: true, icon: 'fa-shield-halved', color: 'text-indigo-500' }
-            ],
-            food: [
-                { id: 1, title: 'Pesanan Gonfood', body: 'Siapkan menu — pesanan dapat masuk via katalog Gonfood.', time: 'Baru saja', read: false, icon: 'fa-burger', color: 'text-red-500' },
-                { id: 2, title: 'Toko di katalog', body: 'Pastikan data toko dan jam operasional sudah lengkap.', time: '2 jam lalu', read: false, icon: 'fa-store', color: 'text-amber-500' },
-                { id: 3, title: 'Tips Mitra', body: 'Upload poster menu agar pelanggan lebih mudah memesan.', time: 'Kemarin', read: true, icon: 'fa-image', color: 'text-sky-500' }
-            ]
-        };
+        // Notifikasi awal sengaja kosong: tidak ada pesan contoh/demo.
+        const NOTIF_STORAGE_KEY = 'gonce_notifications_v2';
+        let notifStore = { user: [], driver: [], food: [] };
+        try {
+            const savedNotifs = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || 'null');
+            if (savedNotifs && typeof savedNotifs === 'object') {
+                ['user','driver','food'].forEach(role => {
+                    if (Array.isArray(savedNotifs[role])) notifStore[role] = savedNotifs[role].filter(n => n && n.title && n.body);
+                });
+            }
+        } catch (e) { notifStore = { user: [], driver: [], food: [] }; }
         let currentNotifRole = 'user';
+
+        function persistNotifStore() {
+            try {
+                ['user','driver','food'].forEach(role => {
+                    notifStore[role] = (notifStore[role] || []).slice(0, 100);
+                });
+                localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(notifStore));
+                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            } catch (e) { console.warn('Notifikasi gagal disimpan:', e); }
+        }
 
         function updateNotifBadges() {
             ['user', 'driver', 'food'].forEach(role => {
-                const unread = (notifStore[role] || []).filter(n => !n.read).length;
+                const guestUserView = role === 'user' && typeof currentUser === 'function' && !currentUser();
+                const unread = guestUserView ? 0 : (notifStore[role] || []).filter(n => !n.read).length;
                 const badge = document.getElementById('notif-badge-' + role);
                 if (badge) {
                     if (unread > 0) {
                         badge.textContent = unread > 9 ? '9+' : String(unread);
                         badge.classList.remove('hidden');
-                    } else {
-                        badge.classList.add('hidden');
-                    }
+                    } else badge.classList.add('hidden');
                 }
                 document.querySelectorAll('.notif-badge-driver-extra').forEach(el => {
                     if (role !== 'driver') return;
-                    if (unread > 0) {
-                        el.textContent = unread > 9 ? '9+' : String(unread);
-                        el.classList.remove('hidden');
-                    } else el.classList.add('hidden');
+                    if (unread > 0) { el.textContent = unread > 9 ? '9+' : String(unread); el.classList.remove('hidden'); }
+                    else el.classList.add('hidden');
                 });
             });
         }
 
         function openNotifPanel(role = 'user') {
-            currentNotifRole = role;
+            currentNotifRole = ['user','driver','food'].includes(role) ? role : 'user';
+            // Mode tamu tidak mewarisi notifikasi pengguna yang pernah login di perangkat ini.
             const titles = {
-                user: ['Notifikasi', 'Pemberitahuan untuk pengguna'],
-                driver: ['Notifikasi Driver', 'Order & info operasional'],
-                food: ['Notifikasi Mitra Food', 'Pesanan & info toko']
+                user: ['Notifikasi', 'Pemberitahuan aktivitas akun Anda'],
+                driver: ['Notifikasi Driver', 'Pesanan & informasi operasional'],
+                food: ['Notifikasi Mitra Food', 'Pesanan & informasi toko']
             };
-            const t = titles[role] || titles.user;
+            const t = titles[currentNotifRole];
             const titleEl = document.getElementById('notif-panel-title');
             const subEl = document.getElementById('notif-panel-sub');
             if (titleEl) titleEl.textContent = t[0];
             if (subEl) subEl.textContent = t[1];
             renderNotifList();
             const panel = document.getElementById('notif-panel');
-            if (panel) {
-                panel.classList.remove('hidden');
-                panel.classList.add('flex');
-            }
+            if (panel) { panel.classList.remove('hidden'); panel.classList.add('flex'); }
         }
 
         function closeNotifPanel() {
             const panel = document.getElementById('notif-panel');
-            if (panel) {
-                panel.classList.add('hidden');
-                panel.classList.remove('flex');
-            }
+            if (panel) { panel.classList.add('hidden'); panel.classList.remove('flex'); }
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
         }
 
         function renderNotifList() {
             const list = document.getElementById('notif-list');
             if (!list) return;
-            const items = notifStore[currentNotifRole] || [];
-            if (items.length === 0) {
-                list.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Belum ada notifikasi</div>`;
+            const guestUserView = currentNotifRole === 'user' && typeof currentUser === 'function' && !currentUser();
+            const items = guestUserView ? [] : (notifStore[currentNotifRole] || []);
+            if (!items.length) {
+                list.innerHTML = `<div class="text-center py-10"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 flex items-center justify-center"><i class="fa-regular fa-bell-slash text-slate-400 text-lg"></i></div><p class="text-sm font-bold text-slate-600">Belum ada notifikasi</p><p class="text-xs text-slate-400 mt-1">Pemberitahuan akan muncul saat ada aktivitas baru.</p></div>`;
                 return;
             }
             list.innerHTML = items.map(n => `
-                <button type="button" onclick="readNotif('${currentNotifRole}', ${n.id})" class="w-full text-left bg-slate-50 hover:bg-emerald-50/60 border ${n.read ? 'border-slate-100' : 'border-emerald-200'} rounded-2xl p-3.5 flex gap-3 transition">
-                    <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-sm">
-                        <i class="fa-solid ${n.icon} ${n.color}"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-start justify-between gap-2">
-                            <p class="text-xs font-extrabold text-slate-800 ${n.read ? '' : ''}">${n.title}</p>
-                            ${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0 mt-1"></span>'}
-                        </div>
-                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${n.body}</p>
-                        <p class="text-[10px] text-slate-400 mt-1 font-medium">${n.time}</p>
-                    </div>
-                </button>
-            `).join('');
+                <button type="button" onclick="readNotif('${currentNotifRole}', '${String(n.id).replace(/'/g, '')}')" class="w-full text-left bg-white hover:bg-emerald-50/60 border ${n.read ? 'border-slate-100' : 'border-emerald-200'} rounded-2xl p-3.5 flex gap-3 transition">
+                    <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0"><i class="fa-solid ${n.icon || 'fa-bell'} ${n.color || 'text-[#00AA13]'}"></i></div>
+                    <div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><p class="text-xs font-extrabold text-slate-800">${escapeHtml(String(n.title))}</p>${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0 mt-1"></span>'}</div><p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${escapeHtml(String(n.body))}</p><p class="text-[10px] text-slate-400 mt-1 font-medium">${escapeHtml(String(n.time || ''))}</p></div>
+                </button>`).join('');
         }
 
         function readNotif(role, id) {
-            const items = notifStore[role] || [];
-            const n = items.find(x => x.id === id);
-            if (n) n.read = true;
-            renderNotifList();
-            updateNotifBadges();
+            const n = (notifStore[role] || []).find(x => String(x.id) === String(id));
+            if (n) { n.read = true; persistNotifStore(); }
+            renderNotifList(); updateNotifBadges();
         }
 
         function markAllNotifRead() {
             (notifStore[currentNotifRole] || []).forEach(n => n.read = true);
-            renderNotifList();
-            updateNotifBadges();
+            persistNotifStore(); renderNotifList(); updateNotifBadges();
             showToast('Semua notifikasi ditandai dibaca', 'success');
         }
 
         function pushNotification(role, title, body, icon = 'fa-bell', color = 'text-[#00AA13]') {
+            if (!['user','driver','food'].includes(role) || !String(title || '').trim() || !String(body || '').trim()) return;
             if (!notifStore[role]) notifStore[role] = [];
-            notifStore[role].unshift({
-                id: Date.now(),
-                title,
-                body,
-                time: 'Baru saja',
-                read: false,
-                icon,
-                color
-            });
-            updateNotifBadges();
+            const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, title: String(title), body: String(body), time: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }), read: false, icon, color };
+            notifStore[role].unshift(item);
+            persistNotifStore(); updateNotifBadges();
+            if (currentNotifRole === role) renderNotifList();
         }
 
+        // Pulihkan badge setelah elemen halaman selesai dimuat.
+        document.addEventListener('DOMContentLoaded', updateNotifBadges);
+        setTimeout(() => { updateNotifBadges(); }, 0);
 
         // ==================== LOGIN & DAFTAR PENGGUNA ====================
         function openUserAuthModal(tab = 'login') {
@@ -5877,7 +5888,7 @@ function submitAdminLogin(e){e.preventDefault();const p=document.getElementById(
 <script>
 // === PERBAIKAN BRANDING GONCE: Logo, Banner, Ikon, QRIS ===
 const BRAND_KEY = 'gonce_branding_v1';
-let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', icons:{} };
+let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', bannerTop2:'', bannerBottom2:'', icons:{} };
 try { branding = Object.assign(branding, JSON.parse(localStorage.getItem(BRAND_KEY) || '{}')); } catch(e) {}
 
 function saveBranding(){
@@ -5900,10 +5911,15 @@ function applyBranding(){
   if (logoBox && branding.logo) logoBox.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover rounded-xl">';
   const prev = document.getElementById('admin-main-logo-preview');
   if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
-  [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
+  [
+    ['home-top-banner-1', branding.bannerTop],
+    ['home-top-banner-2', branding.bannerTop2],
+    ['home-bottom-banner-1', branding.bannerBottom],
+    ['home-bottom-banner-2', branding.bannerBottom2]
+  ].forEach(([id, src]) => {
     const el = document.getElementById(id);
     if (el && src){
-      el.style.backgroundImage = "none";
+      el.style.backgroundImage = 'none';
       el.classList.remove('p-4');
       el.innerHTML = `<img src="${src}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
     }
@@ -5930,10 +5946,18 @@ previewAdminQris = function(event){
   shrinkImage(f, src => { branding.qris = src; saveBranding(); applyBranding(); showToast('QRIS tampil di Top Up!', 'success'); });
 };
 applyHomeBanner = function(which, event){
-  const f = event.target.files[0]; if(!f) return;
+  const f = event.target.files && event.target.files[0]; if(!f) return;
+  const slots = {
+    top: 'bannerTop', top1: 'bannerTop', top2: 'bannerTop2',
+    bottom: 'bannerBottom', bottom1: 'bannerBottom', bottom2: 'bannerBottom2'
+  };
+  const key = slots[which];
+  if (!key) { showToast('Slot banner tidak dikenal', 'error'); return; }
   shrinkImage(f, src => {
-    if (which === 'top') branding.bannerTop = src; else branding.bannerBottom = src;
-    saveBranding(); applyBranding(); showToast('Banner tersimpan & tampil di Beranda!', 'success');
+    branding[key] = src;
+    saveBranding(); applyBranding();
+    event.target.value = '';
+    showToast('Banner berhasil disimpan dan ditampilkan di Beranda!', 'success');
   });
 };
 applyHomeServiceIcon = function(id, event){
@@ -5958,6 +5982,7 @@ function applyProfile(u){
   const badge = page.querySelector('span');
   if(badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member ' + (u.tier || 'Member');
   localStorage.setItem('gonce_current_user', JSON.stringify(u));
+  updateWalletUI();
 }
 submitUserRegister = function(e){
   e.preventDefault();
@@ -6496,6 +6521,7 @@ loadSharedStateFromLocal = function() {
 // === FUNGSI PROFIL & KELUAR ===
 function logoutUser() {
   localStorage.removeItem('gonce_current_user');
+  updateWalletUI();
   updateProfileAuthBtn();
   switchPage('home');
   showToast('Sudah keluar. Sampai jumpa lagi!', 'info');
@@ -6504,6 +6530,7 @@ function logoutUser() {
 
 function updateProfileAuthBtn() {
   const me = currentUser();
+  updateWalletUI();
   document.querySelectorAll('#page-profile button').forEach(btn => {
     const t = btn.textContent.trim();
     if (t === 'Keluar' || t === 'Masuk / Daftar') {
@@ -7620,37 +7647,6 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
     setTimeout(bindSaveBtn, 800);
   });
 
-  // setiap kali modal dibuka, pastikan tombol aktif
-  const _open = window.openEditStoreModal;
-  window.openEditStoreModal = function(id){
-    if (typeof _open === 'function') _open(id);
-    setTimeout(function(){
-      fixModalLayer();
-      bindSaveBtn();
-      const modal = document.getElementById('edit-store-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        modal.style.display = 'flex';
-        modal.style.zIndex = '300';
-      }
-    }, 50);
-  };
-  const _add = window.addNewMitraStore;
-  window.addNewMitraStore = function(){
-    if (typeof _add === 'function') _add();
-    setTimeout(function(){
-      fixModalLayer();
-      bindSaveBtn();
-      const modal = document.getElementById('edit-store-modal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        modal.style.display = 'flex';
-        modal.style.zIndex = '300';
-      }
-    }, 50);
-  };
 })();
 </script>
 
@@ -8728,6 +8724,78 @@ document.addEventListener('click', function(e){
  const style=document.createElement('style');
  style.textContent='.pac-container{z-index:1000000!important;}';
  document.head.appendChild(style);
+})();
+</script>
+
+
+<script>
+// Admin > Mitra > Edit Toko: single save/close controller.
+(function(){
+ const modal=document.getElementById('edit-store-modal');
+ if(!modal)return;
+ const get=id=>document.getElementById(id);
+ const save=get('edit-store-save-btn');
+ const close=()=>{
+   modal.classList.add('hidden'); modal.classList.remove('flex');
+   modal.style.display='none'; editingStoreId=null; isAddingStore=false;
+   pendingStoreImages={logo:'',banner:'',posters:[]};
+ };
+ window.closeEditStoreModal=close;
+ function notify(msg,type){if(typeof showToast==='function')showToast(msg,type);else alert(msg);}
+ let busy=false;
+ function commit(){
+  if(busy)return;
+  const name=get('edit-store-name').value.trim();
+  if(!name){notify('Nama toko wajib diisi','error');get('edit-store-name').focus();return;}
+  const adding=isAddingStore;
+  const existing=adding?null:mitraStores.find(s=>String(s.id)===String(editingStoreId));
+  if(!adding&&!existing){notify('Toko tidak ditemukan. Tutup dan buka kembali.','error');return;}
+  const lat=get('edit-store-lat').value.trim(),lng=get('edit-store-lng').value.trim();
+  if((lat||lng)&&(!lat||!lng||!Number.isFinite(+lat)||!Number.isFinite(+lng)||Math.abs(+lat)>90||Math.abs(+lng)>180)){notify('Koordinat lokasi tidak valid','error');return;}
+  busy=true; save.disabled=true;
+  try{
+   const oldName=existing?.name;
+   const store=existing||{id:Date.now(),balance:0,rating:5};
+   const hours=Array.from({length:7},(_,i)=>({open:get('hour-open-'+i)?.value||'',close:get('hour-close-'+i)?.value||'',off:!!get('hour-off-'+i)?.checked}));
+   const data={name,wa:get('edit-store-wa').value.trim(),address:get('edit-store-address').value.trim(),desc:get('edit-store-desc').value.trim(),active:!get('edit-store-manual-off').checked,featured:get('edit-store-featured').checked,lat,lng,hours,real:true,category:'Mitra Food'};
+   const media=(typeof pendingStoreImages!=='undefined'?pendingStoreImages:{});
+   data.logo=media.logo||'';data.banner=media.banner||'';data.posters=Array.isArray(media.posters)?media.posters.slice():[];
+   const backup=existing?{...existing}:null;
+   Object.assign(store,data);
+   if(adding)mitraStores.unshift(store);
+   // Persist first; do not report success if browser storage is full.
+   try{
+    const all=mitraStores.filter(s=>s&&(s.real||s.id>1000));
+    localStorage.setItem('gonce_added_stores',JSON.stringify(all));
+   }catch(err){
+    if(adding)mitraStores.splice(mitraStores.indexOf(store),1);else{Object.keys(store).forEach(k=>delete store[k]);Object.assign(store,backup);}
+    throw new Error('Penyimpanan penuh atau tidak tersedia. Kurangi ukuran gambar lalu coba lagi.');
+   }
+   // Remove stale catalog entry on rename, then rebuild from current stores.
+   if(oldName&&oldName!==name){for(let i=gonfoodStoresData.length-1;i>=0;i--){const f=gonfoodStoresData[i];if(String(f.id)===String(store.id)||f.name===oldName)gonfoodStoresData.splice(i,1);}}
+   if(typeof syncGonfoodWithMitraStores==='function')syncGonfoodWithMitraStores();
+   if(typeof saveSharedStateToLocal==='function')saveSharedStateToLocal();
+   close();
+   for(const fn of [typeof renderAdminStores==='function'?renderAdminStores:null,typeof renderGonfoodStores==='function'?renderGonfoodStores:null,typeof renderNearbyStores==='function'?renderNearbyStores:null]){try{if(fn)fn();}catch(e){console.warn(e);}}
+   notify('Toko "'+name+'" berhasil disimpan','success');
+  }catch(e){notify('Gagal menyimpan: '+e.message,'error');}
+  finally{busy=false;save.disabled=false;}
+ }
+ window.saveEditStore=commit;
+ document.addEventListener('click',function(e){
+   const b=e.target.closest('button');if(!b||!modal.contains(b))return;
+   if(b===save||b.hasAttribute('data-store-close')){
+    e.preventDefault();e.stopImmediatePropagation();
+    if(b===save)commit();else close();
+   }
+ },true);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden')&&modal.style.display!=='none'){e.preventDefault();close();}});
+ // Opening must clear the inline display:none left by previous versions.
+ const oldOpen=window.openEditStoreModal,oldAdd=window.addNewMitraStore;
+ function show(){modal.style.display='flex';modal.style.zIndex='1000';modal.classList.remove('hidden');modal.classList.add('flex');}
+ window.openEditStoreModal=function(id){oldOpen(id);if(editingStoreId!==null){show();const s=mitraStores.find(x=>String(x.id)===String(editingStoreId));if(s&&Array.isArray(s.hours))s.hours.forEach((h,i)=>{if(i>6)return;const a=get('hour-open-'+i),b=get('hour-close-'+i),c=get('hour-off-'+i);if(a)a.value=h.open||'08:00';if(b)b.value=h.close||'21:00';if(c)c.checked=!!h.off;});}};
+ window.addNewMitraStore=function(){oldAdd();show();};
+ const style=document.createElement('style');style.textContent='#edit-store-modal{position:fixed!important;inset:0!important;pointer-events:auto!important}#edit-store-modal button{pointer-events:auto!important}#edit-store-modal.hidden{display:none!important}#edit-store-modal:not(.hidden){display:flex!important}';document.head.appendChild(style);
 })();
 </script>
 
