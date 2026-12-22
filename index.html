@@ -8024,52 +8024,31 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
 })();
 </script>
 <script>
-// Preview Peta ikut lokasi HP
+// Preview Peta Admin ikut GPS (pengganti 2 script lama)
 (function(){
+  let sudah=false;
   function keLokasiSaya(){
-    if(!navigator.geolocation) return alert('GPS tidak didukung');
-    navigator.geolocation.getCurrentPosition(p=>{
-      const {latitude:lat,longitude:lng}=p.coords;
-      document.querySelectorAll('iframe').forEach(f=>{
-        if(/google.*maps|maps\.google/i.test(f.src))
-          f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
-      });
+    const f=document.getElementById('admin-gmaps-iframe');
+    if(!f || !f.offsetParent) return;
+    navigator.geolocation?.getCurrentPosition(p=>{
+      const lat=p.coords.latitude, lng=p.coords.longitude;
+      f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
       localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
-    },()=>alert('Izin lokasi ditolak, aktifkan GPS dan izinkan lokasi ya Bosku'),
-    {enableHighAccuracy:true,timeout:10000});
+    },()=>{},{enableHighAccuracy:true,timeout:15000});
   }
-  setTimeout(keLokasiSaya,800);
+  setInterval(()=>{
+    const f=document.getElementById('admin-gmaps-iframe');
+    const kelihatan=f && f.offsetParent;
+    if(kelihatan && !sudah){ sudah=true; keLokasiSaya(); }
+    if(!kelihatan) sudah=false;
+  },1000);
   document.addEventListener('click',e=>{
-    if(/muat ulang/i.test(e.target.textContent)) setTimeout(keLokasiSaya,300);
-  });
-})();
-</script>
-<script>
-// Paksa Preview Peta ke lokasi HP v2
-(function(){
-  function tampilkan(lat,lng){
-    const gm=document.querySelector('.gm-style');
-    const target=gm ? gm.parentElement
-      : document.querySelector('iframe');
-    if(!target) return;
-    target.style.position='relative';
-    document.getElementById('peta-saya')?.remove();
-    const f=document.createElement('iframe');
-    f.id='peta-saya';
-    f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
-    f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5';
-    target.appendChild(f);
-  }
-  function ambil(){
-    navigator.geolocation.getCurrentPosition(
-      p=>tampilkan(p.coords.latitude,p.coords.longitude),
-      e=>alert('Lokasi gagal diambil: '+e.message),
-      {enableHighAccuracy:true,timeout:15000});
-  }
-  setTimeout(ambil,1000);
-  document.addEventListener('click',e=>{
-    if(/muat ulang/i.test(e.target.textContent)) setTimeout(ambil,300);
-  });
+    const f=document.getElementById('admin-gmaps-iframe');
+    if(/muat ulang/i.test(e.target.textContent) && f?.offsetParent){
+      e.stopPropagation(); e.stopImmediatePropagation();
+      setTimeout(keLokasiSaya,100);
+    }
+  },true);
 })();
 </script>
 <script>
@@ -8429,5 +8408,75 @@ window.addEventListener('load', () => {
 });
 </script>
 
-</body>
+
+<script>
+// Gonfood: Ambil GPS asli
+document.addEventListener('click', function(e){
+  const tombol = e.target.closest('button, a, div');
+  if(!tombol || !/Ambil GPS/i.test(tombol.textContent)) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+
+  tombol.textContent = 'Mengambil GPS...';
+
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat = p.coords.latitude, lng = p.coords.longitude;
+    localStorage.setItem('gonce_lokasi', JSON.stringify({lat,lng}));
+
+    let alamat = lat.toFixed(6)+', '+lng.toFixed(6);
+    try{
+      const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng);
+      const d = await r.json();
+      if(d.display_name) alamat = d.display_name;
+    }catch(_){}
+
+    const kolom = [...document.querySelectorAll('textarea, input')]
+      .find(el => /Surabaya|Titik GPS/i.test(el.value))
+      || [...document.querySelectorAll('textarea')].pop();
+
+    if(kolom){
+      kolom.value = alamat + ' ('+lat.toFixed(6)+', '+lng.toFixed(6)+')';
+      kolom.dispatchEvent(new Event('input',{bubbles:true}));
+      kolom.dispatchEvent(new Event('change',{bubbles:true}));
+    }
+    tombol.textContent = '◎ Ambil GPS';
+    alert('GPS asli berhasil diambil:\n'+alamat);
+  }, err=>{
+    tombol.textContent = '◎ Ambil GPS';
+    alert('GPS gagal: '+err.message);
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
+}, true);
+</script>
+<script>
+// Gonfood: Google Maps langsung tampil
+(function(){
+  setInterval(()=>{
+    const tombol=[...document.querySelectorAll('button,div,a')]
+      .find(el=>el.children.length<3 && /Ambil GPS/i.test(el.textContent));
+    if(!tombol || document.getElementById('gonce-maps')) return;
+
+    const wadah=document.createElement('div');
+    wadah.id='gonce-maps';
+    wadah.style.cssText='margin:10px 0;border-radius:14px;overflow:hidden;border:1px solid #ddd';
+    wadah.innerHTML='<iframe id="gonce-maps-frame" width="100%" height="240" style="border:0" loading="lazy" allowfullscreen></iframe>';
+    tombol.insertAdjacentElement('afterend',wadah);
+
+    const tampil=(lat,lng)=>{
+      document.getElementById('gonce-maps-frame').src=
+        'https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+    };
+
+    const simpan=JSON.parse(localStorage.getItem('gonce_lokasi')||'null');
+    if(simpan) tampil(simpan.lat,simpan.lng);
+
+    navigator.geolocation?.getCurrentPosition(p=>{
+      localStorage.setItem('gonce_lokasi',JSON.stringify(
+        {lat:p.coords.latitude,lng:p.coords.longitude}));
+      tampil(p.coords.latitude,p.coords.longitude);
+    },()=>{},{enableHighAccuracy:true});
+  },1000);
+})();
+</script>
 </html>
