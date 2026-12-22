@@ -2137,22 +2137,19 @@
                 </button>
                 <div class="flex-1">
                     <h2 id="booking-title" class="font-extrabold text-slate-800 text-base">Pesan Gonride</h2>
-                    <p class="text-[11px] text-slate-500">Peta interaktif didukung oleh Google Maps</p>
+                    <p class="text-[11px] text-slate-500">Tentukan lokasi penjemputan dan tujuan</p>
                 </div>
             </div>
 
             <!-- Google Maps View for Gonride / Goncar / Gonsen -->
-            <div class="relative flex-1 bg-slate-200 overflow-hidden">
-                <div id="booking-gmaps-real" class="w-full h-full" aria-label="Google Maps lokasi jemput dan tujuan"></div>
-                <div id="booking-map-status" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm text-slate-600 p-4 text-center">Memuat Google Maps…</div>
+            <div class="relative w-full h-44 shrink-0 bg-slate-200 overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
+                <div id="booking-gmaps-real" class="w-full h-full" aria-label="Peta lokasi jemput dan tujuan"></div>
+                <div id="booking-map-status" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm text-slate-600 p-4 text-center">Memuat peta…</div>
 
-                <!-- Floating Map Legend -->
-                <div class="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow text-[10px] font-bold flex items-center gap-3 z-10">
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#00AA13] inline-block"></span> Jemput</span>
-                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Tujuan</span>
-                </div>
-                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10">
-                    <i class="fa-solid fa-location-dot"></i> Google Maps
+                <!-- Keterangan titik lokasi -->
+                <div class="absolute top-2 left-2 bg-white/95 backdrop-blur px-2.5 py-1.5 rounded-full shadow text-[10px] font-bold flex items-center gap-2 z-10 pointer-events-none">
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00AA13] inline-block"></span> Jemput</span>
+                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> Tujuan</span>
                 </div>
             </div>
 
