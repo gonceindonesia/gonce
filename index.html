@@ -7971,5 +7971,23 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
 })();
 </script>
 
+<script>
+// Logo Gonce kiri atas jadi bulat
+(function(){
+  function bulatkan(){
+    const img=document.querySelector('header img, .header img, body img');
+    if(!img) return;
+    [img,img.parentElement].forEach(el=>{
+      el.style.borderRadius='50%';
+      el.style.overflow='hidden';
+      el.style.aspectRatio='1/1';
+    });
+    img.style.objectFit='cover';
+    img.style.display='block';
+  }
+  bulatkan();
+  setTimeout(bulatkan,500);
+})();
+</script>
 </body>
 </html>
