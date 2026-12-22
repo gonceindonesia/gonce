@@ -204,7 +204,7 @@
                         </div>
 
                         <!-- Banner 2: Pesan Makan Hemat Diskon s/d 50% -->
-                        <div id="home-top-banner-2" onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
+                        <div onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
                             <div class="absolute -bottom-8 -right-8 w-36 h-36 bg-white/10 rounded-full"></div>
                             <div class="relative z-10 text-white max-w-[60%]">
                                 <span class="bg-white text-orange-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Kuliner Hemat</span>
@@ -237,7 +237,7 @@
                             </div>
                             <div class="min-w-0">
                                 <p class="text-[10px] font-semibold text-slate-400 leading-none">GoncePay</p>
-                                <p id="home-wallet-balance" class="text-[15px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 truncate">Rp 0</p>
+                                <p id="home-wallet-balance" class="text-[15px] font-black text-slate-900 tracking-tight leading-tight mt-0.5 truncate">Rp 125.000</p>
                                 <p class="text-[10px] font-bold text-[#00AA13] leading-none mt-0.5">Klik &amp; cek riwayat</p>
                             </div>
                         </button>
@@ -425,7 +425,7 @@
                         </div>
 
                         <!-- Bottom Banner 2: Voucher Baru -->
-                        <div id="home-bottom-banner-2" onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
+                        <div onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
                             <div class="relative z-10">
                                 <span class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Spesial Hari Ini</span>
                                 <h3 class="font-black text-lg mt-2 leading-tight">Potongan Rp15.000</h3>
@@ -496,7 +496,7 @@
                             <i class="fa-solid fa-wallet text-emerald-600 w-5"></i>
                             <span class="text-sm font-semibold text-slate-700">Saldo GoncePay</span>
                         </div>
-                        <span id="profile-wallet-balance" class="text-sm font-bold text-emerald-600">Rp 0</span>
+                        <span id="profile-wallet-balance" class="text-sm font-bold text-emerald-600">Rp 125.000</span>
                     </button>
                     <button onclick="switchPage('promo')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
                         <div class="flex items-center gap-3">
@@ -685,41 +685,34 @@
                 </div>
 
                 <div class="px-4 space-y-4">
-                    <!-- Banner Halaman Utama: masing-masing posisi memiliki 2 slot -->
+                    <!-- 1. Banner Promo -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner 1 — Bagian Atas</h2>
-                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian atas.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo</h2>
+                            <p class="text-[11px] text-slate-500">Poster utama di halaman paling atas.</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 1A
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top1', event)">
-                            </label>
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 1B
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top2', event)">
-                            </label>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Utama
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top', event)">
+                        </label>
+                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
+                            Banner utama sedang aktif dan tampil di halaman Beranda.
                         </div>
-                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian saat pengguna menggeser banner di bagian atas halaman utama.</p>
                     </div>
 
+                    <!-- 2. Banner Promo 2 (Bawah) -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner 2 — Bagian Bawah</h2>
-                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian bawah.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo 2 (Bawah)</h2>
+                            <p class="text-[11px] text-slate-500">Banner panjang di bawah menu layanan.</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 2A
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom1', event)">
-                            </label>
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 2B
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom2', event)">
-                            </label>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Bawah
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom', event)">
+                        </label>
+                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
+                            Banner 2 ditampilkan di bawah grid menu layanan dengan efek geser horizontal (carousel).
                         </div>
-                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian di bawah menu layanan dengan carousel geser horizontal.</p>
                     </div>
 
                     <!-- 3. Banner Mitra Food -->
@@ -2137,19 +2130,28 @@
                 </button>
                 <div class="flex-1">
                     <h2 id="booking-title" class="font-extrabold text-slate-800 text-base">Pesan Gonride</h2>
-                    <p class="text-[11px] text-slate-500">Tentukan lokasi penjemputan dan tujuan</p>
+                    <p class="text-[11px] text-slate-500">Peta interaktif didukung oleh Google Maps</p>
                 </div>
             </div>
 
             <!-- Google Maps View for Gonride / Goncar / Gonsen -->
-            <div class="relative w-full h-44 shrink-0 bg-slate-200 overflow-hidden rounded-2xl border border-slate-200 shadow-sm">
-                <div id="booking-gmaps-real" class="w-full h-full" aria-label="Peta lokasi jemput dan tujuan"></div>
-                <div id="booking-map-status" class="absolute inset-0 flex items-center justify-center bg-slate-100 text-sm text-slate-600 p-4 text-center">Memuat peta…</div>
+            <div class="relative flex-1 bg-slate-200 overflow-hidden">
+                <iframe
+                    id="booking-gmaps-iframe"
+                    class="w-full h-full border-0"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=Surabaya&t=&z=13&ie=UTF8&iwloc=&output=embed">
+                </iframe>
 
-                <!-- Keterangan titik lokasi -->
-                <div class="absolute top-2 left-2 bg-white/95 backdrop-blur px-2.5 py-1.5 rounded-full shadow text-[10px] font-bold flex items-center gap-2 z-10 pointer-events-none">
-                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-[#00AA13] inline-block"></span> Jemput</span>
-                    <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-orange-500 inline-block"></span> Tujuan</span>
+                <!-- Floating Map Legend -->
+                <div class="absolute top-3 left-3 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow text-[10px] font-bold flex items-center gap-3 z-10">
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#00AA13] inline-block"></span> Jemput</span>
+                    <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Tujuan</span>
+                </div>
+                <div class="absolute top-3 right-3 bg-white/95 backdrop-blur px-2.5 py-1 rounded-full shadow text-[10px] font-extrabold text-red-600 flex items-center gap-1 z-10">
+                    <i class="fa-solid fa-location-dot"></i> Google Maps
                 </div>
             </div>
 
@@ -2358,7 +2360,7 @@
                 <!-- Header Sticky -->
                 <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
                     <h3 class="font-extrabold text-base text-slate-900">Edit Toko</h3>
-                    <button type="button" aria-label="Tutup Edit Toko" data-store-close class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center justify-center text-slate-600 transition">
+                    <button onclick="closeEditStoreModal()" class="w-8 h-8 bg-slate-100 hover:bg-slate-200 rounded-lg flex items-center justify-center text-slate-600 transition">
                         <i class="fa-solid fa-xmark text-sm"></i>
                     </button>
                 </div>
@@ -2402,10 +2404,9 @@
                         <label class="font-bold text-slate-700">Lokasi toko pada peta</label>
                         <div class="flex items-center gap-2 border border-slate-200 rounded-xl px-3 py-2 bg-white">
                             <i class="fa-solid fa-magnifying-glass text-[#00AA13] text-xs"></i>
-                            <input id="edit-store-map-search" type="text" placeholder="Cari nama toko atau alamat lengkap..." autocomplete="off" class="w-full outline-none text-xs text-slate-700">
+                            <input id="edit-store-map-search" type="text" placeholder="Cari alamat toko..." oninput="if(this.value.length>2)reloadMapIframe('edit-store-map-iframe', this.value+' Surabaya', 14)" class="w-full outline-none text-xs text-slate-700">
                         </div>
                         <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
-                            <div id="edit-store-live-map" style="position:absolute;inset:0;z-index:2"></div>
                             <iframe
                                 id="edit-store-map-iframe"
                                 class="absolute inset-0 w-full h-full border-0"
@@ -2482,10 +2483,10 @@
 
                 <!-- Footer Sticky -->
                 <div class="px-5 py-3.5 border-t border-slate-100 bg-white flex items-center gap-2.5 shrink-0 relative z-[60] pointer-events-auto">
-                    <button type="button" data-store-close class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
+                    <button type="button" onclick="closeEditStoreModal()" class="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition">
                         Batal
                     </button>
-                    <button type="button" id="edit-store-save-btn"  class="flex-1 py-2.5 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs rounded-xl shadow-md transition active:scale-95 relative z-[60]">
+                    <button type="button" id="edit-store-save-btn" onclick="event.preventDefault(); event.stopPropagation(); window.saveEditStore && saveEditStore();" class="flex-1 py-2.5 bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs rounded-xl shadow-md transition active:scale-95 relative z-[60]">
                         Simpan Perubahan
                     </button>
                 </div>
@@ -2685,7 +2686,7 @@
         let adminSyncEndpoint = localStorage.getItem('gonce_gas_endpoint') || '';
 
         let state = {
-            walletBalance: 0,
+            walletBalance: 125000,
             selectedService: 'Ojek Motor',
             appliedVoucher: null,
             activeOrder: null,
@@ -2710,7 +2711,6 @@
                     adminTopupHistory,
                     adminUserOrderHistory,
                     adminTopupRequests,
-                    notifications: (typeof notifStore !== 'undefined' ? notifStore : { user: [], driver: [], food: [] }),
                     updatedAt: new Date().toISOString()
                 };
                 localStorage.setItem(CLOUD_SYNC_STORAGE_KEY, JSON.stringify(payload));
@@ -2762,7 +2762,7 @@
                     return;
                 }
                 const d = JSON.parse(raw);
-                
+                if (typeof d.walletBalance === 'number') state.walletBalance = d.walletBalance;
                 if (d.serviceTariffs) serviceTariffs = d.serviceTariffs;
                 if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
                 if (Array.isArray(d.mitraStores)) mitraStores = d.mitraStores.filter(s => !isDemoMitraStore(s));
@@ -2777,9 +2777,6 @@
                 if (Array.isArray(d.adminTopupHistory)) adminTopupHistory = d.adminTopupHistory;
                 if (Array.isArray(d.adminUserOrderHistory)) adminUserOrderHistory = d.adminUserOrderHistory;
                 if (Array.isArray(d.adminTopupRequests)) adminTopupRequests = d.adminTopupRequests;
-                if (d.notifications && typeof d.notifications === 'object') {
-                    ['user','driver','food'].forEach(role => { if (Array.isArray(d.notifications[role])) notifStore[role] = d.notifications[role]; });
-                }
                 purgeDemoMitraStores();
                 // simpan ulang tanpa data demo
                 try { saveSharedStateToLocal(); } catch (e) {}
@@ -2800,15 +2797,13 @@
                     const json = await res.json();
                     if (json && json.ok && json.data) {
                         const d = json.data;
-                        
+                        if (typeof d.walletBalance === 'number') state.walletBalance = d.walletBalance;
                         if (d.serviceTariffs) serviceTariffs = d.serviceTariffs;
                         if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
                         if (Array.isArray(d.mitraStores)) mitraStores = d.mitraStores;
                         if (Array.isArray(d.gonfoodStoresData)) gonfoodStoresData = d.gonfoodStoresData;
                         if (Array.isArray(d.adminDrivers)) adminDrivers = d.adminDrivers;
                         if (Array.isArray(d.adminUsersData)) adminUsersData = d.adminUsersData;
-                        if (d.notifications && typeof d.notifications === 'object') { ['user','driver','food'].forEach(role => { if (Array.isArray(d.notifications[role])) notifStore[role] = d.notifications[role]; }); }
-                        persistNotifStore();
                         saveSharedStateToLocal();
                         updateWalletUI();
                         renderAdminStores();
@@ -2875,15 +2870,7 @@
             setTimeout(() => toast.classList.add('hidden'), 2800);
         }
 
-        // Saldo selalu milik akun aktif; nilai global lama bukan saldo akun.
-        function walletAccount() {
-            const me = typeof currentUser === 'function' ? currentUser() : null;
-            if (!me || !me.phone) return null;
-            return adminUsersData.find(u => normPhone(u.phone) === normPhone(me.phone)) || null;
-        }
         function updateWalletUI() {
-            const account = walletAccount();
-            state.walletBalance = account ? Math.max(0, Number(account.balance) || 0) : 0;
             document.getElementById('home-wallet-balance').textContent = formatRp(state.walletBalance);
             document.getElementById('profile-wallet-balance').textContent = formatRp(state.walletBalance);
             const adminBal = document.getElementById('admin-wallet-balance');
@@ -4530,17 +4517,14 @@
         function submitTopUpRequest() {
             const method = document.getElementById('topup-method')?.value || 'QRIS Gonce';
             const note = (document.getElementById('topup-note')?.value || '').trim();
-            const userObj = currentUser();
-            const account = walletAccount();
-            if (!userObj || !account) { openUserAuthModal('login'); showToast('Masuk untuk mengajukan Top Up.', 'info'); return; }
-            if (!Number.isFinite(Number(selectedTopUpAmount)) || Number(selectedTopUpAmount) <= 0) { showToast('Nominal Top Up tidak valid.', 'error'); return; }
+            const userObj = (typeof currentUser === 'function' && currentUser()) || { name: 'Budi Santoso', phone: '0812-3456-7890' };
             const now = new Date();
             const isoDate = now.toISOString().slice(0, 10);
             const time = now.toTimeString().slice(0, 5);
 
             const req = {
                 id: 'TOP-' + Math.floor(1000 + Math.random() * 9000),
-                userId: account.id,
+                userId: 1,
                 name: userObj.name,
                 phone: userObj.phone,
                 amount: selectedTopUpAmount,
@@ -4608,9 +4592,9 @@
             req.status = approved ? 'approved' : 'rejected';
 
             if (approved) {
-                const targetUser = adminUsersData.find(u => String(u.id) === String(req.userId) && normPhone(u.phone) === normPhone(req.phone));
-                if (!targetUser) { req.status = 'pending'; showToast('Akun pengajuan tidak ditemukan.', 'error'); return; }
-                targetUser.balance = (Number(targetUser.balance) || 0) + Number(req.amount);
+                state.walletBalance += req.amount;
+                const targetUser = adminUsersData.find(u => u.id === req.userId) || adminUsersData[0];
+                if (targetUser) targetUser.balance = (targetUser.balance || 0) + req.amount;
                 updateWalletUI();
 
                 adminTopupHistory.unshift({
@@ -4655,9 +4639,10 @@
                         const lat = pos.coords.latitude.toFixed(5);
                         const lng = pos.coords.longitude.toFixed(5);
                         pickupInput.value = 'Lokasi saya (GPS)';
-                        if (typeof gmapsPickupPos !== 'undefined') {
-                            gmapsPickupPos = {lat: Number(lat), lng: Number(lng)};
-                            if (typeof updateBookingMapMarkers === 'function') updateBookingMapMarkers();
+                        const iframe = document.getElementById('booking-gmaps-iframe');
+                        const destVal = document.getElementById('select-dest')?.value.trim();
+                        if (iframe && !destVal) {
+                            iframe.src = `https://maps.google.com/maps?q=${lat},${lng}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
                         }
                         if (!silent) showToast('Lokasi penjemputan diperbarui ke posisi Anda!', 'success');
                         updateBookingCalculation();
@@ -4809,6 +4794,14 @@
             const pName = pickupInput.value.trim();
             const dName = destInput.value.trim();
 
+            // Update Google Maps iframe when user types a destination or pickup
+            const iframe = document.getElementById('booking-gmaps-iframe');
+            if (iframe && (dName.length > 2 || pName.length > 2)) {
+                const targetQuery = dName.length > 2 ? dName : pName;
+                const query = encodeURIComponent(`${targetQuery} Surabaya`);
+                iframe.src = `https://maps.google.com/maps?q=${query}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+            }
+
             const p = locations.find(l => l.name.toLowerCase() === pName.toLowerCase());
             const d = locations.find(l => l.name.toLowerCase() === dName.toLowerCase());
 
@@ -4892,7 +4885,10 @@
                 return;
             }
 
-            if (payment === 'GoncePay' && !walletAccount()) { showToast('Akun saldo tidak ditemukan.', 'error'); return; }
+            if (payment === 'GoncePay') {
+                state.walletBalance -= finalPrice;
+                updateWalletUI();
+            }
 
             // Pilih driver ONLINE dari adminDrivers (prioritas), fallback ke array drivers
             let driverObj = null;
@@ -4906,12 +4902,6 @@
             if (!driverObj) {
                 showToast('Tidak ada driver online saat ini. Coba lagi nanti.', 'error');
                 return;
-            }
-            if (payment === 'GoncePay') {
-                const account = walletAccount();
-                account.balance = Math.max(0, (Number(account.balance) || 0) - finalPrice);
-                updateWalletUI();
-                saveSharedStateToLocal();
             }
             const driver = {
                 name: driverObj.name,
@@ -5337,6 +5327,7 @@ function submitMitraLoginForm(e) {
                     lng: acc.lng || 111.881596
                 };
                 showToast(`Login Mitra Driver berhasil — ${currentMitraDriver.name}`, 'success');
+                pushNotification('driver', 'Login berhasil', `Selamat datang, ${currentMitraDriver.name}`, 'fa-motorcycle', 'text-[#00AA13]');
                 switchPage('mitra-driver-dashboard');
                 renderMitraDriverDashboard();
             } else {
@@ -5375,6 +5366,7 @@ function submitMitraLoginForm(e) {
                     lng: acc.lng || 112.752088
                 };
                 showToast(`Login Mitra Food berhasil — ${currentMitraFood.name}`, 'success');
+                pushNotification('food', 'Login berhasil', `Selamat datang, ${currentMitraFood.name}`, 'fa-store', 'text-red-500');
                 switchPage('mitra-food-dashboard');
                 renderMitraFoodDashboard();
             }
@@ -5634,115 +5626,129 @@ function submitMitraLoginForm(e) {
 
 
         // ==================== NOTIFIKASI (USER / DRIVER / FOOD) ====================
-        // Notifikasi awal sengaja kosong: tidak ada pesan contoh/demo.
-        const NOTIF_STORAGE_KEY = 'gonce_notifications_v2';
-        let notifStore = { user: [], driver: [], food: [] };
-        try {
-            const savedNotifs = JSON.parse(localStorage.getItem(NOTIF_STORAGE_KEY) || 'null');
-            if (savedNotifs && typeof savedNotifs === 'object') {
-                ['user','driver','food'].forEach(role => {
-                    if (Array.isArray(savedNotifs[role])) notifStore[role] = savedNotifs[role].filter(n => n && n.title && n.body);
-                });
-            }
-        } catch (e) { notifStore = { user: [], driver: [], food: [] }; }
+        let notifStore = {
+            user: [
+                { id: 1, title: 'Promo Gonride', body: 'Tarif hemat 8.000an masih berlaku hari ini.', time: 'Baru saja', read: false, icon: 'fa-tags', color: 'text-[#00AA13]' },
+                { id: 2, title: 'Saldo GoncePay', body: 'Saldo Anda Rp 125.000 siap digunakan.', time: '1 jam lalu', read: false, icon: 'fa-wallet', color: 'text-sky-500' },
+                { id: 3, title: 'Voucher tersedia', body: 'Kode KITAAMAN potongan Rp15.000 untuk Goncar.', time: 'Kemarin', read: true, icon: 'fa-ticket', color: 'text-orange-500' }
+            ],
+            driver: [
+                { id: 1, title: 'Order masuk', body: 'Siapkan diri — order Gonride dapat masuk kapan saja saat Online.', time: 'Baru saja', read: false, icon: 'fa-motorcycle', color: 'text-[#00AA13]' },
+                { id: 2, title: 'Status Offline', body: 'Anda sedang Offline. Aktifkan Online untuk menerima order.', time: '5 mnt lalu', read: false, icon: 'fa-circle', color: 'text-slate-400' },
+                { id: 3, title: 'Info Admin', body: 'Saldo driver dikelola Admin GONCE.', time: 'Kemarin', read: true, icon: 'fa-shield-halved', color: 'text-indigo-500' }
+            ],
+            food: [
+                { id: 1, title: 'Pesanan Gonfood', body: 'Siapkan menu — pesanan dapat masuk via katalog Gonfood.', time: 'Baru saja', read: false, icon: 'fa-burger', color: 'text-red-500' },
+                { id: 2, title: 'Toko di katalog', body: 'Pastikan data toko dan jam operasional sudah lengkap.', time: '2 jam lalu', read: false, icon: 'fa-store', color: 'text-amber-500' },
+                { id: 3, title: 'Tips Mitra', body: 'Upload poster menu agar pelanggan lebih mudah memesan.', time: 'Kemarin', read: true, icon: 'fa-image', color: 'text-sky-500' }
+            ]
+        };
         let currentNotifRole = 'user';
-
-        function persistNotifStore() {
-            try {
-                ['user','driver','food'].forEach(role => {
-                    notifStore[role] = (notifStore[role] || []).slice(0, 100);
-                });
-                localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(notifStore));
-                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-            } catch (e) { console.warn('Notifikasi gagal disimpan:', e); }
-        }
 
         function updateNotifBadges() {
             ['user', 'driver', 'food'].forEach(role => {
-                const guestUserView = role === 'user' && typeof currentUser === 'function' && !currentUser();
-                const unread = guestUserView ? 0 : (notifStore[role] || []).filter(n => !n.read).length;
+                const unread = (notifStore[role] || []).filter(n => !n.read).length;
                 const badge = document.getElementById('notif-badge-' + role);
                 if (badge) {
                     if (unread > 0) {
                         badge.textContent = unread > 9 ? '9+' : String(unread);
                         badge.classList.remove('hidden');
-                    } else badge.classList.add('hidden');
+                    } else {
+                        badge.classList.add('hidden');
+                    }
                 }
                 document.querySelectorAll('.notif-badge-driver-extra').forEach(el => {
                     if (role !== 'driver') return;
-                    if (unread > 0) { el.textContent = unread > 9 ? '9+' : String(unread); el.classList.remove('hidden'); }
-                    else el.classList.add('hidden');
+                    if (unread > 0) {
+                        el.textContent = unread > 9 ? '9+' : String(unread);
+                        el.classList.remove('hidden');
+                    } else el.classList.add('hidden');
                 });
             });
         }
 
         function openNotifPanel(role = 'user') {
-            currentNotifRole = ['user','driver','food'].includes(role) ? role : 'user';
-            // Mode tamu tidak mewarisi notifikasi pengguna yang pernah login di perangkat ini.
+            currentNotifRole = role;
             const titles = {
-                user: ['Notifikasi', 'Pemberitahuan aktivitas akun Anda'],
-                driver: ['Notifikasi Driver', 'Pesanan & informasi operasional'],
-                food: ['Notifikasi Mitra Food', 'Pesanan & informasi toko']
+                user: ['Notifikasi', 'Pemberitahuan untuk pengguna'],
+                driver: ['Notifikasi Driver', 'Order & info operasional'],
+                food: ['Notifikasi Mitra Food', 'Pesanan & info toko']
             };
-            const t = titles[currentNotifRole];
+            const t = titles[role] || titles.user;
             const titleEl = document.getElementById('notif-panel-title');
             const subEl = document.getElementById('notif-panel-sub');
             if (titleEl) titleEl.textContent = t[0];
             if (subEl) subEl.textContent = t[1];
             renderNotifList();
             const panel = document.getElementById('notif-panel');
-            if (panel) { panel.classList.remove('hidden'); panel.classList.add('flex'); }
+            if (panel) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+            }
         }
 
         function closeNotifPanel() {
             const panel = document.getElementById('notif-panel');
-            if (panel) { panel.classList.add('hidden'); panel.classList.remove('flex'); }
-        }
-
-        function escapeHtml(value) {
-            return String(value).replace(/[&<>\"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+            if (panel) {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
         }
 
         function renderNotifList() {
             const list = document.getElementById('notif-list');
             if (!list) return;
-            const guestUserView = currentNotifRole === 'user' && typeof currentUser === 'function' && !currentUser();
-            const items = guestUserView ? [] : (notifStore[currentNotifRole] || []);
-            if (!items.length) {
-                list.innerHTML = `<div class="text-center py-10"><div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-slate-100 flex items-center justify-center"><i class="fa-regular fa-bell-slash text-slate-400 text-lg"></i></div><p class="text-sm font-bold text-slate-600">Belum ada notifikasi</p><p class="text-xs text-slate-400 mt-1">Pemberitahuan akan muncul saat ada aktivitas baru.</p></div>`;
+            const items = notifStore[currentNotifRole] || [];
+            if (items.length === 0) {
+                list.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Belum ada notifikasi</div>`;
                 return;
             }
             list.innerHTML = items.map(n => `
-                <button type="button" onclick="readNotif('${currentNotifRole}', '${String(n.id).replace(/'/g, '')}')" class="w-full text-left bg-white hover:bg-emerald-50/60 border ${n.read ? 'border-slate-100' : 'border-emerald-200'} rounded-2xl p-3.5 flex gap-3 transition">
-                    <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0"><i class="fa-solid ${n.icon || 'fa-bell'} ${n.color || 'text-[#00AA13]'}"></i></div>
-                    <div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><p class="text-xs font-extrabold text-slate-800">${escapeHtml(String(n.title))}</p>${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0 mt-1"></span>'}</div><p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${escapeHtml(String(n.body))}</p><p class="text-[10px] text-slate-400 mt-1 font-medium">${escapeHtml(String(n.time || ''))}</p></div>
-                </button>`).join('');
+                <button type="button" onclick="readNotif('${currentNotifRole}', ${n.id})" class="w-full text-left bg-slate-50 hover:bg-emerald-50/60 border ${n.read ? 'border-slate-100' : 'border-emerald-200'} rounded-2xl p-3.5 flex gap-3 transition">
+                    <div class="w-10 h-10 rounded-xl bg-white border border-slate-100 flex items-center justify-center shrink-0 shadow-sm">
+                        <i class="fa-solid ${n.icon} ${n.color}"></i>
+                    </div>
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="text-xs font-extrabold text-slate-800 ${n.read ? '' : ''}">${n.title}</p>
+                            ${n.read ? '' : '<span class="w-2 h-2 rounded-full bg-red-500 shrink-0 mt-1"></span>'}
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">${n.body}</p>
+                        <p class="text-[10px] text-slate-400 mt-1 font-medium">${n.time}</p>
+                    </div>
+                </button>
+            `).join('');
         }
 
         function readNotif(role, id) {
-            const n = (notifStore[role] || []).find(x => String(x.id) === String(id));
-            if (n) { n.read = true; persistNotifStore(); }
-            renderNotifList(); updateNotifBadges();
+            const items = notifStore[role] || [];
+            const n = items.find(x => x.id === id);
+            if (n) n.read = true;
+            renderNotifList();
+            updateNotifBadges();
         }
 
         function markAllNotifRead() {
             (notifStore[currentNotifRole] || []).forEach(n => n.read = true);
-            persistNotifStore(); renderNotifList(); updateNotifBadges();
+            renderNotifList();
+            updateNotifBadges();
             showToast('Semua notifikasi ditandai dibaca', 'success');
         }
 
         function pushNotification(role, title, body, icon = 'fa-bell', color = 'text-[#00AA13]') {
-            if (!['user','driver','food'].includes(role) || !String(title || '').trim() || !String(body || '').trim()) return;
             if (!notifStore[role]) notifStore[role] = [];
-            const item = { id: `${Date.now()}-${Math.random().toString(36).slice(2,8)}`, title: String(title), body: String(body), time: new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' }), read: false, icon, color };
-            notifStore[role].unshift(item);
-            persistNotifStore(); updateNotifBadges();
-            if (currentNotifRole === role) renderNotifList();
+            notifStore[role].unshift({
+                id: Date.now(),
+                title,
+                body,
+                time: 'Baru saja',
+                read: false,
+                icon,
+                color
+            });
+            updateNotifBadges();
         }
 
-        // Pulihkan badge setelah elemen halaman selesai dimuat.
-        document.addEventListener('DOMContentLoaded', updateNotifBadges);
-        setTimeout(() => { updateNotifBadges(); }, 0);
 
         // ==================== LOGIN & DAFTAR PENGGUNA ====================
         function openUserAuthModal(tab = 'login') {
@@ -5885,7 +5891,7 @@ function submitAdminLogin(e){e.preventDefault();const p=document.getElementById(
 <script>
 // === PERBAIKAN BRANDING GONCE: Logo, Banner, Ikon, QRIS ===
 const BRAND_KEY = 'gonce_branding_v1';
-let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', bannerTop2:'', bannerBottom2:'', icons:{} };
+let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', icons:{} };
 try { branding = Object.assign(branding, JSON.parse(localStorage.getItem(BRAND_KEY) || '{}')); } catch(e) {}
 
 function saveBranding(){
@@ -5908,15 +5914,10 @@ function applyBranding(){
   if (logoBox && branding.logo) logoBox.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover rounded-xl">';
   const prev = document.getElementById('admin-main-logo-preview');
   if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
-  [
-    ['home-top-banner-1', branding.bannerTop],
-    ['home-top-banner-2', branding.bannerTop2],
-    ['home-bottom-banner-1', branding.bannerBottom],
-    ['home-bottom-banner-2', branding.bannerBottom2]
-  ].forEach(([id, src]) => {
+  [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
     const el = document.getElementById(id);
     if (el && src){
-      el.style.backgroundImage = 'none';
+      el.style.backgroundImage = "none";
       el.classList.remove('p-4');
       el.innerHTML = `<img src="${src}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
     }
@@ -5943,18 +5944,10 @@ previewAdminQris = function(event){
   shrinkImage(f, src => { branding.qris = src; saveBranding(); applyBranding(); showToast('QRIS tampil di Top Up!', 'success'); });
 };
 applyHomeBanner = function(which, event){
-  const f = event.target.files && event.target.files[0]; if(!f) return;
-  const slots = {
-    top: 'bannerTop', top1: 'bannerTop', top2: 'bannerTop2',
-    bottom: 'bannerBottom', bottom1: 'bannerBottom', bottom2: 'bannerBottom2'
-  };
-  const key = slots[which];
-  if (!key) { showToast('Slot banner tidak dikenal', 'error'); return; }
+  const f = event.target.files[0]; if(!f) return;
   shrinkImage(f, src => {
-    branding[key] = src;
-    saveBranding(); applyBranding();
-    event.target.value = '';
-    showToast('Banner berhasil disimpan dan ditampilkan di Beranda!', 'success');
+    if (which === 'top') branding.bannerTop = src; else branding.bannerBottom = src;
+    saveBranding(); applyBranding(); showToast('Banner tersimpan & tampil di Beranda!', 'success');
   });
 };
 applyHomeServiceIcon = function(id, event){
@@ -5979,7 +5972,6 @@ function applyProfile(u){
   const badge = page.querySelector('span');
   if(badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member ' + (u.tier || 'Member');
   localStorage.setItem('gonce_current_user', JSON.stringify(u));
-  updateWalletUI();
 }
 submitUserRegister = function(e){
   e.preventDefault();
@@ -6518,7 +6510,6 @@ loadSharedStateFromLocal = function() {
 // === FUNGSI PROFIL & KELUAR ===
 function logoutUser() {
   localStorage.removeItem('gonce_current_user');
-  updateWalletUI();
   updateProfileAuthBtn();
   switchPage('home');
   showToast('Sudah keluar. Sampai jumpa lagi!', 'info');
@@ -6527,7 +6518,6 @@ function logoutUser() {
 
 function updateProfileAuthBtn() {
   const me = currentUser();
-  updateWalletUI();
   document.querySelectorAll('#page-profile button').forEach(btn => {
     const t = btn.textContent.trim();
     if (t === 'Keluar' || t === 'Masuk / Daftar') {
@@ -7644,6 +7634,37 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
     setTimeout(bindSaveBtn, 800);
   });
 
+  // setiap kali modal dibuka, pastikan tombol aktif
+  const _open = window.openEditStoreModal;
+  window.openEditStoreModal = function(id){
+    if (typeof _open === 'function') _open(id);
+    setTimeout(function(){
+      fixModalLayer();
+      bindSaveBtn();
+      const modal = document.getElementById('edit-store-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.display = 'flex';
+        modal.style.zIndex = '300';
+      }
+    }, 50);
+  };
+  const _add = window.addNewMitraStore;
+  window.addNewMitraStore = function(){
+    if (typeof _add === 'function') _add();
+    setTimeout(function(){
+      fixModalLayer();
+      bindSaveBtn();
+      const modal = document.getElementById('edit-store-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        modal.style.display = 'flex';
+        modal.style.zIndex = '300';
+      }
+    }, 50);
+  };
 })();
 </script>
 
@@ -8136,10 +8157,8 @@ function ensureMapDiv(iframeId, divId) {
 // 1. Peta Booking (Gonride / Goncar / Gonsen) + Places Autocomplete
 function initBookingGoogleMap() {
     if (!gmapsLoaded) return;
-    const container = document.getElementById('booking-gmaps-real');
+    const container = ensureMapDiv('booking-gmaps-iframe', 'booking-gmaps-real');
     if (!container) return;
-    const status = document.getElementById('booking-map-status');
-    if (status) status.style.display = 'none';
 
     const defaultCenter = { lat: -7.1500, lng: 111.8800 }; // Bojonegoro
     if (!gmapsBookingMap) {
@@ -8148,11 +8167,9 @@ function initBookingGoogleMap() {
             zoom: 13,
             mapTypeControl: true,
             streetViewControl: false,
-            fullscreenControl: true
+            fullscreenControl: false
         });
     }
-    google.maps.event.trigger(gmapsBookingMap, 'resize');
-    updateBookingMapMarkers();
 
     const pickupInput = document.getElementById('select-pickup');
     const destInput = document.getElementById('select-dest');
@@ -8252,19 +8269,6 @@ function updateBookingMapMarkers() {
         gmapsBookingMap.setZoom(15);
     }
 }
-
-// Jangan gunakan koordinat lama jika alamat booking diketik ulang.
-document.addEventListener('input', function(e) {
-    if (e.target.id !== 'select-pickup' && e.target.id !== 'select-dest') return;
-    if (e.target.id === 'select-pickup') {
-        gmapsPickupPos = null;
-        if (gmapsPickupMarker) { gmapsPickupMarker.setMap(null); gmapsPickupMarker = null; }
-    } else {
-        gmapsDestPos = null;
-        if (gmapsDestMarker) { gmapsDestMarker.setMap(null); gmapsDestMarker = null; }
-    }
-    if (gmapsRouteLine) { gmapsRouteLine.setMap(null); gmapsRouteLine = null; }
-});
 
 // 2. Peta Driver Admin (Menampilkan SEMUA Titik Lokasi Driver Online & Offline)
 function renderRealAdminDriverMarkers() {
@@ -8375,13 +8379,7 @@ if (typeof openBooking === 'function') {
     const _origOpenBookingGM = openBooking;
     openBooking = function(service) {
         _origOpenBookingGM(service);
-        loadGoogleMapsAPI((ok) => {
-            if (ok) requestAnimationFrame(() => initBookingGoogleMap());
-            else {
-                const status = document.getElementById('booking-map-status');
-                if (status) { status.style.display = 'flex'; status.textContent = 'Google Maps belum tersedia. Periksa API Key di Admin → Google Maps.'; }
-            }
-        });
+        loadGoogleMapsAPI(() => initBookingGoogleMap());
     };
 }
 
@@ -8481,7 +8479,54 @@ document.addEventListener('click', function(e){
   },1000);
 })();
 </script>
+<script>
+// Edit Toko Admin & Mitra Food: peta ikut koordinat toko
+(function(){
+  let titikTerakhir='', cariTerakhir='';
 
+  setInterval(()=>{
+    const f=document.getElementById('edit-store-map-iframe');
+    if(!f || !f.offsetParent) return;
+
+    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+    const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
+    const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
+    const cari=document.getElementById('edit-store-map-search');
+
+    if(cari && cari.value.trim().length>2 && cari.value!==cariTerakhir){
+      cariTerakhir=cari.value;
+      setTimeout(()=>{
+        f.src='https://maps.google.com/maps?q='+
+          encodeURIComponent(cari.value.trim())+'&z=16&output=embed';
+      },600);
+      return;
+    }
+
+    if(!latEl || !lngEl) return;
+    const titik=latEl.value+','+lngEl.value;
+    if(titik!==titikTerakhir){
+      titikTerakhir=titik;
+      f.src='https://maps.google.com/maps?q='+titik+'&z=16&output=embed';
+    }
+  },800);
+
+  document.addEventListener('click',e=>{
+    if(!/Gunakan GPS Lokasi Saya/i.test(e.target.textContent)) return;
+    navigator.geolocation?.getCurrentPosition(p=>{
+      const lat=p.coords.latitude, lng=p.coords.longitude;
+      localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
+      const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+      const latEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12);
+      const lngEl=inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142);
+      if(latEl) latEl.value=lat.toFixed(6);
+      if(lngEl) lngEl.value=lng.toFixed(6);
+      const f=document.getElementById('edit-store-map-iframe');
+      if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+    },err=>alert('GPS gagal: '+err.message),
+    {enableHighAccuracy:true,timeout:15000});
+  },true);
+})();
+</script>
 <script>
 // Bersihkan data demo
 (function(){
@@ -8535,7 +8580,62 @@ document.addEventListener('click', function(e){
   },800);
 })();
 </script>
+<script>
+// Edit Toko: pencarian alamat di peta
+(function(){
+  let timer=null;
 
+  function kolomKoordinat(){
+    const inputs=[...document.querySelectorAll('input')].filter(i=>i.offsetParent);
+    return {
+      lat:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value<-1 && +i.value>-12),
+      lng:inputs.find(i=>/^-?\d+\.\d+$/.test(i.value) && +i.value>95 && +i.value<142)
+    };
+  }
+
+  function pindah(lat,lng,nama){
+    const k=kolomKoordinat();
+    if(k.lat) k.lat.value=(+lat).toFixed(6);
+    if(k.lng) k.lng.value=(+lng).toFixed(6);
+    const f=document.getElementById('edit-store-map-iframe');
+    if(f) f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+    const alamat=[...document.querySelectorAll('input')]
+      .find(i=>i.offsetParent && i.value==='Bojonegoro');
+    if(alamat && nama) alamat.value=nama;
+    document.getElementById('gonce-hasil-cari')?.remove();
+  }
+
+  document.addEventListener('input',e=>{
+    if(e.target.id!=='edit-store-map-search') return;
+    e.stopPropagation(); e.stopImmediatePropagation();
+    const kata=e.target.value.trim();
+    clearTimeout(timer);
+    document.getElementById('gonce-hasil-cari')?.remove();
+    if(kata.length<3) return;
+
+    timer=setTimeout(async()=>{
+      try{
+        const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q='+encodeURIComponent(kata));
+        const hasil=await r.json();
+        const kotak=document.createElement('div');
+        kotak.id='gonce-hasil-cari';
+        kotak.style.cssText='background:#fff;border:1px solid #ddd;border-radius:12px;margin:6px 0;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12)';
+        kotak.innerHTML=hasil.length
+          ? hasil.map((h,i)=>'<div data-i="'+i+'" style="padding:10px 12px;border-bottom:1px solid #eee;font-size:13px;cursor:pointer">📍 '+h.display_name+'</div>').join('')
+          : '<div style="padding:10px 12px;font-size:13px">Alamat tidak ditemukan, coba tambah nama kota</div>';
+        e.target.insertAdjacentElement('afterend',kotak);
+        kotak.querySelectorAll('[data-i]').forEach(el=>{
+          el.onclick=()=>{
+            const h=hasil[+el.dataset.i];
+            e.target.value=h.display_name;
+            pindah(h.lat,h.lon,h.display_name);
+          };
+        });
+      }catch(_){}
+    },700);
+  },true);
+})();
+</script>
 <script>
 // Tombol silang Edit/Tambah Toko bisa diklik
 (function(){
@@ -8649,152 +8749,85 @@ document.addEventListener('click', function(e){
 </script>
 
 <script>
-// Google Maps untuk Edit/Tambah Toko: gunakan SDK dan API key Admin yang sama.
+// FIX: Pemilih voucher tidak boleh menutup atau mengganti formulir pemesanan.
 (function(){
- const el=id=>document.getElementById(id);
- let map, marker, autocomplete, ready=false, lastOpen=false;
- const latEl=()=>el('edit-store-lat'), lngEl=()=>el('edit-store-lng');
- const modal=()=>el('edit-store-modal');
- const visible=()=>modal() && !modal().classList.contains('hidden') && getComputedStyle(modal()).display!=='none';
- function coords(){
-   const a=latEl().value.trim(), b=lngEl().value.trim();
-   if(!a||!b) return null;
-   const lat=Number(a),lng=Number(b);
-   return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180?{lat,lng}:null;
- }
- function setPoint(p,center=true){
-   if(!p) return;
-   latEl().value=Number(p.lat).toFixed(6);
-   lngEl().value=Number(p.lng).toFixed(6);
-   if(marker) marker.setPosition(p);
-   if(map && center){map.setCenter(p);map.setZoom(17);}
- }
- function init(){
-   if(!visible() || typeof loadGoogleMapsAPI!=='function') return;
-   loadGoogleMapsAPI(ok=>{
-     if(!ok || !window.google?.maps?.Map || !visible()) return;
-     const p=coords()||{lat:-7.150000,lng:111.880000};
-     if(!map){
-       map=new google.maps.Map(el('edit-store-live-map'),{center:p,zoom:16,mapTypeControl:true,streetViewControl:false,fullscreenControl:true});
-       marker=new google.maps.Marker({map,position:p,draggable:true});
-       marker.addListener('dragend',e=>{if(e.latLng)setPoint({lat:e.latLng.lat(),lng:e.latLng.lng()},false);});
-       map.addListener('click',e=>{if(e.latLng)setPoint({lat:e.latLng.lat(),lng:e.latLng.lng()},false);});
-     } else {google.maps.event.trigger(map,'resize');setPoint(p);}
-     if(!autocomplete && google.maps.places?.Autocomplete){
-       const search=el('edit-store-map-search');
-       autocomplete=new google.maps.places.Autocomplete(search,{componentRestrictions:{country:'id'},fields:['name','formatted_address','geometry','place_id']});
-       autocomplete.bindTo('bounds',map);
-       autocomplete.addListener('place_changed',()=>{
-         const place=autocomplete.getPlace();
-         if(!place.geometry?.location){if(typeof showToast==='function')showToast('Pilih toko dari hasil Google Maps','error');return;}
-         setPoint({lat:place.geometry.location.lat(),lng:place.geometry.location.lng()});
-         search.value=[place.name,place.formatted_address].filter(Boolean).join(' — ');
-         if(place.formatted_address) el('edit-store-address').value=place.formatted_address;
-         if(place.name) el('edit-store-name').value=place.name;
-       });
-     }
-   });
- }
- // Keep coordinates and marker in sync when edited manually.
- document.addEventListener('change',e=>{
-   if(e.target===latEl()||e.target===lngEl()) {const p=coords();if(p)setPoint(p);}
- });
- // The original GPS handler uses a fixed point; replace it for this modal.
- document.addEventListener('click',e=>{
-   const b=e.target.closest('button');
-   if(!b||!modal()?.contains(b)||!/Gunakan GPS Lokasi Saya/i.test(b.textContent))return;
-   e.preventDefault();e.stopImmediatePropagation();
-   if(!navigator.geolocation){if(typeof showToast==='function')showToast('GPS tidak tersedia','error');return;}
-   navigator.geolocation.getCurrentPosition(p=>setPoint({lat:p.coords.latitude,lng:p.coords.longitude}),err=>{if(typeof showToast==='function')showToast('GPS gagal: '+err.message,'error');},{enableHighAccuracy:true,timeout:15000});
- },true);
- // Detect modal opening after existing Admin form has populated the store.
- const observer=new MutationObserver(()=>{
-   const open=visible();
-   if(open&&!lastOpen){
-     lastOpen=true;
-     el('edit-store-map-search').value='';
-     setTimeout(init,100);
-   } else if(!open)lastOpen=false;
- });
- if(modal())observer.observe(modal(),{attributes:true,attributeFilter:['class','style']});
- // Google Maps suggestions must remain above the modal.
- const style=document.createElement('style');
- style.textContent='.pac-container{z-index:1000000!important;}';
- document.head.appendChild(style);
+  function normPhone(v){ return String(v||'').replace(/\D/g,'').replace(/^62/,'0'); }
+  function currentPhone(){
+    try { const u=JSON.parse(localStorage.getItem('gonce_current_user')||'null'); return normPhone(u&&u.phone); }
+    catch(e){ return ''; }
+  }
+  function ensurePicker(){
+    let el=document.getElementById('booking-voucher-picker');
+    if(el) return el;
+    el=document.createElement('div');
+    el.id='booking-voucher-picker';
+    el.className='fixed inset-0 z-[9999] hidden items-end sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4';
+    el.innerHTML='<div class="w-full max-w-sm bg-white rounded-3xl p-4 shadow-2xl space-y-3" role="dialog" aria-modal="true" aria-label="Pilih voucher">'+
+      '<div class="flex items-center justify-between"><div><h3 class="font-extrabold text-slate-900">Pilih Voucher</h3><p class="text-[11px] text-slate-500">Voucher akan langsung mengurangi estimasi tarif.</p></div><button type="button" id="booking-voucher-close" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600">✕</button></div>'+
+      '<div id="booking-voucher-options" class="space-y-2 max-h-64 overflow-y-auto"></div>'+
+      '<button type="button" id="booking-voucher-clear" class="w-full py-2.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold">Tanpa Voucher</button></div>';
+    document.body.appendChild(el);
+    el.addEventListener('click',function(e){ if(e.target===el) closePicker(); });
+    el.querySelector('#booking-voucher-close').addEventListener('click',closePicker);
+    el.querySelector('#booking-voucher-clear').addEventListener('click',function(){
+      if(typeof state!=='undefined') state.appliedVoucher=null;
+      updateButtonLabel();
+      if(typeof updateBookingCalculation==='function') updateBookingCalculation();
+      closePicker();
+    });
+    return el;
+  }
+  function updateButtonLabel(){
+    const label=document.getElementById('applied-voucher-text');
+    if(label) label.textContent=(typeof state!=='undefined' && state.appliedVoucher) ? state.appliedVoucher.code : 'Pakai Voucher';
+  }
+  function closePicker(){
+    const el=document.getElementById('booking-voucher-picker');
+    if(el){el.classList.add('hidden');el.classList.remove('flex');}
+  }
+  window.openBookingVoucherPicker=function(event){
+    if(event){event.preventDefault();event.stopPropagation();}
+    const overlay=document.getElementById('booking-overlay');
+    if(overlay){overlay.classList.remove('hidden');overlay.classList.add('flex');}
+    const phone=currentPhone();
+    if(!phone){ if(typeof showToast==='function') showToast('Masuk dulu untuk memakai voucher akun Anda.', 'info'); return false; }
+    let map={};
+    try{map=JSON.parse(localStorage.getItem('gonce_user_vouchers')||'{}')||{};}catch(e){}
+    const codes=Array.isArray(map[phone])?map[phone]:[];
+    const available=(Array.isArray(vouchers)?vouchers:[]).filter(v=>codes.includes(String(v.code||'').toUpperCase()) || v.claimed===true);
+    if(!available.length){ if(typeof showToast==='function') showToast('Belum ada voucher di akun Anda. Klaim dahulu melalui menu Promo.', 'info'); return false; }
+    const modal=ensurePicker();
+    const list=modal.querySelector('#booking-voucher-options');
+    list.innerHTML='';
+    available.forEach(v=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.className='w-full text-left p-3 rounded-xl border border-orange-200 bg-orange-50 hover:bg-orange-100 transition';
+      const title=document.createElement('div'); title.className='text-xs font-extrabold text-orange-800'; title.textContent=String(v.code||'VOUCHER').toUpperCase()+' · '+(v.title||'Promo');
+      const desc=document.createElement('div'); desc.className='text-[11px] text-slate-600 mt-1'; desc.textContent=(v.desc||'')+' · Potongan '+(typeof formatRp==='function'?formatRp(v.discount||0):'Rp '+(v.discount||0));
+      b.append(title,desc);
+      b.addEventListener('click',function(){
+        if(typeof state!=='undefined') state.appliedVoucher=v;
+        updateButtonLabel();
+        if(typeof updateBookingCalculation==='function') updateBookingCalculation();
+        closePicker();
+        if(typeof showToast==='function') showToast('Voucher '+v.code+' berhasil dipakai.', 'success');
+      });
+      list.appendChild(b);
+    });
+    modal.classList.remove('hidden'); modal.classList.add('flex');
+    return false;
+  };
+  // Legacy inline handler dipertahankan, tetapi diarahkan ke pemilih voucher yang aman.
+  window.cycleVoucher=function(event){ return window.openBookingVoucherPicker(event); };
+  function bindButton(){
+    const btn=document.getElementById('btn-voucher-apply');
+    if(btn){btn.type='button';btn.onclick=window.openBookingVoucherPicker;}
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bindButton);
+  else bindButton();
+  window.addEventListener('load',bindButton);
 })();
 </script>
-
-
-<script>
-// Admin > Mitra > Edit Toko: single save/close controller.
-(function(){
- const modal=document.getElementById('edit-store-modal');
- if(!modal)return;
- const get=id=>document.getElementById(id);
- const save=get('edit-store-save-btn');
- const close=()=>{
-   modal.classList.add('hidden'); modal.classList.remove('flex');
-   modal.style.display='none'; editingStoreId=null; isAddingStore=false;
-   pendingStoreImages={logo:'',banner:'',posters:[]};
- };
- window.closeEditStoreModal=close;
- function notify(msg,type){if(typeof showToast==='function')showToast(msg,type);else alert(msg);}
- let busy=false;
- function commit(){
-  if(busy)return;
-  const name=get('edit-store-name').value.trim();
-  if(!name){notify('Nama toko wajib diisi','error');get('edit-store-name').focus();return;}
-  const adding=isAddingStore;
-  const existing=adding?null:mitraStores.find(s=>String(s.id)===String(editingStoreId));
-  if(!adding&&!existing){notify('Toko tidak ditemukan. Tutup dan buka kembali.','error');return;}
-  const lat=get('edit-store-lat').value.trim(),lng=get('edit-store-lng').value.trim();
-  if((lat||lng)&&(!lat||!lng||!Number.isFinite(+lat)||!Number.isFinite(+lng)||Math.abs(+lat)>90||Math.abs(+lng)>180)){notify('Koordinat lokasi tidak valid','error');return;}
-  busy=true; save.disabled=true;
-  try{
-   const oldName=existing?.name;
-   const store=existing||{id:Date.now(),balance:0,rating:5};
-   const hours=Array.from({length:7},(_,i)=>({open:get('hour-open-'+i)?.value||'',close:get('hour-close-'+i)?.value||'',off:!!get('hour-off-'+i)?.checked}));
-   const data={name,wa:get('edit-store-wa').value.trim(),address:get('edit-store-address').value.trim(),desc:get('edit-store-desc').value.trim(),active:!get('edit-store-manual-off').checked,featured:get('edit-store-featured').checked,lat,lng,hours,real:true,category:'Mitra Food'};
-   const media=(typeof pendingStoreImages!=='undefined'?pendingStoreImages:{});
-   data.logo=media.logo||'';data.banner=media.banner||'';data.posters=Array.isArray(media.posters)?media.posters.slice():[];
-   const backup=existing?{...existing}:null;
-   Object.assign(store,data);
-   if(adding)mitraStores.unshift(store);
-   // Persist first; do not report success if browser storage is full.
-   try{
-    const all=mitraStores.filter(s=>s&&(s.real||s.id>1000));
-    localStorage.setItem('gonce_added_stores',JSON.stringify(all));
-   }catch(err){
-    if(adding)mitraStores.splice(mitraStores.indexOf(store),1);else{Object.keys(store).forEach(k=>delete store[k]);Object.assign(store,backup);}
-    throw new Error('Penyimpanan penuh atau tidak tersedia. Kurangi ukuran gambar lalu coba lagi.');
-   }
-   // Remove stale catalog entry on rename, then rebuild from current stores.
-   if(oldName&&oldName!==name){for(let i=gonfoodStoresData.length-1;i>=0;i--){const f=gonfoodStoresData[i];if(String(f.id)===String(store.id)||f.name===oldName)gonfoodStoresData.splice(i,1);}}
-   if(typeof syncGonfoodWithMitraStores==='function')syncGonfoodWithMitraStores();
-   if(typeof saveSharedStateToLocal==='function')saveSharedStateToLocal();
-   close();
-   for(const fn of [typeof renderAdminStores==='function'?renderAdminStores:null,typeof renderGonfoodStores==='function'?renderGonfoodStores:null,typeof renderNearbyStores==='function'?renderNearbyStores:null]){try{if(fn)fn();}catch(e){console.warn(e);}}
-   notify('Toko "'+name+'" berhasil disimpan','success');
-  }catch(e){notify('Gagal menyimpan: '+e.message,'error');}
-  finally{busy=false;save.disabled=false;}
- }
- window.saveEditStore=commit;
- document.addEventListener('click',function(e){
-   const b=e.target.closest('button');if(!b||!modal.contains(b))return;
-   if(b===save||b.hasAttribute('data-store-close')){
-    e.preventDefault();e.stopImmediatePropagation();
-    if(b===save)commit();else close();
-   }
- },true);
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.classList.contains('hidden')&&modal.style.display!=='none'){e.preventDefault();close();}});
- // Opening must clear the inline display:none left by previous versions.
- const oldOpen=window.openEditStoreModal,oldAdd=window.addNewMitraStore;
- function show(){modal.style.display='flex';modal.style.zIndex='1000';modal.classList.remove('hidden');modal.classList.add('flex');}
- window.openEditStoreModal=function(id){oldOpen(id);if(editingStoreId!==null){show();const s=mitraStores.find(x=>String(x.id)===String(editingStoreId));if(s&&Array.isArray(s.hours))s.hours.forEach((h,i)=>{if(i>6)return;const a=get('hour-open-'+i),b=get('hour-close-'+i),c=get('hour-off-'+i);if(a)a.value=h.open||'08:00';if(b)b.value=h.close||'21:00';if(c)c.checked=!!h.off;});}};
- window.addNewMitraStore=function(){oldAdd();show();};
- const style=document.createElement('style');style.textContent='#edit-store-modal{position:fixed!important;inset:0!important;pointer-events:auto!important}#edit-store-modal button{pointer-events:auto!important}#edit-store-modal.hidden{display:none!important}#edit-store-modal:not(.hidden){display:flex!important}';document.head.appendChild(style);
-})();
-</script>
-
 </html>
 
