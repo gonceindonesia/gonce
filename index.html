@@ -204,7 +204,7 @@
                         </div>
 
                         <!-- Banner 2: Pesan Makan Hemat Diskon s/d 50% -->
-                        <div id="home-top-banner-2" onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
+                        <div onclick="showToast('Promo Pesan Makan: Diskon s/d 50%!', 'info')" class="min-w-full snap-center h-[155px] rounded-2xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 p-4 relative overflow-hidden shadow-md cursor-pointer flex items-center justify-between">
                             <div class="absolute -bottom-8 -right-8 w-36 h-36 bg-white/10 rounded-full"></div>
                             <div class="relative z-10 text-white max-w-[60%]">
                                 <span class="bg-white text-orange-600 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Kuliner Hemat</span>
@@ -425,7 +425,7 @@
                         </div>
 
                         <!-- Bottom Banner 2: Voucher Baru -->
-                        <div id="home-bottom-banner-2" onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
+                        <div onclick="switchPage('promo')" class="min-w-full snap-center h-[138px] rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-900 p-4 text-white shadow-sm relative overflow-hidden cursor-pointer flex items-center justify-between">
                             <div class="relative z-10">
                                 <span class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Spesial Hari Ini</span>
                                 <h3 class="font-black text-lg mt-2 leading-tight">Potongan Rp15.000</h3>
@@ -685,41 +685,34 @@
                 </div>
 
                 <div class="px-4 space-y-4">
-                    <!-- Banner Halaman Utama: masing-masing posisi memiliki 2 slot -->
+                    <!-- 1. Banner Promo -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner 1 — Bagian Atas</h2>
-                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian atas.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo</h2>
+                            <p class="text-[11px] text-slate-500">Poster utama di halaman paling atas.</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 1A
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top1', event)">
-                            </label>
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 1B
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top2', event)">
-                            </label>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Utama
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('top', event)">
+                        </label>
+                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
+                            Banner utama sedang aktif dan tampil di halaman Beranda.
                         </div>
-                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian saat pengguna menggeser banner di bagian atas halaman utama.</p>
                     </div>
 
+                    <!-- 2. Banner Promo 2 (Bawah) -->
                     <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
                         <div>
-                            <h2 class="font-extrabold text-sm text-slate-800">Banner 2 — Bagian Bawah</h2>
-                            <p class="text-[11px] text-slate-500">Admin dapat mengunggah 2 gambar untuk carousel banner bagian bawah.</p>
+                            <h2 class="font-extrabold text-sm text-slate-800">Banner Promo 2 (Bawah)</h2>
+                            <p class="text-[11px] text-slate-500">Banner panjang di bawah menu layanan.</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-image text-lg"></i> Upload Banner 2A
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom1', event)">
-                            </label>
-                            <label class="flex flex-col items-center justify-center gap-2 min-h-[76px] rounded-xl border border-dashed border-emerald-300 bg-emerald-50 text-[#00880F] text-xs font-bold cursor-pointer p-3">
-                                <i class="fa-solid fa-images text-lg"></i> Upload Banner 2B
-                                <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom2', event)">
-                            </label>
+                        <label class="inline-flex items-center gap-2 bg-[#00AA13] hover:bg-[#00880F] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <i class="fa-solid fa-image"></i> Ganti Banner Bawah
+                            <input type="file" accept="image/*" class="hidden" onchange="applyHomeBanner('bottom', event)">
+                        </label>
+                        <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-3 text-[11px] text-amber-800 font-medium">
+                            Banner 2 ditampilkan di bawah grid menu layanan dengan efek geser horizontal (carousel).
                         </div>
-                        <p class="text-[10px] text-slate-400">Kedua gambar tampil bergantian di bawah menu layanan dengan carousel geser horizontal.</p>
                     </div>
 
                     <!-- 3. Banner Mitra Food -->
@@ -5888,7 +5881,7 @@ function submitAdminLogin(e){e.preventDefault();const p=document.getElementById(
 <script>
 // === PERBAIKAN BRANDING GONCE: Logo, Banner, Ikon, QRIS ===
 const BRAND_KEY = 'gonce_branding_v1';
-let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', bannerTop2:'', bannerBottom2:'', icons:{} };
+let branding = { logo:'', qris:'', bannerTop:'', bannerBottom:'', icons:{} };
 try { branding = Object.assign(branding, JSON.parse(localStorage.getItem(BRAND_KEY) || '{}')); } catch(e) {}
 
 function saveBranding(){
@@ -5911,15 +5904,10 @@ function applyBranding(){
   if (logoBox && branding.logo) logoBox.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover rounded-xl">';
   const prev = document.getElementById('admin-main-logo-preview');
   if (prev && branding.logo) prev.innerHTML = '<img src="'+branding.logo+'" class="w-full h-full object-cover">';
-  [
-    ['home-top-banner-1', branding.bannerTop],
-    ['home-top-banner-2', branding.bannerTop2],
-    ['home-bottom-banner-1', branding.bannerBottom],
-    ['home-bottom-banner-2', branding.bannerBottom2]
-  ].forEach(([id, src]) => {
+  [['home-top-banner-1', branding.bannerTop], ['home-bottom-banner-1', branding.bannerBottom]].forEach(([id, src]) => {
     const el = document.getElementById(id);
     if (el && src){
-      el.style.backgroundImage = 'none';
+      el.style.backgroundImage = "none";
       el.classList.remove('p-4');
       el.innerHTML = `<img src="${src}" alt="Banner Promo" class="w-full h-full object-cover rounded-2xl">`;
     }
@@ -5946,18 +5934,10 @@ previewAdminQris = function(event){
   shrinkImage(f, src => { branding.qris = src; saveBranding(); applyBranding(); showToast('QRIS tampil di Top Up!', 'success'); });
 };
 applyHomeBanner = function(which, event){
-  const f = event.target.files && event.target.files[0]; if(!f) return;
-  const slots = {
-    top: 'bannerTop', top1: 'bannerTop', top2: 'bannerTop2',
-    bottom: 'bannerBottom', bottom1: 'bannerBottom', bottom2: 'bannerBottom2'
-  };
-  const key = slots[which];
-  if (!key) { showToast('Slot banner tidak dikenal', 'error'); return; }
+  const f = event.target.files[0]; if(!f) return;
   shrinkImage(f, src => {
-    branding[key] = src;
-    saveBranding(); applyBranding();
-    event.target.value = '';
-    showToast('Banner berhasil disimpan dan ditampilkan di Beranda!', 'success');
+    if (which === 'top') branding.bannerTop = src; else branding.bannerBottom = src;
+    saveBranding(); applyBranding(); showToast('Banner tersimpan & tampil di Beranda!', 'success');
   });
 };
 applyHomeServiceIcon = function(id, event){
