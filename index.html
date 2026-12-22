@@ -7989,5 +7989,60 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
   setTimeout(bulatkan,500);
 })();
 </script>
+<script>
+// Tes Koneksi Google Maps API
+(function(){
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('button');
+    if(!btn || !/tes koneksi/i.test(btn.textContent)) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+
+    const input=[...document.querySelectorAll('input')]
+      .find(i=>/AIza|Alza/.test(i.value));
+    if(!input) return alert('API Key tidak ditemukan');
+
+    const key=input.value.trim().replace(/^Alza/,'AIza');
+    input.value=key;
+    btn.textContent='Menguji...'; btn.disabled=true;
+
+    window.gm_authFailure=()=>{
+      btn.textContent='Tes Koneksi'; btn.disabled=false;
+      alert('Gagal: API Key ditolak Google. Cek Maps JavaScript API aktif dan batasan domainnya.');
+    };
+    window.__tesMapsOk=()=>{
+      btn.textContent='Tes Koneksi'; btn.disabled=false;
+      alert('Berhasil! Google Maps API terkoneksi.');
+    };
+
+    document.getElementById('tes-maps')?.remove();
+    const s=document.createElement('script');
+    s.id='tes-maps';
+    s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&callback=__tesMapsOk';
+    s.onerror=()=>window.gm_authFailure();
+    document.head.appendChild(s);
+  },true);
+})();
+</script>
+<script>
+// Preview Peta ikut lokasi HP
+(function(){
+  function keLokasiSaya(){
+    if(!navigator.geolocation) return alert('GPS tidak didukung');
+    navigator.geolocation.getCurrentPosition(p=>{
+      const {latitude:lat,longitude:lng}=p.coords;
+      document.querySelectorAll('iframe').forEach(f=>{
+        if(/google.*maps|maps\.google/i.test(f.src))
+          f.src='https://maps.google.com/maps?q='+lat+','+lng+'&z=16&output=embed';
+      });
+      localStorage.setItem('gonce_lokasi',JSON.stringify({lat,lng}));
+    },()=>alert('Izin lokasi ditolak, aktifkan GPS dan izinkan lokasi ya Bosku'),
+    {enableHighAccuracy:true,timeout:10000});
+  }
+  setTimeout(keLokasiSaya,800);
+  document.addEventListener('click',e=>{
+    if(/muat ulang/i.test(e.target.textContent)) setTimeout(keLokasiSaya,300);
+  });
+})();
+</script>
 </body>
 </html>
