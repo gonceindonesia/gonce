@@ -5844,5 +5844,69 @@ renderGonfoodStores();
   background:#fff;
 }
 </style>
+<script>
+// BARU: Tamu + Login Mitra Driver + Mitra Food
+(function(){
+  // 1. Pilihan akun di form login
+  const pwd=document.querySelector('input[type="password"]');
+  if(pwd && !document.getElementById('auth-role')){
+    const s=document.createElement('select');
+    s.id='auth-role';
+    s.className='w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs font-bold text-slate-800 outline-none';
+    s.innerHTML='<option>Pengguna</option><option>Driver</option><option>Mitra Food</option>';
+    pwd.closest('div').before(s);
+  }
+
+  // 2. Profil jadi Tamu / sesuai akun
+  function applyProfile(u){
+    const page=document.getElementById('page-profile'); if(!page)return;
+    const h2=page.querySelector('h2'), p=page.querySelector('p'), badge=page.querySelector('span');
+    if(!u){
+      if(h2)h2.textContent='Tamu';
+      if(p)p.textContent='Belum masuk akun';
+      if(badge)badge.innerHTML='<i class="fa-solid fa-user"></i> Mode Tamu';
+    }else{
+      if(h2)h2.textContent=u.name;
+      if(p)p.textContent=u.phone;
+      if(badge)badge.innerHTML='<i class="fa-solid fa-crown"></i> '+(u.role||'Pengguna');
+    }
+  }
+
+  // 3. Tombol Login Mitra di bawah Keluar
+  const keluarBtn=[...document.querySelectorAll('button')].find(b=>b.textContent.trim().startsWith('Keluar'));
+  if(keluarBtn && !document.getElementById('btn-login-driver')){
+    const mk=(id,icon,label,role,color)=>{
+      const b=document.createElement('button');
+      b.id=id; b.className=keluarBtn.className;
+      b.innerHTML='<span class="flex items-center gap-3"><i class="fa-solid '+icon+' '+color+'"></i><span class="text-sm font-semibold text-slate-800">'+label+'</span></span>';
+      b.onclick=()=>{ openUserAuthModal('login');
+        setTimeout(()=>{const s=document.getElementById('auth-role'); if(s)s.value=role;},100); };
+      return b;
+    };
+    keluarBtn.after(mk('btn-login-food','fa-store','Login Mitra Food','Mitra Food','text-orange-500'));
+    keluarBtn.after(mk('btn-login-driver','fa-motorcycle','Login Mitra Driver','Driver','text-
+  // 4. Keluar = Mode Tamu
+  if(keluarBtn){
+    keluarBtn.onclick=function(){
+      if(localStorage.getItem('gonce_current_user')){
+        localStorage.removeItem('gonce_current_user');
+        applyProfile(null);
+        this.querySelector('span:last-child').textContent='Masuk / Daftar';
+        showToast('Anda keluar, sekarang mode Tamu','info');
+      }else openUserAuthModal('login');
+    };
+  }
+
+  // 5. Simpan peran saat login
+  setInterval(()=>{
+    const raw=localStorage.getItem('gonce_current_user'); if(!raw)return;
+    const u=JSON.parse(raw), s=document.getElementById('auth-role');
+    if(s && u.role!==s.value){ u.role=s.value;
+      localStorage.setItem('gonce_current_user',JSON.stringify(u)); applyProfile(u); }
+  },800);
+
+  if(!localStorage.getItem('gonce_current_user')) applyProfile(null);
+})();
+</script>
 </body>
 </html>
