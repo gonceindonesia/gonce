@@ -8840,5 +8840,43 @@ document.addEventListener('click', function(e){
   }
 })();
 </script>
+<script>
+// Garis rute ngikutin jalan, bukan garis lurus
+(function(){
+  let sudah=false;
+  setInterval(()=>{
+    if(sudah || !window.google?.maps?.Polyline || !google.maps.DirectionsService) return;
+    sudah=true;
+    const Asli=google.maps.Polyline;
+    google.maps.Polyline=function(opts){
+      const garis=new Asli(opts);
+      try{
+        const jalur=opts?.path;
+        if(opts?.map && jalur?.length===2){
+          const titik=jalur.map(p=>({
+            lat:typeof p.lat==='function'?p.lat():p.lat,
+            lng:typeof p.lng==='function'?p.lng():p.lng
+          }));
+          new google.maps.DirectionsService().route({
+            origin:titik[0], destination:titik[1],
+            travelMode:google.maps.TravelMode.DRIVING
+          },(hasil,status)=>{
+            if(status==='OK'){
+              garis.setMap(null);
+              new google.maps.DirectionsRenderer({
+                map:opts.map, directions:hasil,
+                suppressMarkers:true, preserveViewport:true,
+                polylineOptions:{strokeColor:'#00AA13',strokeWeight:5}
+              });
+            }
+          });
+        }
+      }catch(e){}
+      return garis;
+    };
+    google.maps.Polyline.prototype=Asli.prototype;
+  },500);
+})();
+</script>
 </html>
 
