@@ -1745,7 +1745,7 @@
                         </div>
 
                         <button type="button" onclick="submitFoodOrderToWA()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-bag-shopping"></i> Pesan Sekarang
+                            <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
                         </button>
                     </div>
                 </div>
@@ -4432,21 +4432,51 @@
         }
 
         function useFoodOrderGPS() {
-            foodOrderGpsReady = true;
             const addrInput = document.getElementById('food-order-address');
             const ongkirBox = document.getElementById('food-order-ongkir-box');
-            if (addrInput) addrInput.value = 'Jl. Basuki Rahmat No. 12, Surabaya (Titik GPS Akurat)';
-            if (ongkirBox) {
-                ongkirBox.textContent = 'Jarak: 1.4 km • Estimasi ongkos kirim: Rp 8.000';
-                ongkirBox.className = 'bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-[11px] font-extrabold text-[#00AA13]';
+            const applyPos = (lat, lng, label) => {
+                window.foodOrderLat = lat;
+                window.foodOrderLng = lng;
+                foodOrderGpsReady = true;
+                if (addrInput) {
+                    const prev = (addrInput.value || '').trim();
+                    const coord = lat.toFixed(6) + ', ' + lng.toFixed(6);
+                    addrInput.value = prev && !/\d+\.\d+/.test(prev) ? (prev + ' (' + coord + ')') : (label || coord);
+                }
+                if (ongkirBox) {
+                    ongkirBox.textContent = 'GPS aktif • Estimasi ongkos kirim: Rp 8.000 (final di konfirmasi Admin)';
+                    ongkirBox.className = 'bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-[11px] font-extrabold text-[#00AA13]';
+                }
+                showToast('Titik GPS alamat pengantaran berhasil diambil!', 'success');
+            };
+            if (!navigator.geolocation) {
+                applyPos(-7.150000, 111.880000, 'Lokasi default Bojonegoro');
+                return;
             }
-            showToast('Titik GPS alamat pengantaran berhasil diambil!', 'success');
+            showToast('Mengambil GPS...', 'info');
+            navigator.geolocation.getCurrentPosition(async (p) => {
+                const lat = p.coords.latitude, lng = p.coords.longitude;
+                let label = lat.toFixed(6) + ', ' + lng.toFixed(6);
+                try {
+                    const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng);
+                    const d = await r.json();
+                    if (d && d.display_name) label = d.display_name;
+                } catch (e) {}
+                try { localStorage.setItem('gonce_lokasi', JSON.stringify({ lat, lng })); } catch (e) {}
+                applyPos(lat, lng, label);
+            }, () => {
+                try {
+                    const s = JSON.parse(localStorage.getItem('gonce_lokasi') || 'null');
+                    if (s && s.lat) { applyPos(s.lat, s.lng, null); return; }
+                } catch (e) {}
+                applyPos(-7.150000, 111.880000, 'Lokasi default Bojonegoro');
+            }, { enableHighAccuracy: true, timeout: 12000 });
         }
 
         function submitFoodOrderToWA() {
-            const nama = document.getElementById('food-order-name')?.value.trim();
-            const catatan = document.getElementById('food-order-note')?.value.trim();
-            const alamat = document.getElementById('food-order-address')?.value.trim();
+            const nama = (document.getElementById('food-order-name')?.value || '').trim();
+            const catatan = (document.getElementById('food-order-note')?.value || '').trim();
+            const alamat = (document.getElementById('food-order-address')?.value || '').trim();
 
             if (!nama || !catatan || !alamat) {
                 showToast('Lengkapi Nama, Catatan pesanan, dan Alamat dulu!', 'error');
@@ -4457,65 +4487,99 @@
                 return;
             }
 
-            // Mulai alur pencarian driver sama seperti Gonride / Goncar / Gonsen
-            const driver = drivers[Math.floor(Math.random() * 2)];
+            const store = (typeof currentFoodStore !== 'undefined' && currentFoodStore) ? currentFoodStore : { name: 'Toko Gonfood', wa: '' };
+            const storeName = store.name || 'Toko Gonfood';
             const ongkir = 8000;
+            const priceText = (typeof formatRp === 'function') ? formatRp(ongkir) : ('Rp ' + ongkir);
+
+            let lat = window.foodOrderLat, lng = window.foodOrderLng;
+            if (lat == null || lng == null) {
+                try {
+                    const s = JSON.parse(localStorage.getItem('gonce_lokasi') || 'null');
+                    if (s) { lat = s.lat; lng = s.lng; }
+                } catch (e) {}
+            }
+            const linkAntar = (lat != null && lng != null)
+                ? ('https://www.google.com/maps?q=' + lat + ',' + lng)
+                : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(alamat));
+
+            // Alamat toko (pickup)
+            let linkToko = '';
+            if (store.lat && store.lng) {
+                linkToko = 'https://www.google.com/maps?q=' + store.lat + ',' + store.lng;
+            } else {
+                linkToko = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(store.address || storeName);
+            }
+
             state.activeOrder = {
                 id: 'FOOD-' + Math.floor(1000 + Math.random() * 9000),
                 service: 'Gonfood',
-                pickup: currentFoodStore.name,
+                pickup: storeName,
                 dest: alamat,
                 price: ongkir,
                 payment: 'Tunai',
-                driver,
-                statusText: 'Mencari Driver...',
-                status: 'active'
+                note: catatan,
+                pemesan: nama,
+                statusText: 'Dikirim ke WhatsApp Admin',
+                status: 'wa'
             };
 
-            document.getElementById('state-searching').classList.remove('hidden');
-            document.getElementById('state-active-trip').classList.add('hidden');
-            document.getElementById('state-completed').classList.add('hidden');
-            const tracking = document.getElementById('tracking-overlay');
-            tracking.classList.remove('hidden');
-            tracking.classList.add('flex');
-            document.getElementById('home-active-order-card').classList.remove('hidden');
+            const NL = String.fromCharCode(10);
+            const msg = [
+                '*PESANAN GONFOOD*',
+                '',
+                '*DATA PEMESAN*',
+                'Nama : ' + nama,
+                'Layanan : Gonfood',
+                'Pembayaran : Tunai',
+                '',
+                '*TOKO / MITRA*',
+                storeName,
+                (store.address ? store.address : ''),
+                linkToko,
+                '',
+                '*PESANAN / MENU*',
+                catatan,
+                '',
+                '*ALAMAT PENGANTARAN*',
+                alamat,
+                linkAntar,
+                '',
+                '*RINCIAN*',
+                'Estimasi Ongkir : ' + priceText,
+                'ID Order : ' + state.activeOrder.id,
+                '',
+                'Mohon konfirmasi',
+                'Pesanan saya.',
+                'Terima kasih.'
+            ].filter((line, idx, arr) => {
+                // drop empty store.address only (keep intentional blank lines)
+                return true;
+            }).join(NL).replace(/\n\n\n+/g, NL + NL);
 
-            document.getElementById('driver-name').textContent = driver.name;
-            document.getElementById('driver-plate').textContent = driver.plate;
-            document.getElementById('driver-rating').textContent = driver.rating;
-            document.getElementById('driver-avatar').src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${driver.seed}`;
-            document.getElementById('trip-pickup-text').textContent = `${currentFoodStore.name} (${catatan})`;
-            document.getElementById('trip-dest-text').textContent = alamat;
+            let wa = '';
+            try { wa = String(localStorage.getItem('gonce_order_wa') || '').replace(/\D/g, ''); } catch (e) {}
+            if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+            // fallback: nomor WA toko mitra jika admin belum set
+            if (!wa && store.wa) {
+                wa = String(store.wa).replace(/\D/g, '');
+                if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+            }
+            if (!wa) {
+                showToast('Nomor WhatsApp Admin belum diatur. Minta Admin isi di menu WhatsApp.', 'error');
+                return;
+            }
 
-            state.simulationTimers.forEach(t => clearTimeout(t));
-            state.simulationTimers = [];
+            const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+            window.open(url, '_blank');
+            showToast('Pesanan Gonfood dikirim ke WhatsApp Admin', 'success');
 
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('state-searching').classList.add('hidden');
-                document.getElementById('state-active-trip').classList.remove('hidden');
-                document.getElementById('trip-status-title').textContent = 'Driver Ditemukan!';
-                document.getElementById('trip-status-desc').textContent = `Menuju ${currentFoodStore.name}`;
-                document.getElementById('home-active-status').textContent = `Driver menuju ${currentFoodStore.name}...`;
-                document.getElementById('trip-eta').textContent = '2 mnt';
-                document.getElementById('trip-progress-bar').style.width = '30%';
-                showToast(`${driver.name} mengambil pesanan ${currentFoodStore.name}!`, 'success');
-            }, 2500));
-
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('trip-status-title').textContent = 'Mengantar Pesanan';
-                document.getElementById('trip-status-desc').textContent = `Menuju ${alamat}`;
-                document.getElementById('home-active-status').textContent = `Mengantar pesanan ke lokasi Anda`;
-                document.getElementById('trip-eta').textContent = '5 mnt';
-                document.getElementById('trip-progress-bar').style.width = '70%';
-            }, 5500));
-
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('trip-progress-bar').style.width = '100%';
-                document.getElementById('state-active-trip').classList.add('hidden');
-                document.getElementById('state-completed').classList.remove('hidden');
-                document.getElementById('home-active-order-card').classList.add('hidden');
-                setRating(5);
-            }, 8500));
+            try {
+                if (!Array.isArray(state.orderHistory)) state.orderHistory = [];
+                state.orderHistory.unshift(Object.assign({}, state.activeOrder, { status: 'whatsapp', statusText: 'Dikirim via WhatsApp' }));
+                if (typeof renderActivity === 'function') renderActivity();
+                if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            } catch (e) {}
         }
 
         // ==================== TOP UP GONCEPAY (KONFIRMASI ADMIN) ====================
