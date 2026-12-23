@@ -8878,5 +8878,23 @@ document.addEventListener('click', function(e){
   },500);
 })();
 </script>
+    <script>
+// Cek alasan rute ditolak
+(function(){
+  let sudah=false;
+  setInterval(()=>{
+    if(sudah || !window.google?.maps?.DirectionsService) return;
+    sudah=true;
+    new google.maps.DirectionsService().route({
+      origin:{lat:-7.150000,lng:111.880000},
+      destination:{lat:-7.180000,lng:111.920000},
+      travelMode:google.maps.TravelMode.DRIVING
+    },(hasil,status)=>{
+      if(typeof showToast==='function') showToast('Status rute: '+status, status==='OK'?'success':'error');
+      else alert('Status rute: '+status);
+    });
+  },500);
+})();
+    </script>
 </html>
 
