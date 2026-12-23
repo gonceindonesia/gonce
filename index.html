@@ -477,45 +477,55 @@
 
             <!-- ==================== PAGE 4: PROFIL ==================== -->
             <section id="page-profile" class="page-section hidden px-5 pt-6 space-y-5">
-                <h1 class="text-xl font-extrabold text-slate-800 pl-12 pt-1">Profil Saya</h1>
+                <h1 class="text-xl font-extrabold text-slate-800 text-center pt-1">Profil Saya</h1>
 
+                <!-- Kartu Identitas -->
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=BudiSantoso" alt="Avatar" class="w-16 h-16 rounded-full bg-emerald-100 border-2 border-emerald-500">
-                    <div>
-                        <h2 class="font-extrabold text-lg text-slate-800">Budi Santoso</h2>
-                        <p class="text-xs text-slate-500">+62 812-3456-7890</p>
-                        <span class="inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                            <i class="fa-solid fa-crown"></i> Member Gold
+                    <img id="profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=DadangHermawan" alt="Avatar" class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 object-cover shrink-0">
+                    <div class="min-w-0 flex-1">
+                        <h2 id="profile-name" class="font-extrabold text-lg text-slate-800 truncate">Dadang Hermawan</h2>
+                        <p id="profile-phone" class="text-xs text-slate-500 mt-0.5">081218649207</p>
+                        <span id="profile-badge" class="inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
+                            <i class="fa-solid fa-crown text-[9px]"></i> Member
                         </span>
                     </div>
                 </div>
 
+                <!-- Menu Profil -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-100 divide-y divide-slate-100 overflow-hidden">
-                    <button onclick="openTopUpModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                    <button type="button" onclick="openTopUpModal()" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition active:bg-slate-100">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-wallet text-emerald-600 w-5"></i>
+                            <span class="w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wallet text-emerald-600 text-sm"></i>
+                            </span>
                             <span class="text-sm font-semibold text-slate-700">Saldo GoncePay</span>
                         </div>
                         <span id="profile-wallet-balance" class="text-sm font-bold text-emerald-600">Rp 0</span>
                     </button>
-                    <button onclick="switchPage('promo')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                    <button type="button" onclick="switchPage('promo')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition active:bg-slate-100">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-ticket text-orange-500 w-5"></i>
+                            <span class="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-ticket text-orange-500 text-sm"></i>
+                            </span>
                             <span class="text-sm font-semibold text-slate-700">Voucher Saya</span>
                         </div>
                         <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </button>
-                    <button onclick="showToast('Pusat bantuan siap 24/7', 'info')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition">
+                    <button type="button" onclick="showToast('Pusat bantuan siap 24/7', 'info')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition active:bg-slate-100">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-circle-question text-sky-500 w-5"></i>
+                            <span class="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-circle-question text-sky-500 text-sm"></i>
+                            </span>
                             <span class="text-sm font-semibold text-slate-700">Pusat Bantuan</span>
                         </div>
                         <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </button>
-                    <button onclick="showToast('Anda keluar dari sesi demo', 'info')" class="w-full p-4 flex items-center justify-between hover:bg-red-50 transition text-red-600">
+                    <button type="button" id="profile-auth-btn" onclick="logoutUser()" class="w-full p-4 flex items-center justify-between hover:bg-red-50 transition active:bg-red-100 text-red-600">
                         <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-right-from-bracket w-5"></i>
-                            <span class="text-sm font-semibold">Keluar</span>
+                            <span id="profile-auth-icon-wrap" class="w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center shrink-0">
+                                <i id="profile-auth-icon" class="fa-solid fa-right-from-bracket text-red-500 text-sm"></i>
+                            </span>
+                            <span id="profile-auth-label" class="text-sm font-semibold">Keluar</span>
                         </div>
                     </button>
                 </div>
@@ -653,11 +663,11 @@
                                 <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Pengguna</span>
                             </button>
 
-                            <button type="button" onclick="switchPage('admin-voucher')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-                                <div class="w-12 h-12 rounded-2xl bg-orange-50 border border-orange-200/70 flex items-center justify-center text-orange-500 group-hover:scale-105 transition shadow-sm">
-                                    <i class="fa-solid fa-ticket text-lg"></i>
+                            <button type="button" onclick="switchPage('admin-whatsapp')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+                                <div class="w-12 h-12 rounded-2xl bg-green-50 border border-green-200/70 flex items-center justify-center text-green-600 group-hover:scale-105 transition shadow-sm">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
                                 </div>
-                                <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Voucher</span>
+                                <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">WhatsApp</span>
                             </button>
                         </div>
                     </div>
@@ -1797,74 +1807,75 @@
             </section>
 
             <!-- ==================== PAGE 17: KELOLA VOUCHER (ADMIN) ==================== -->
-            <section id="page-admin-voucher" class="page-section hidden bg-slate-50 pb-10 space-y-4">
+            <section id="page-admin-whatsapp" class="page-section hidden bg-slate-50 pb-10 space-y-4">
                 <div class="home-hero-bg px-4 pt-5 pb-4">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 pl-11">
                             <div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                                <i class="fa-solid fa-ticket text-orange-500 text-base"></i>
+                                <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
                             </div>
                             <div>
-                                <h1 class="text-white font-black text-lg tracking-tight leading-none">Kelola Voucher</h1>
-                                <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Otomatis menempel di Profil Pengguna</p>
+                                <h1 class="text-white font-black text-lg tracking-tight leading-none">WhatsApp Order</h1>
+                                <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Nomor tujuan orderan Gonride / Goncar / Gonsen</p>
                             </div>
                         </div>
-                        <button onclick="switchPage('admin')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
+                        <button onclick="goBack()" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
                             Kembali
                         </button>
                     </div>
                 </div>
 
                 <div class="px-4 space-y-4">
-                    <!-- Alur Kerja Voucher Otomatis -->
-                    <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3.5 space-y-1.5 text-[11px] text-emerald-900">
-                        <p class="font-extrabold flex items-center gap-1.5"><i class="fa-solid fa-diagram-project text-[#00AA13]"></i> Alur Kerja Voucher Otomatis:</p>
-                        <ol class="list-decimal list-inside space-y-0.5 text-[10.5px] text-emerald-800 leading-snug">
-                            <li>Admin membuat &amp; mengaktifkan voucher di form bawah.</li>
-                            <li>Voucher otomatis masuk ke <b>Menu Promo</b> &amp; <b>Profil Pengguna</b> terdaftar.</li>
-                            <li>Saat pengguna memesan (Gonride/Goncar/Gonsen), voucher langsung bisa dipilih &amp; memotong harga otomatis.</li>
-                        </ol>
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-start gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-green-50 text-green-600 flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-whatsapp text-xl"></i>
+                            </div>
+                            <div>
+                                <h2 class="font-extrabold text-sm text-slate-900">Nomor WhatsApp Penerima Order</h2>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Setiap kali pengguna menekan <b>Pesan Sekarang</b> pada Gonride, Goncar, atau Gonsen, detail order otomatis dikirim ke nomor ini lewat WhatsApp.</p>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-slate-700">Nomor WhatsApp (format internasional)</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-bold text-slate-500 shrink-0">+</span>
+                                <input id="admin-wa-number" type="tel" inputmode="numeric" placeholder="6281234567890" class="flex-1 border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-green-500 font-bold text-slate-800 text-sm" />
+                            </div>
+                            <p class="text-[10px] text-slate-400">Contoh: <b>6281234567890</b> (kode negara 62, tanpa 0 di depan).</p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <label class="text-xs font-bold text-slate-700">Nama penerima / CS (opsional)</label>
+                            <input id="admin-wa-label" type="text" placeholder="CS Gonce / Admin Order" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-green-500 font-medium text-slate-800 text-sm" />
+                        </div>
+
+                        <button type="button" onclick="saveAdminWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs py-3 rounded-xl shadow-sm transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp"></i> Simpan Nomor WhatsApp
+                        </button>
                     </div>
 
-                    <!-- Form Tambah Voucher Baru -->
-                    <form onsubmit="addAdminVoucher(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3 text-xs">
-                        <div>
-                            <h2 class="font-extrabold text-sm text-slate-900">Buat Voucher Baru</h2>
-                            <p class="text-[11px] text-slate-500">Akan langsung dibagikan ke seluruh pengguna terdaftar.</p>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <div class="space-y-1">
-                                <label class="font-bold text-slate-700">Kode Voucher</label>
-                                <input id="admin-voucher-code" type="text" required placeholder="HEMAT10K" class="w-full border border-slate-200 rounded-xl px-3 py-2 uppercase outline-none focus:border-orange-500 font-bold text-slate-800">
-                            </div>
-                            <div class="space-y-1">
-                                <label class="font-bold text-slate-700">Potongan (Rp)</label>
-                                <input id="admin-voucher-discount" type="number" required min="1000" step="500" placeholder="10000" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-orange-500 font-bold text-slate-800">
-                            </div>
-                        </div>
-                        <div class="space-y-1">
-                            <label class="font-bold text-slate-700">Judul Promo</label>
-                            <input id="admin-voucher-title" type="text" required placeholder="Diskon Spesial Akhir Tahun Rp10.000" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-orange-500 font-medium text-slate-800">
-                        </div>
-                        <div class="space-y-1">
-                            <label class="font-bold text-slate-700">Deskripsi Singkat</label>
-                            <input id="admin-voucher-desc" type="text" required placeholder="Berlaku untuk semua layanan Gonce" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-orange-500 font-medium text-slate-800">
-                        </div>
-                        <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-sm transition active:scale-95">
-                            Simpan &amp; Tempel ke Semua Pengguna
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-2">
+                        <h3 class="font-extrabold text-sm text-slate-900">Status saat ini</h3>
+                        <p id="admin-wa-status" class="text-xs text-slate-500">Belum diatur — order belum bisa dikirim ke WhatsApp.</p>
+                        <button type="button" onclick="testAdminWhatsApp()" class="w-full mt-1 border border-green-200 bg-green-50 hover:bg-green-100 text-green-700 font-bold text-xs py-2.5 rounded-xl transition">
+                            Tes kirim pesan WhatsApp
                         </button>
-                    </form>
+                    </div>
 
-                    <!-- Daftar Voucher Aktif -->
-                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h2 class="font-extrabold text-sm text-slate-900">Daftar Voucher</h2>
-                            <span id="admin-voucher-count" class="bg-orange-50 border border-orange-200 text-orange-600 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Voucher</span>
-                        </div>
-                        <div id="admin-voucher-list" class="space-y-2.5"></div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3.5 text-[11px] text-emerald-800 leading-relaxed">
+                        <p class="font-extrabold mb-1"><i class="fa-solid fa-circle-info"></i> Alur order</p>
+                        <ol class="list-decimal pl-4 space-y-0.5">
+                            <li>Pengguna pilih Gonride / Goncar / Gonsen dan isi jemput–tujuan.</li>
+                            <li>Tekan <b>Pesan Sekarang</b>.</li>
+                            <li>Aplikasi membuka WhatsApp ke nomor di atas dengan detail order lengkap.</li>
+                        </ol>
                     </div>
                 </div>
             </section>
+            <!-- keep hidden alias so old links don't break -->
+            <section id="page-admin-voucher" class="page-section hidden"></section>
 
             <!-- ==================== PAGE 18: KELOLA SALDO & TOPUP (ADMIN) ==================== -->
             <section id="page-admin-saldo" class="page-section hidden bg-slate-50 pb-10 space-y-4">
@@ -4948,6 +4959,14 @@
             pushNotification('user', 'Pesanan dibuat', `Pesanan ${state.activeOrder.service} sedang mencari driver.`, 'fa-route', 'text-[#00AA13]');
             pushNotification('driver', 'Order baru!', `${state.activeOrder.service}: ${pName} → ${dName}`, 'fa-motorcycle', 'text-[#00AA13]');
 
+            // Arahkan detail order ke WhatsApp Admin (Gonride / Goncar / Gonsen)
+            try {
+              if (typeof openOrderToWhatsApp === 'function') {
+                setTimeout(function(){ openOrderToWhatsApp(state.activeOrder); }, 350);
+              }
+            } catch (e) {}
+
+
 
             document.getElementById('driver-name').textContent = driver.name;
             document.getElementById('driver-plate').textContent = driver.plate;
@@ -5972,14 +5991,20 @@ function getSavedUsers(){ try { return JSON.parse(localStorage.getItem('gonce_us
 function applyProfile(u){
   if(!u) return;
   const page = document.getElementById('page-profile'); if(!page) return;
-  const img = page.querySelector('img');
-  if(img) img.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + encodeURIComponent(u.name);
-  const h2 = page.querySelector('h2'); if(h2) h2.textContent = u.name;
-  const p = page.querySelector('p'); if(p) p.textContent = u.phone;
-  const badge = page.querySelector('span');
-  if(badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member ' + (u.tier || 'Member');
+  const img = document.getElementById('profile-avatar') || page.querySelector('img');
+  if(img) img.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=' + encodeURIComponent(u.name || 'User');
+  const h2 = document.getElementById('profile-name') || page.querySelector('h2');
+  if(h2) h2.textContent = u.name || 'Pengguna';
+  const phoneEl = document.getElementById('profile-phone') || page.querySelector('p');
+  if(phoneEl) phoneEl.textContent = u.phone || '';
+  const badge = document.getElementById('profile-badge');
+  if(badge) {
+    const tier = (u.tier || 'Member').toString();
+    const label = (tier && tier !== 'Member') ? ('Member ' + tier) : 'Member';
+    badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> ' + label;
+  }
   localStorage.setItem('gonce_current_user', JSON.stringify(u));
-  updateWalletUI();
+  if (typeof updateWalletUI === 'function') updateWalletUI();
 }
 submitUserRegister = function(e){
   e.preventDefault();
@@ -6517,38 +6542,58 @@ loadSharedStateFromLocal = function() {
 
 // === FUNGSI PROFIL & KELUAR ===
 function logoutUser() {
-  localStorage.removeItem('gonce_current_user');
-  updateWalletUI();
-  updateProfileAuthBtn();
+  try { localStorage.removeItem('gonce_current_user'); } catch(e){}
+  const nameEl = document.getElementById('profile-name');
+  const phoneEl = document.getElementById('profile-phone');
+  const badge = document.getElementById('profile-badge');
+  const img = document.getElementById('profile-avatar');
+  if (nameEl) nameEl.textContent = 'Tamu';
+  if (phoneEl) phoneEl.textContent = 'Belum masuk';
+  if (badge) badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> Member';
+  if (img) img.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=Guest';
+  if (typeof updateWalletUI === 'function') updateWalletUI();
+  if (typeof updateProfileAuthBtn === 'function') updateProfileAuthBtn();
   switchPage('home');
   showToast('Sudah keluar. Sampai jumpa lagi!', 'info');
-  setTimeout(() => openUserAuthModal('login'), 500);
+  setTimeout(() => { if (typeof openUserAuthModal === 'function') openUserAuthModal('login'); }, 500);
 }
 
 function updateProfileAuthBtn() {
-  const me = currentUser();
-  updateWalletUI();
-  document.querySelectorAll('#page-profile button').forEach(btn => {
-    const t = btn.textContent.trim();
-    if (t === 'Keluar' || t === 'Masuk / Daftar') {
-      const span = btn.querySelector('span');
-      if (me) {
-        if (span) span.textContent = 'Keluar';
-        btn.setAttribute('onclick', 'logoutUser()');
-      } else {
-        if (span) span.textContent = 'Masuk / Daftar';
-        btn.setAttribute('onclick', "openUserAuthModal('login')");
-      }
+  const me = (typeof currentUser === 'function') ? currentUser() : null;
+  if (typeof updateWalletUI === 'function') updateWalletUI();
+
+  const btn = document.getElementById('profile-auth-btn');
+  const label = document.getElementById('profile-auth-label');
+  const icon = document.getElementById('profile-auth-icon');
+  const iconWrap = document.getElementById('profile-auth-icon-wrap');
+
+  if (btn && label && icon) {
+    if (me) {
+      // Sudah login → tampilkan Keluar
+      label.textContent = 'Keluar';
+      icon.className = 'fa-solid fa-right-from-bracket text-red-500 text-sm';
+      if (iconWrap) iconWrap.className = 'w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center shrink-0';
+      btn.className = 'w-full p-4 flex items-center justify-between hover:bg-red-50 transition active:bg-red-100 text-red-600';
+      btn.setAttribute('onclick', 'logoutUser()');
+    } else {
+      // Belum login → tampilkan Masuk / Daftar
+      label.textContent = 'Masuk / Daftar';
+      icon.className = 'fa-solid fa-right-to-bracket text-emerald-600 text-sm';
+      if (iconWrap) iconWrap.className = 'w-8 h-8 rounded-lg bg-emerald-50 flex items-center justify-center shrink-0';
+      btn.className = 'w-full p-4 flex items-center justify-between hover:bg-emerald-50 transition active:bg-emerald-100 text-emerald-700';
+      btn.setAttribute('onclick', "openUserAuthModal('login')");
     }
-  });
+  }
+
   if (!me) {
-    const page = document.getElementById('page-profile');
-    if (page) {
-      const h2 = page.querySelector('h2'); if (h2) h2.textContent = 'Tamu';
-      const p = page.querySelector('p'); if (p) p.textContent = 'Belum masuk';
-      const badge = page.querySelector('span');
-      if (badge) badge.innerHTML = '<i class="fa-solid fa-crown"></i> Member';
-    }
+    const nameEl = document.getElementById('profile-name');
+    const phoneEl = document.getElementById('profile-phone');
+    const badge = document.getElementById('profile-badge');
+    const img = document.getElementById('profile-avatar');
+    if (nameEl) nameEl.textContent = 'Tamu';
+    if (phoneEl) phoneEl.textContent = 'Belum masuk';
+    if (badge) badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> Member';
+    if (img) img.src = 'https://api.dicebear.com/7.x/avataaars/svg?seed=Guest';
     const bal = document.getElementById('profile-wallet-balance');
     if (bal) bal.textContent = 'Rp 0';
   }
@@ -6557,11 +6602,13 @@ function updateProfileAuthBtn() {
 const _origApplyProfile = applyProfile;
 applyProfile = function(u) {
   _origApplyProfile(u);
-  const badge = document.querySelector('#page-profile span');
+  const badge = document.getElementById('profile-badge');
   if (badge && u) {
-    badge.innerHTML = '<i class="fa-solid fa-crown"></i> ' + (u.tier && u.tier !== 'Member' ? 'Member ' + u.tier : 'Member');
+    const tier = (u.tier || 'Member').toString();
+    const label = (tier && tier !== 'Member') ? ('Member ' + tier) : 'Member';
+    badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> ' + label;
   }
-  updateProfileAuthBtn();
+  if (typeof updateProfileAuthBtn === 'function') updateProfileAuthBtn();
 };
 
 document.querySelectorAll('button[aria-label="Masuk"]').forEach(btn => {
@@ -8878,5 +8925,158 @@ document.addEventListener('click', function(e){
   },500);
 })();
 </script>
+
+<script>
+// === ADMIN WHATSAPP ORDER ROUTING (Gonride / Goncar / Gonsen) ===
+(function(){
+  const WA_KEY = 'gonce_order_wa';
+  const WA_LABEL_KEY = 'gonce_order_wa_label';
+
+  function normWa(n){
+    let s = String(n||'').replace(/\D/g,'');
+    if (!s) return '';
+    if (s.startsWith('0')) s = '62' + s.slice(1);
+    if (!s.startsWith('62') && s.length >= 9 && s.length <= 13) s = '62' + s;
+    return s;
+  }
+
+  window.getOrderWhatsApp = function(){
+    try { return normWa(localStorage.getItem(WA_KEY)||''); } catch(e){ return ''; }
+  };
+
+  window.saveAdminWhatsApp = function(){
+    const input = document.getElementById('admin-wa-number');
+    const labelEl = document.getElementById('admin-wa-label');
+    const raw = (input && input.value) || '';
+    const n = normWa(raw);
+    if (!n || n.length < 10) {
+      if (typeof showToast==='function') showToast('Nomor WhatsApp tidak valid. Contoh: 6281234567890', 'error');
+      return;
+    }
+    try {
+      localStorage.setItem(WA_KEY, n);
+      if (labelEl) localStorage.setItem(WA_LABEL_KEY, (labelEl.value||'').trim());
+    } catch(e){}
+    if (input) input.value = n;
+    refreshAdminWaStatus();
+    if (typeof showToast==='function') showToast('Nomor WhatsApp order tersimpan: +'+n, 'success');
+  };
+
+  function refreshAdminWaStatus(){
+    const st = document.getElementById('admin-wa-status');
+    const input = document.getElementById('admin-wa-number');
+    const labelEl = document.getElementById('admin-wa-label');
+    let n='', label='';
+    try {
+      n = localStorage.getItem(WA_KEY)||'';
+      label = localStorage.getItem(WA_LABEL_KEY)||'';
+    } catch(e){}
+    if (input && !input.value) input.value = n;
+    if (labelEl && !labelEl.value) labelEl.value = label;
+    if (!st) return;
+    if (n) {
+      st.innerHTML = '<span class="text-green-700 font-bold">Aktif</span> — order dikirim ke <b>+'+n+'</b>' + (label?(' ('+label+')'):'');
+    } else {
+      st.textContent = 'Belum diatur — order belum bisa dikirim ke WhatsApp.';
+    }
+  }
+
+  window.testAdminWhatsApp = function(){
+    const n = getOrderWhatsApp();
+    if (!n) {
+      if (typeof showToast==='function') showToast('Simpan nomor WhatsApp dulu', 'error');
+      return;
+    }
+    const msg = encodeURIComponent('Tes koneksi Gonce Admin — nomor order aktif.');
+    window.open('https://wa.me/'+n+'?text='+msg, '_blank');
+  };
+
+  window.buildRideOrderWAMessage = function(order){
+    if (!order) return '';
+    const lines = [
+      '*ORDER GONCE*',
+      'Layanan: ' + (order.service||'-'),
+      'ID: ' + (order.id||'-'),
+      'Jemput: ' + (order.pickup||'-'),
+      'Tujuan: ' + (order.dest||'-'),
+      'Estimasi: ' + (typeof formatRp==='function' ? formatRp(order.price||0) : ('Rp '+(order.price||0))),
+      'Pembayaran: ' + (order.payment||'Tunai'),
+      '',
+      'Mohon diproses. Terima kasih.'
+    ];
+    return lines.join('\\n');
+  };
+
+  window.openOrderToWhatsApp = function(order){
+    const n = getOrderWhatsApp();
+    if (!n) {
+      if (typeof showToast==='function') {
+        showToast('Nomor WhatsApp order belum diatur. Hubungi Admin.', 'error');
+      }
+      return false;
+    }
+    const text = encodeURIComponent(buildRideOrderWAMessage(order));
+    window.open('https://wa.me/'+n+'?text='+text, '_blank');
+    return true;
+  };
+
+  // Load fields when opening admin-whatsapp page
+  if (typeof switchPage === 'function') {
+    const _sp = switchPage;
+    window.switchPage = function(pageId, isBack){
+      _sp(pageId, isBack);
+      if (pageId === 'admin-whatsapp' || pageId === 'admin-voucher') {
+        if (pageId === 'admin-voucher') {
+          // redirect old voucher route to whatsapp page
+          setTimeout(function(){
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            const t = document.getElementById('page-admin-whatsapp');
+            if (t) t.classList.remove('hidden');
+            refreshAdminWaStatus();
+          }, 0);
+        } else {
+          setTimeout(refreshAdminWaStatus, 50);
+        }
+      }
+    };
+  }
+
+  // Hook startOrderSimulation: after order created, open WhatsApp for ride services
+  function hookStartOrder(){
+    if (typeof startOrderSimulation !== 'function') return false;
+    if (startOrderSimulation.__waHooked) return true;
+    const orig = startOrderSimulation;
+    window.startOrderSimulation = function(){
+      const result = orig.apply(this, arguments);
+      try {
+        const svc = (state && state.selectedService) || (state && state.activeOrder && state.activeOrder.service) || '';
+        const ride = /ojek|motor|gonride|mobil|goncar|gonsen|kirim/i.test(String(svc));
+        if (ride && state && state.activeOrder) {
+          // slight delay so overlay can show, then open WA
+          setTimeout(function(){
+            const ok = openOrderToWhatsApp(state.activeOrder);
+            if (ok && typeof showToast==='function') {
+              showToast('Membuka WhatsApp untuk kirim detail order...', 'success');
+            }
+          }, 400);
+        }
+      } catch(e){ console.warn(e); }
+      return result;
+    };
+    startOrderSimulation.__waHooked = true;
+    return true;
+  }
+
+  // Also hook if startOrder was already wrapped
+  const tryHook = setInterval(function(){
+    if (hookStartOrder()) clearInterval(tryHook);
+  }, 300);
+  window.addEventListener('load', function(){
+    hookStartOrder();
+    refreshAdminWaStatus();
+  });
+})();
+</script>
+
 </html>
 
