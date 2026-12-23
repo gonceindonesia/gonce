@@ -2199,13 +2199,20 @@
 
                 <!-- Voucher & Payment Row -->
                 <div class="flex items-center justify-between gap-2">
-                    <select id="select-payment" class="flex-1 bg-slate-100 text-slate-800 text-xs font-bold px-3 py-2.5 rounded-xl outline-none">
+                    <!-- Metode pembayaran: GoncePay / Tunai (Cash) -->
+                    <select id="select-payment" class="hidden">
                         <option value="GoncePay">GoncePay</option>
-                        <option value="Tunai">Tunai (Cash)</option>
+                        <option value="Tunai">Tunai</option>
                     </select>
-                    <button onclick="cycleVoucher()" id="btn-voucher-apply" class="flex-1 bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 hover:bg-orange-100 transition">
-                        <i class="fa-solid fa-ticket"></i> <span id="applied-voucher-text">Pakai Voucher</span>
+                    <button type="button" id="btn-pay-goncepay" onclick="setPaymentMethod('GoncePay')" class="flex-1 bg-slate-100 text-slate-800 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 border-2 border-[#00AA13] bg-emerald-50 text-emerald-800 transition">
+                        <i class="fa-solid fa-wallet text-[#00AA13]"></i> GoncePay
                     </button>
+                    <button type="button" id="btn-pay-tunai" onclick="setPaymentMethod('Tunai')" class="flex-1 bg-slate-100 text-slate-800 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 border-2 border-transparent hover:bg-slate-50 transition">
+                        <i class="fa-solid fa-money-bill-wave text-emerald-600"></i> Tunai / Cash
+                    </button>
+                    <!-- legacy id agar script lama tidak error -->
+                    <span id="applied-voucher-text" class="hidden">Pakai Voucher</span>
+                    <button type="button" id="btn-voucher-apply" class="hidden" onclick="cycleVoucher()"></button>
                 </div>
 
                 <!-- Price Summary & Order Button -->
@@ -2217,8 +2224,8 @@
                             <p id="est-old-price" class="text-xs text-slate-400 line-through hidden">Rp 0</p>
                         </div>
                     </div>
-                    <button onclick="startOrderSimulation()" class="bg-[#00AA13] hover:bg-[#00880F] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/30 transition active:scale-95">
-                        Pesan Sekarang
+                    <button onclick="startOrderSimulation()" class="bg-[#00AA13] hover:bg-[#00880F] text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-emerald-600/30 transition active:scale-95 flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
                     </button>
                 </div>
             </div>
@@ -4736,6 +4743,31 @@
             updateBookingCalculation();
         }
 
+
+        function setPaymentMethod(method) {
+            const sel = document.getElementById('select-payment');
+            if (sel) sel.value = method;
+            const btnG = document.getElementById('btn-pay-goncepay');
+            const btnT = document.getElementById('btn-pay-tunai');
+            const active = 'flex-1 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 border-2 border-[#00AA13] bg-emerald-50 text-emerald-800 transition';
+            const idle = 'flex-1 bg-slate-100 text-slate-800 text-xs font-bold px-3 py-2.5 rounded-xl flex items-center justify-center gap-1.5 border-2 border-transparent hover:bg-slate-50 transition';
+            if (btnG && btnT) {
+                if (method === 'GoncePay') {
+                    btnG.className = active;
+                    btnG.innerHTML = '<i class="fa-solid fa-wallet text-[#00AA13]"></i> GoncePay';
+                    btnT.className = idle;
+                    btnT.innerHTML = '<i class="fa-solid fa-money-bill-wave text-emerald-600"></i> Tunai / Cash';
+                } else {
+                    btnT.className = active;
+                    btnT.innerHTML = '<i class="fa-solid fa-money-bill-wave text-emerald-600"></i> Tunai / Cash';
+                    btnG.className = idle;
+                    btnG.innerHTML = '<i class="fa-solid fa-wallet text-slate-500"></i> GoncePay';
+                }
+            }
+            if (typeof state !== 'undefined') state.paymentMethod = method;
+            if (typeof updateBookingCalculation === 'function') updateBookingCalculation();
+        }
+
         function cycleVoucher() {
             const claimed = vouchers.filter(v => v.claimed);
             if (claimed.length === 0) {
@@ -4883,8 +4915,8 @@
         }
 
         function startOrderSimulation() {
-            const pName = document.getElementById('select-pickup').value.trim();
-            const dName = document.getElementById('select-dest').value.trim();
+            const pName = (document.getElementById('select-pickup')?.value || '').trim();
+            const dName = (document.getElementById('select-dest')?.value || '').trim();
             if (!pName || !dName) {
                 showToast('Masukkan titik penjemputan dan titik tujuan terlebih dahulu!', 'error');
                 return;
@@ -4894,119 +4926,113 @@
                 return;
             }
 
-            const { finalPrice } = updateBookingCalculation();
-            const payment = document.getElementById('select-payment').value;
+            const calc = (typeof updateBookingCalculation === 'function') ? updateBookingCalculation() : { km: '0', finalPrice: 0, rawPrice: 0 };
+            const finalPrice = (calc && calc.finalPrice != null) ? calc.finalPrice : 0;
+            const km = (calc && calc.km != null) ? calc.km : (document.getElementById('est-distance')?.textContent || '0');
+            const payment = document.getElementById('select-payment')?.value || 'Tunai';
+            const note = (document.getElementById('booking-note')?.value || document.getElementById('select-note')?.value || '').trim();
 
-            if (payment === 'GoncePay' && state.walletBalance < finalPrice) {
-                showToast('Saldo GoncePay tidak cukup. Silakan Top Up!', 'error');
-                openTopUpModal();
-                return;
-            }
+            // Nama pemesan dari akun login
+            let pemesan = 'Pelanggan';
+            try {
+              const u = JSON.parse(localStorage.getItem('gonce_current_user') || 'null');
+              if (u && u.name) pemesan = u.name;
+            } catch(e){}
 
-            if (payment === 'GoncePay' && !walletAccount()) { showToast('Akun saldo tidak ditemukan.', 'error'); return; }
+            // Link Google Maps jemput & tujuan
+            function mapsLink(label, lat, lng) {
+              if (lat != null && lng != null && !isNaN(lat) && !isNaN(lng)) {
+                return 'https://www.google.com/maps?q=' + lat + ',' + lng;
+              }
+              return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(label || '');
+            }
+            const pickLat = (typeof gmapsPickupPos !== 'undefined' && gmapsPickupPos) ? gmapsPickupPos.lat : null;
+            const pickLng = (typeof gmapsPickupPos !== 'undefined' && gmapsPickupPos) ? gmapsPickupPos.lng : null;
+            const destLat = (typeof gmapsDestPos !== 'undefined' && gmapsDestPos) ? gmapsDestPos.lat : null;
+            const destLng = (typeof gmapsDestPos !== 'undefined' && gmapsDestPos) ? gmapsDestPos.lng : null;
+            const linkJemput = mapsLink(pName, pickLat, pickLng);
+            const linkTujuan = mapsLink(dName, destLat, destLng);
 
-            // Pilih driver ONLINE dari adminDrivers (prioritas), fallback ke array drivers
-            let driverObj = null;
-            const onlinePool = (typeof adminDrivers !== 'undefined' ? adminDrivers : []).filter(d => d.online);
-            if (state.selectedService === 'Mobil') {
-                const car = onlinePool.find(d => /avanza|calya|mobil|innova/i.test(d.plate || '')) || onlinePool[0];
-                driverObj = car || drivers[2] || drivers[0];
-            } else {
-                driverObj = onlinePool[Math.floor(Math.random() * Math.max(onlinePool.length, 1))] || drivers[Math.floor(Math.random() * drivers.length)];
-            }
-            if (!driverObj) {
-                showToast('Tidak ada driver online saat ini. Coba lagi nanti.', 'error');
-                return;
-            }
-            if (payment === 'GoncePay') {
-                const account = walletAccount();
-                account.balance = Math.max(0, (Number(account.balance) || 0) - finalPrice);
-                updateWalletUI();
-                saveSharedStateToLocal();
-            }
-            const driver = {
-                name: driverObj.name,
-                plate: driverObj.plate || 'L 0000 XX',
-                rating: driverObj.rating || 4.9,
-                seed: driverObj.seed || encodeURIComponent(driverObj.name.replace(/\s+/g, ''))
-            };
+            const service = state.selectedService || 'Gonride';
+            const priceText = (typeof formatRp === 'function') ? formatRp(finalPrice) : ('Rp ' + finalPrice);
 
             state.activeOrder = {
                 id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                service: state.selectedService,
+                service,
                 pickup: pName,
                 dest: dName,
                 price: finalPrice,
+                km: km,
                 payment,
-                driver,
-                statusText: 'Mencari Driver...',
-                status: 'active'
+                note,
+                pemesan,
+                linkJemput,
+                linkTujuan,
+                statusText: 'Dikirim ke WhatsApp Admin',
+                status: 'wa'
             };
 
-            // Kirim order ke panel Mitra Driver jika sedang login & online
-            if (typeof currentMitraDriver !== 'undefined' && currentMitraDriver && currentMitraDriver.online) {
-                currentMitraDriver.incomingOrder = { ...state.activeOrder };
-                pushOrderToDriverDashboard(state.activeOrder);
+            // Template pesan WhatsApp Admin
+            const msg = [
+              '*PESANAN RIDE GONCE*',
+              '',
+              '*DATA PEMESAN*',
+              'Nama : ' + pemesan,
+              'Layanan : ' + service,
+              'Pembayaran : ' + payment,
+              '',
+              '*LOKASI PENJEMPUTAN*',
+              pName,
+              linkJemput,
+              '',
+              '*LOKASI TUJUAN*',
+              dName,
+              linkTujuan,
+              '',
+              '',
+              '*RINCIAN PERJALANAN*',
+              'Jarak Rute: ' + km + ' km',
+              'Tarif Ongkir : ' + priceText,
+              '',
+              'Catatan: ' + (note || '-'),
+              '',
+              '',
+              'Mohon konfirmasi',
+              'Pesanan saya.',
+              'Terima kasih.'
+            ].join('\\n');
+
+            // Nomor WA Admin
+            let wa = '';
+            try { wa = String(localStorage.getItem('gonce_order_wa') || '').replace(/\\D/g, ''); } catch(e){}
+            if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+            if (!wa) {
+              showToast('Nomor WhatsApp Admin belum diatur. Minta Admin isi di menu WhatsApp.', 'error');
+              if (typeof switchPage === 'function') {
+                /* tetap izinkan user tahu */
+              }
+              return;
             }
 
-            document.getElementById('state-searching').classList.remove('hidden');
-            document.getElementById('state-active-trip').classList.add('hidden');
-            document.getElementById('state-completed').classList.add('hidden');
-            const tracking = document.getElementById('tracking-overlay');
-            tracking.classList.remove('hidden');
-            tracking.classList.add('flex');
-            document.getElementById('home-active-order-card').classList.remove('hidden');
-            pushNotification('user', 'Pesanan dibuat', `Pesanan ${state.activeOrder.service} sedang mencari driver.`, 'fa-route', 'text-[#00AA13]');
-            pushNotification('driver', 'Order baru!', `${state.activeOrder.service}: ${pName} → ${dName}`, 'fa-motorcycle', 'text-[#00AA13]');
-
-            // Arahkan detail order ke WhatsApp Admin (Gonride / Goncar / Gonsen)
+            // Tutup overlay booking
             try {
-              if (typeof openOrderToWhatsApp === 'function') {
-                setTimeout(function(){ openOrderToWhatsApp(state.activeOrder); }, 350);
+              const booking = document.getElementById('booking-overlay');
+              if (booking) { booking.classList.add('hidden'); booking.classList.remove('flex'); }
+            } catch(e){}
+
+            // Buka WhatsApp
+            const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
+            window.open(url, '_blank');
+            showToast('Membuka WhatsApp Admin untuk kirim pesanan...', 'success');
+
+            // Catat di aktivitas (opsional)
+            try {
+              if (Array.isArray(state.orderHistory)) {
+                state.orderHistory.unshift({ ...state.activeOrder, status: 'whatsapp', statusText: 'Dikirim via WhatsApp' });
               }
-            } catch (e) {}
-
-
-
-            document.getElementById('driver-name').textContent = driver.name;
-            document.getElementById('driver-plate').textContent = driver.plate;
-            document.getElementById('driver-rating').textContent = driver.rating;
-            document.getElementById('driver-avatar').src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${driver.seed}`;
-            document.getElementById('trip-pickup-text').textContent = pName;
-            document.getElementById('trip-dest-text').textContent = dName;
-
-            state.simulationTimers.forEach(t => clearTimeout(t));
-            state.simulationTimers = [];
-
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('state-searching').classList.add('hidden');
-                document.getElementById('state-active-trip').classList.remove('hidden');
-                document.getElementById('trip-status-title').textContent = 'Driver Ditemukan!';
-                document.getElementById('trip-status-desc').textContent = 'Menuju titik jemput Anda';
-                document.getElementById('home-active-status').textContent = 'Driver menuju lokasi jemput...';
-                document.getElementById('trip-eta').textContent = '2 mnt';
-                document.getElementById('trip-progress-bar').style.width = '30%';
-                showToast(`${driver.name} sedang menuju lokasimu!`, 'success');
-            }, 2500));
-
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('trip-status-title').textContent = 'Dalam Perjalanan';
-                document.getElementById('trip-status-desc').textContent = `Menuju ${dName}`;
-                document.getElementById('home-active-status').textContent = `Dalam perjalanan ke ${dName}`;
-                document.getElementById('trip-eta').textContent = '5 mnt';
-                document.getElementById('trip-progress-bar').style.width = '70%';
-            }, 5500));
-
-            state.simulationTimers.push(setTimeout(() => {
-                document.getElementById('trip-progress-bar').style.width = '100%';
-                document.getElementById('state-active-trip').classList.add('hidden');
-                document.getElementById('state-completed').classList.remove('hidden');
-                document.getElementById('home-active-order-card').classList.add('hidden');
-                const inc = document.getElementById('drv-incoming-order');
-                if (inc) inc.classList.add('hidden');
-                if (currentMitraDriver) currentMitraDriver.incomingOrder = null;
-                setRating(5);
-            }, 8500));
+              if (typeof renderActivity === 'function') renderActivity();
+              if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            } catch(e){}
         }
 
         function pushOrderToDriverDashboard(order) {
@@ -8993,18 +9019,35 @@ document.addEventListener('click', function(e){
 
   window.buildRideOrderWAMessage = function(order){
     if (!order) return '';
-    const lines = [
-      '*ORDER GONCE*',
-      'Layanan: ' + (order.service||'-'),
-      'ID: ' + (order.id||'-'),
-      'Jemput: ' + (order.pickup||'-'),
-      'Tujuan: ' + (order.dest||'-'),
-      'Estimasi: ' + (typeof formatRp==='function' ? formatRp(order.price||0) : ('Rp '+(order.price||0))),
-      'Pembayaran: ' + (order.payment||'Tunai'),
+    const priceText = (typeof formatRp==='function') ? formatRp(order.price||0) : ('Rp '+(order.price||0));
+    return [
+      '*PESANAN RIDE GONCE*',
       '',
-      'Mohon diproses. Terima kasih.'
-    ];
-    return lines.join('\\n');
+      '*DATA PEMESAN*',
+      'Nama : ' + (order.pemesan || order.user || 'Pelanggan'),
+      'Layanan : ' + (order.service||'-'),
+      'Pembayaran : ' + (order.payment||'Tunai'),
+      '',
+      '*LOKASI PENJEMPUTAN*',
+      (order.pickup||'-'),
+      (order.linkJemput || ''),
+      '',
+      '*LOKASI TUJUAN*',
+      (order.dest||'-'),
+      (order.linkTujuan || ''),
+      '',
+      '',
+      '*RINCIAN PERJALANAN*',
+      'Jarak Rute: ' + (order.km != null ? order.km : '-') + ' km',
+      'Tarif Ongkir : ' + priceText,
+      '',
+      'Catatan: ' + (order.note || '-'),
+      '',
+      '',
+      'Mohon konfirmasi',
+      'Pesanan saya.',
+      'Terima kasih.'
+    ].join('\\n');
   };
 
   window.openOrderToWhatsApp = function(order){
@@ -9046,22 +9089,9 @@ document.addEventListener('click', function(e){
     if (typeof startOrderSimulation !== 'function') return false;
     if (startOrderSimulation.__waHooked) return true;
     const orig = startOrderSimulation;
+    // Alur utama sudah kirim WA di startOrderSimulation — jangan buka dua kali
     window.startOrderSimulation = function(){
-      const result = orig.apply(this, arguments);
-      try {
-        const svc = (state && state.selectedService) || (state && state.activeOrder && state.activeOrder.service) || '';
-        const ride = /ojek|motor|gonride|mobil|goncar|gonsen|kirim/i.test(String(svc));
-        if (ride && state && state.activeOrder) {
-          // slight delay so overlay can show, then open WA
-          setTimeout(function(){
-            const ok = openOrderToWhatsApp(state.activeOrder);
-            if (ok && typeof showToast==='function') {
-              showToast('Membuka WhatsApp untuk kirim detail order...', 'success');
-            }
-          }, 400);
-        }
-      } catch(e){ console.warn(e); }
-      return result;
+      return orig.apply(this, arguments);
     };
     startOrderSimulation.__waHooked = true;
     return true;
@@ -9075,6 +9105,26 @@ document.addEventListener('click', function(e){
     hookStartOrder();
     refreshAdminWaStatus();
   });
+})();
+</script>
+
+
+<script>
+(function(){
+  function ensurePayUI(){
+    const sel = document.getElementById('select-payment');
+    const m = (sel && sel.value) ? sel.value : 'GoncePay';
+    if (typeof setPaymentMethod === 'function') setPaymentMethod(m);
+  }
+  if (typeof openBooking === 'function') {
+    const _ob = openBooking;
+    window.openBooking = function(service){
+      const r = _ob.apply(this, arguments);
+      setTimeout(ensurePayUI, 50);
+      return r;
+    };
+  }
+  window.addEventListener('load', function(){ setTimeout(ensurePayUI, 300); });
 })();
 </script>
 
