@@ -8795,6 +8795,50 @@ document.addEventListener('click', function(e){
  const style=document.createElement('style');style.textContent='#edit-store-modal{position:fixed!important;inset:0!important;pointer-events:auto!important}#edit-store-modal button{pointer-events:auto!important}#edit-store-modal.hidden{display:none!important}#edit-store-modal:not(.hidden){display:flex!important}';document.head.appendChild(style);
 })();
 </script>
+<script>
+// Perbaiki Save Toko: buat elemen yang hilang
+(function(){
+  const modal=document.getElementById('edit-store-modal');
+  if(!modal) return;
+  if(!document.getElementById('edit-store-desc')){
+    const d=document.createElement('textarea');
+    d.id='edit-store-desc'; d.style.display='none';
+    modal.appendChild(d);
+  }
+  if(!document.getElementById('edit-store-manual-off')){
+    const c=document.createElement('input');
+    c.type='checkbox'; c.id='edit-store-manual-off'; c.style.display='none';
+    modal.appendChild(c);
+  }
+})();
+</script>
+<script>
+// Voucher diklik, peta tidak boleh full screen
+(function(){
+  const overlay=document.getElementById('booking-overlay');
+  const peta=document.getElementById('booking-gmaps-real');
+  const btn=document.getElementById('btn-voucher-apply');
+  if(!overlay||!peta) return;
 
+  function kunci(){
+    if(document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+    const wadah=peta.parentElement;
+    wadah.style.height='176px';
+    wadah.style.minHeight='176px';
+    wadah.style.maxHeight='176px';
+    wadah.style.flex='none';
+    peta.style.height='100%';
+    overlay.style.overflowY='auto';
+  }
+  kunci(); setInterval(kunci,800);
+
+  if(btn){
+    btn.type='button';
+    btn.addEventListener('click',()=>{
+      setTimeout(kunci,50); setTimeout(kunci,300);
+    },true);
+  }
+})();
+</script>
 </html>
 
