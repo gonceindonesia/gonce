@@ -4927,19 +4927,44 @@
             }
 
             const calc = (typeof updateBookingCalculation === 'function') ? updateBookingCalculation() : { km: '0', finalPrice: 0, rawPrice: 0 };
-            const finalPrice = (calc && calc.finalPrice != null) ? calc.finalPrice : 0;
+            const finalPrice = Number((calc && calc.finalPrice != null) ? calc.finalPrice : 0) || 0;
             const km = (calc && calc.km != null) ? calc.km : (document.getElementById('est-distance')?.textContent || '0');
             const payment = document.getElementById('select-payment')?.value || 'Tunai';
             const note = (document.getElementById('booking-note')?.value || document.getElementById('select-note')?.value || '').trim();
 
-            // Nama pemesan dari akun login
+            // === GoncePay: wajib ada saldo, potong otomatis ===
+            if (payment === 'GoncePay') {
+                const bal = Number(state.walletBalance) || 0;
+                if (bal < finalPrice) {
+                    showToast('Saldo GoncePay tidak cukup. Silakan Top Up dulu.', 'error');
+                    if (typeof openTopUpModal === 'function') openTopUpModal();
+                    return;
+                }
+                if (typeof walletAccount === 'function') {
+                    const account = walletAccount();
+                    if (!account) {
+                        showToast('Akun saldo tidak ditemukan. Masuk / daftar dulu.', 'error');
+                        if (typeof openUserAuthModal === 'function') openUserAuthModal('login');
+                        return;
+                    }
+                    account.balance = Math.max(0, (Number(account.balance) || 0) - finalPrice);
+                    state.walletBalance = account.balance;
+                    if (typeof updateWalletUI === 'function') updateWalletUI();
+                    if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+                    showToast('Saldo GoncePay terpotong ' + (typeof formatRp === 'function' ? formatRp(finalPrice) : finalPrice), 'success');
+                } else {
+                    state.walletBalance = Math.max(0, bal - finalPrice);
+                    if (typeof updateWalletUI === 'function') updateWalletUI();
+                }
+            }
+
+            // Nama pemesan
             let pemesan = 'Pelanggan';
             try {
               const u = JSON.parse(localStorage.getItem('gonce_current_user') || 'null');
               if (u && u.name) pemesan = u.name;
-            } catch(e){}
+            } catch (e) {}
 
-            // Link Google Maps jemput & tujuan
             function mapsLink(label, lat, lng) {
               if (lat != null && lng != null && !isNaN(lat) && !isNaN(lng)) {
                 return 'https://www.google.com/maps?q=' + lat + ',' + lng;
@@ -4958,21 +4983,22 @@
 
             state.activeOrder = {
                 id: 'ORD-' + Math.floor(1000 + Math.random() * 9000),
-                service,
+                service: service,
                 pickup: pName,
                 dest: dName,
                 price: finalPrice,
                 km: km,
-                payment,
-                note,
-                pemesan,
-                linkJemput,
-                linkTujuan,
+                payment: payment,
+                note: note,
+                pemesan: pemesan,
+                linkJemput: linkJemput,
+                linkTujuan: linkTujuan,
                 statusText: 'Dikirim ke WhatsApp Admin',
                 status: 'wa'
             };
 
-            // Template pesan WhatsApp Admin
+            // Template rapi (baris baru sungguhan)
+            const NL = String.fromCharCode(10);
             const msg = [
               '*PESANAN RIDE GONCE*',
               '',
@@ -4989,50 +5015,41 @@
               dName,
               linkTujuan,
               '',
-              '',
               '*RINCIAN PERJALANAN*',
               'Jarak Rute: ' + km + ' km',
               'Tarif Ongkir : ' + priceText,
               '',
               'Catatan: ' + (note || '-'),
               '',
-              '',
               'Mohon konfirmasi',
               'Pesanan saya.',
               'Terima kasih.'
-            ].join('\\n');
+            ].join(NL);
 
             // Nomor WA Admin
             let wa = '';
-            try { wa = String(localStorage.getItem('gonce_order_wa') || '').replace(/\\D/g, ''); } catch(e){}
+            try { wa = String(localStorage.getItem('gonce_order_wa') || '').replace(/\D/g, ''); } catch (e) {}
             if (wa.startsWith('0')) wa = '62' + wa.slice(1);
             if (!wa) {
               showToast('Nomor WhatsApp Admin belum diatur. Minta Admin isi di menu WhatsApp.', 'error');
-              if (typeof switchPage === 'function') {
-                /* tetap izinkan user tahu */
-              }
               return;
             }
 
-            // Tutup overlay booking
             try {
               const booking = document.getElementById('booking-overlay');
               if (booking) { booking.classList.add('hidden'); booking.classList.remove('flex'); }
-            } catch(e){}
+            } catch (e) {}
 
-            // Buka WhatsApp
             const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
             window.open(url, '_blank');
-            showToast('Membuka WhatsApp Admin untuk kirim pesanan...', 'success');
+            showToast('Pesanan dikirim ke WhatsApp Admin', 'success');
 
-            // Catat di aktivitas (opsional)
             try {
-              if (Array.isArray(state.orderHistory)) {
-                state.orderHistory.unshift({ ...state.activeOrder, status: 'whatsapp', statusText: 'Dikirim via WhatsApp' });
-              }
+              if (!Array.isArray(state.orderHistory)) state.orderHistory = [];
+              state.orderHistory.unshift(Object.assign({}, state.activeOrder, { status: 'whatsapp', statusText: 'Dikirim via WhatsApp' }));
               if (typeof renderActivity === 'function') renderActivity();
               if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
-            } catch(e){}
+            } catch (e) {}
         }
 
         function pushOrderToDriverDashboard(order) {
@@ -9020,6 +9037,7 @@ document.addEventListener('click', function(e){
   window.buildRideOrderWAMessage = function(order){
     if (!order) return '';
     const priceText = (typeof formatRp==='function') ? formatRp(order.price||0) : ('Rp '+(order.price||0));
+    const NL = String.fromCharCode(10);
     return [
       '*PESANAN RIDE GONCE*',
       '',
@@ -9036,18 +9054,16 @@ document.addEventListener('click', function(e){
       (order.dest||'-'),
       (order.linkTujuan || ''),
       '',
-      '',
       '*RINCIAN PERJALANAN*',
       'Jarak Rute: ' + (order.km != null ? order.km : '-') + ' km',
       'Tarif Ongkir : ' + priceText,
       '',
       'Catatan: ' + (order.note || '-'),
       '',
-      '',
       'Mohon konfirmasi',
       'Pesanan saya.',
       'Terima kasih.'
-    ].join('\\n');
+    ].join(NL);
   };
 
   window.openOrderToWhatsApp = function(order){
