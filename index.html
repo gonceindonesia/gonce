@@ -8895,6 +8895,28 @@ document.addEventListener('click', function(e){
     });
   },500);
 })();
-    </script>
+</script>
+<script>
+// Perbaiki kartu Profil Saya yang jadi lingkaran
+(function(){
+  function perbaiki(){
+    document.querySelectorAll('h1,h2,h3,div,span').forEach(el=>{
+      if(el.textContent.trim()!=='Tamu' && el.textContent.trim()!=='Profil Saya') return;
+      let kartu=el;
+      for(let i=0;i<6 && kartu.parentElement;i++){
+        kartu=kartu.parentElement;
+        if(kartu.offsetWidth>280){
+          kartu.style.borderRadius='16px';
+          kartu.style.height='auto';
+          kartu.style.minHeight='0';
+          kartu.style.aspectRatio='auto';
+          kartu.style.padding='16px';
+        }
+      }
+    });
+  }
+  perbaiki(); setInterval(perbaiki,800);
+})();
+</script>
 </html>
 
