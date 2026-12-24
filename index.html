@@ -9207,6 +9207,160 @@ document.addEventListener('click', function(e){
   window.addEventListener('load', function(){ setTimeout(ensurePayUI, 300); });
 })();
 </script>
+<script>
+// =====================================================
+// GONCE x SUPABASE
+// Driver, Mitra, Pengguna, Saldo tersimpan di Supabase.
+// Refresh tidak hilang. Layar penuh mengikuti HP.
+// =====================================================
+(function () {
+  const SB_URL = 'https://xaxdixgzbrivuysennbx.supabase.co/rest/v1/';
+  const SB_KEY = 'sb_publishable_yX5_s9hI-2bmeCh3Gvee2Q_4xdxLR1E';
+  const HEAD = {
+    'apikey': SB_KEY,
+    'Content-Type': 'application/json'
+  };
 
+  const css = document.createElement('style');
+  css.textContent =
+    'html,body{margin:0!important;padding:0!important;' +
+    'width:100%!important;height:100dvh!important;overflow:hidden!important}' +
+    '#app-shell{width:100vw!important;max-width:100vw!important;' +
+    'height:100dvh!important;max-height:100dvh!important;' +
+    'border:0!important;border-radius:0!important;box-shadow:none!important}';
+  document.head.appendChild(css);
+
+  async function sbAmbil(tabel) {
+    const r = await fetch(SB_URL + '/rest/v1/' + tabel + '?select=data', {
+      headers: HEAD
+    });
+    if (!r.ok) throw new Error(tabel + ' ' + r.status);
+    const rows = await r.json();
+    return rows.map(function (x) { return x.data; })
+               .filter(function (x) { return x && Object.keys(x).length; });
+  }
+
+  async function sbSimpan(tabel, arr, pakaiSaldo) {
+    if (!Array.isArray(arr) || !arr.length) return;
+    const rows = arr.map(function (x, i) {
+      const row = {
+        id: String(x.id != null ? x.id : (x.name || x.nama || i)),
+        nama: x.name || x.nama || null,
+        telepon: x.phone || x.telepon || x.wa || null,
+        data: x,
+        updated_at: new Date().toISOString()
+      };
+      if (pakaiSaldo) row.saldo = Number(x.balance != null ? x.balance : (x.saldo || 0));
+      return row;
+    });
+    await fetch(SB_URL + '/rest/v1/' + tabel, {
+      method: 'POST',
+      headers: Object.assign({}, HEAD, {
+        'Prefer': 'resolution=merge-duplicates'
+      }),
+      body: JSON.stringify(rows)
+    });
+  }
+
+  async function tarikSupabase() {
+    try {
+      const hasil = await Promise.all([
+        sbAmbil('driver'), sbAmbil('driver_pending'),
+        sbAmbil('mitra'), sbAmbil('pengguna'),
+        sbAmbil('topup_request'), sbAmbil('riwayat_topup'),
+        sbAmbil('order_driver'), sbAmbil('order_pengguna')
+      ]);
+      if (hasil[0].length) adminDrivers = hasil[0];
+      if (hasil[1].length) pendingDrivers = hasil[1];
+      if (hasil[2].length) mitraStores = hasil[2];
+      if (hasil[3].length) adminUsersData = hasil[3];
+      if (hasil[4].length) adminTopupRequests = hasil[4];
+      if (hasil[5].length) adminTopupHistory = hasil[5];
+      if (hasil[6].length) adminDriverOrderHistory = hasil[6];
+      if (hasil[7].length) adminUserOrderHistory = hasil[7];
+
+      const r = await fetch(
+        SB_URL + '/rest/v1/gonce_state?id=eq.utama&select=data',
+        { headers: HEAD }
+      );
+      const st = await r.json();
+      if (st[0] && st[0].data) {
+        const d = st[0].data;
+        if (d.serviceTariffs) serviceTariffs = d.serviceTariffs;
+        if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
+        if (Array.isArray(d.gonfoodStoresData)) gonfoodStoresData = d.gonfoodStoresData;
+        if (d.notifications) notifStore = d.notifications;
+      }
+
+      if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+      if (typeof updateWalletUI === 'function') updateWalletUI();
+      if (typeof renderAdminDriverPage === 'function') renderAdminDriverPage();
+      if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage();
+      if (typeof renderAdminStores === 'function') renderAdminStores();
+      if (typeof renderGonfoodStores === 'function') renderGonfoodStores();
+      if (typeof renderPromos === 'function') renderPromos();
+      console.log('Gonce: data diambil dari Supabase');
+    } catch (e) {
+      console.warn('Gonce: gagal ambil Supabase, pakai data HP', e);
+    }
+  }
+
+  let terakhir = '';
+  async function dorongSupabase(paksa) {
+    try {
+      if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+      const raw = localStorage.getItem('gonce_sync_state_v1') || '';
+      if (!raw || (!paksa && raw === terakhir)) return;
+      terakhir = raw;
+      const d = JSON.parse(raw);
+
+      await Promise.all([
+        sbSimpan('driver', d.adminDrivers, true),
+        sbSimpan('driver_pending', d.pendingDrivers, false),
+        sbSimpan('mitra', d.mitraStores, true),
+        sbSimpan('pengguna', d.adminUsersData, true),
+        sbSimpan('topup_request', d.adminTopupRequests, false),
+        sbSimpan('riwayat_topup', d.adminTopupHistory, false),
+        sbSimpan('order_driver', d.adminDriverOrderHistory, false),
+        sbSimpan('order_pengguna', d.adminUserOrderHistory, false)
+      ]);
+
+      await fetch(SB_URL + '/rest/v1/gonce_state', {
+        method: 'POST',
+        headers: Object.assign({}, HEAD, {
+          'Prefer': 'resolution=merge-duplicates'
+        }),
+        body: JSON.stringify([{
+          id: 'utama',
+          data: {
+            serviceTariffs: d.serviceTariffs,
+            vouchers: d.vouchers,
+            gonfoodStoresData: d.gonfoodStoresData,
+            notifications: d.notifications
+          },
+          updated_at: new Date().toISOString()
+        }])
+      });
+      console.log('Gonce: tersimpan ke Supabase');
+    } catch (e) {
+      console.warn('Gonce: gagal simpan Supabase', e);
+    }
+  }
+
+  window.syncWithGoogleAppsScript = function (arah) {
+    if (arah === 'pull') return tarikSupabase();
+    return dorongSupabase(true);
+  };
+  try { syncWithGoogleAppsScript = window.syncWithGoogleAppsScript; } catch (e) {}
+
+  window.addEventListener('load', function () {
+    setTimeout(tarikSupabase, 800);
+  });
+  setInterval(function () { dorongSupabase(false); }, 5000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) dorongSupabase(true);
+  });
+})();
+</script>
 </html>
 
