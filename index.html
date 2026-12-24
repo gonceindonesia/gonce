@@ -10064,4 +10064,28 @@ setInterval(function(){
   ubah(); setInterval(ubah,800);
 })();
 </script>
+<script>
+(function(){
+  function lebarkan(){
+    document.querySelectorAll('button').forEach(function(btn){
+      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
+      var kartu=btn.parentElement;
+      while(kartu && !/POTONGAN/.test(kartu.textContent)) kartu=kartu.parentElement;
+      if(!kartu) return;
+      kartu.style.width='100%';
+      kartu.style.margin='0';
+      kartu.style.boxSizing='border-box';
+      var luar=kartu.parentElement;
+      if(luar && !/Promo & Voucher/.test(luar.textContent)){
+        luar.style.background='transparent';
+        luar.style.boxShadow='none';
+        luar.style.padding='0 16px';
+        luar.style.border='0';
+      }
+    });
+  }
+  lebarkan();
+  setInterval(lebarkan,700);
+})();
+</script>
 
