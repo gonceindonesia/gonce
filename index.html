@@ -4572,7 +4572,7 @@
                 if (full) store = Object.assign({}, store, full);
             } catch (e) {}
             const storeName = store.name || 'Toko Gonfood';
-            const _t = (typeof serviceTariffs !== 'undefined' && serviceTariffs.gonride) ? serviceTariffs.gonride : { base: 6000, perKm: 3500 };
+            const _t = (typeof serviceTariffs !== 'undefined' && serviceTariffs.gonfood) ? serviceTariffs.gonfood : { base: 6000, perKm: 3500 };
 const _km = (store.lat && store.lng && window.foodOrderLat != null && window.foodOrderLng != null && typeof haversineKm === 'function')
     ? haversineKm(parseFloat(store.lat), parseFloat(store.lng), window.foodOrderLat, window.foodOrderLng)
     : 0;
@@ -9510,4 +9510,69 @@ window.addEventListener('load', () => {
 })();
 </script>
 </html>
+<style>
+  html, body { margin: 0 !important; padding-top: 0 !important; }
+  .page-section { margin-top: 0 !important; padding-top: 0 !important; }
+</style>
+<script>
+setInterval(function(){
+  try{
+    var b = JSON.parse(localStorage.getItem('gonce_branding') || '{}');
+    if(!b.logo) return;
+    document.querySelectorAll('img').forEach(function(img){
+      var r = img.getBoundingClientRect();
+      if(r.top < 90 && r.left < 90 && img.src !== b.logo){ img.src = b.logo; }
+    });
+  }catch(e){}
+}, 1000);
+</script>
+<script>
+(function(){
+  function pastikan(){
+    try{
+      if(typeof serviceTariffs!=='undefined' && !serviceTariffs.gonfood){
+        serviceTariffs.gonfood={base:6000,perKm:3500,label:'Gonfood'};
+      }
+    }catch(e){}
+  }
+  pastikan(); setInterval(pastikan,2000);
+  var tabG=document.getElementById('tarif-tab-gonsen');
+  if(tabG && !document.getElementById('tarif-tab-gonfood')){
+    var b=document.createElement('button');
+    b.id='tarif-tab-gonfood';
+    b.className='flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1';
+    b.innerHTML='<i class="fa-solid fa-utensils"></i> Gonfood';
+    b.onclick=function(){ switchTarifTab('gonfood'); };
+    tabG.parentNode.appendChild(b);
+  }
+  var cardG=document.getElementById('tarif-card-gonsen');
+  if(cardG && !document.getElementById('tarif-card-gonfood')){
+    var d=document.createElement('div');
+    d.id='tarif-card-gonfood';
+    d.className='tarif-card hidden bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3 text-xs';
+    d.innerHTML='<div class="flex items-center justify-between"><h2 class="font-extrabold text-sm text-slate-900">Tarif Gonfood (Makanan)</h2><span class="bg-red-50 text-red-600 text-[10px] font-black px-2 py-0.5 rounded-full">Est 3 km: <span id="preview-tarif-gonfood">Rp 16.500</span></span></div>'
+      +'<div class="space-y-1"><label class="font-bold text-slate-700">Tarif Dasar (Rp)</label><input id="tarif-base-gonfood" type="number" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-red-500 font-bold text-slate-800"></div>'
+      +'<div class="space-y-1"><label class="font-bold text-slate-700">Tarif per KM (Rp)</label><input id="tarif-km-gonfood" type="number" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-red-500 font-bold text-slate-800"></div>'
+      +'<button onclick="saveTarif(\'gonfood\')" class="w-full bg-red-500 hover:bg-red-600 text-white font-extrabold text-xs py-2.5 rounded-xl shadow-sm transition">Simpan Tarif Gonfood</button>';
+    cardG.parentNode.appendChild(d);
+  }
+  var _switch=switchTarifTab;
+  switchTarifTab=function(key){
+    _switch(key);
+    var b=document.getElementById('tarif-tab-gonfood');
+    if(b) b.className = key==='gonfood'
+      ? 'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-red-500 text-white shadow-sm transition flex items-center justify-center gap-1'
+      : 'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1';
+    if(key==='gonfood'){ var c=document.getElementById('tarif-card-gonfood'); if(c) c.classList.remove('hidden'); renderAdminTarifPage(); }
+  };
+  var _render=renderAdminTarifPage;
+  renderAdminTarifPage=function(){
+    _render(); pastikan();
+    var bi=document.getElementById('tarif-base-gonfood'), ki=document.getElementById('tarif-km-gonfood'), p=document.getElementById('preview-tarif-gonfood');
+    if(bi) bi.value=serviceTariffs.gonfood.base;
+    if(ki) ki.value=serviceTariffs.gonfood.perKm;
+    if(p) p.textContent=formatRp(serviceTariffs.gonfood.base+3*serviceTariffs.gonfood.perKm);
+  };
+})();
+</script>
 
