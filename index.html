@@ -9667,4 +9667,67 @@ setInterval(function(){
   body { align-items: flex-start !important; justify-content: flex-start !important; }
   #app-shell { margin: 0 !important; }
 </style>
+<script>
+(function(){
+  var GAS='https://script.google.com/macros/s/AKfycbzicMMPE1FHroovVaojixg8As7myyY59bmhQL-EQFDfHR8i8xlG0MnkTjZuS7V8WyQV/exec';
+  var _fetch=window.fetch;
+  var kiriman={}, tarikan={}, hasil={};
+  function tabelDari(u){
+    var m=u.match(/\/rest\/v1\/([a-z_]+)/);
+    return m?m[1]:null;
+  }
+  window.fetch=function(url,opt){
+    try{
+      var u=String(url);
+      if(u.indexOf('.supabase.co')>-1){
+        var tabel=tabelDari(u);
+        if(!tabel) return Promise.resolve(new Response('[]',{status:200,headers:{'Content-Type':'application/json'}}));
+        opt=opt||{};
+        var metode=(opt.method||'GET').toUpperCase();
+        if(metode==='GET'){
+          if(Date.now()-(tarikan[tabel]||0)<30000 && hasil[tabel]){
+            return Promise.resolve(new Response(hasil[tabel],{status:200,headers:{'Content-Type':'application/json'}}));
+          }
+          return _fetch(GAS+'?table='+tabel).then(function(r){return r.text();}).then(function(t){
+            tarikan[tabel]=Date.now(); hasil[tabel]=t;
+            if(tabel==='gonce_state'){
+              try{
+                var j=JSON.parse(t);
+                if(j[0]&&j[0].data&&j[0].data.waAdmin&&!localStorage.getItem('gonce_order_wa')){
+                  localStorage.setItem('gonce_order_wa',j[0].data.waAdmin);
+                }
+              }catch(e){}
+            }
+            return new Response(t,{status:200,headers:{'Content-Type':'application/json'}});
+          });
+        }
+        if(metode==='POST'&&opt.body){
+          var isi=opt.body;
+          if(tabel==='gonce_state'){
+            try{
+              var j=JSON.parse(isi);
+              if(j[0]&&j[0].data) j[0].data.waAdmin=localStorage.getItem('gonce_order_wa')||'';
+              isi=JSON.stringify(j);
+            }catch(e){}
+          }
+          if(kiriman[tabel]===isi){
+            return Promise.resolve(new Response('[]',{status:200,headers:{'Content-Type':'application/json'}}));
+          }
+          kiriman[tabel]=isi;
+          return _fetch(GAS,{
+            method:'POST',
+            headers:{'Content-Type':'text/plain;charset=utf-8'},
+            body:JSON.stringify({table:tabel,rows:JSON.parse(isi)})
+          }).then(function(r){return r.text();}).then(function(t){
+            return new Response('[]',{status:200,headers:{'Content-Type':'application/json'}});
+          });
+        }
+        return Promise.resolve(new Response('[]',{status:200,headers:{'Content-Type':'application/json'}}));
+      }
+    }catch(e){}
+    return _fetch(url,opt);
+  };
+  console.log('Gonce: data lewat Google Apps Script');
+})();
+</script>
 
