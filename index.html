@@ -10102,4 +10102,43 @@ setInterval(function(){
   setInterval(kasihJarak,700);
 })();
 </script>
+<script>
+(function(){
+  function kartuDari(btn){
+    var k=btn.parentElement;
+    while(k && !/POTONGAN/.test(k.textContent)) k=k.parentElement;
+    return k;
+  }
+  function rapikan(){
+    var terlihat={};
+    document.querySelectorAll('button').forEach(function(btn){
+      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
+      var k=kartuDari(btn); if(!k) return;
+      var kode=(k.textContent.match(/[A-Z][A-Z0-9]{3,}/)||[])[0];
+      if(!kode) return;
+      if(terlihat[kode]){
+        var lama=terlihat[kode];
+        var kBagus=/s\/d/.test(k.textContent), lamaBagus=/s\/d/.test(lama.textContent);
+        if(kBagus && !lamaBagus){ lama.style.display='none'; terlihat[kode]=k; }
+        else k.style.display='none';
+      } else terlihat[kode]=k;
+    });
+  }
+  document.addEventListener('click',function(ev){
+    var btn=ev.target.closest?ev.target.closest('button'):null;
+    if(!btn||!/^Klaim Voucher$/.test(btn.textContent.trim())) return;
+    if(btn.dataset.proses) { ev.preventDefault(); ev.stopPropagation(); return; }
+    btn.dataset.proses='1';
+    btn.disabled=true;
+    setTimeout(function(){
+      if(/Klaim Voucher/.test(btn.textContent)){
+        btn.textContent='✅ Sudah Diklaim';
+        btn.style.background='#94a3b8';
+      }
+    },600);
+  },true);
+  rapikan();
+  setInterval(rapikan,1000);
+})();
+</script>
 
