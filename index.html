@@ -9730,4 +9730,195 @@ setInterval(function(){
   console.log('Gonce: data lewat Google Apps Script');
 })();
 </script>
+<script>
+(function(){
+  function ambilVoucher(){
+    try{ return JSON.parse(localStorage.getItem('gonce_vouchers')||'[]'); }catch(e){ return []; }
+  }
+  function simpanVoucher(v){ localStorage.setItem('gonce_vouchers', JSON.stringify(v)); }
+
+  // --- Menu Voucher di Admin ---
+  function pasangMenu(){
+    if(document.getElementById('menu-voucher-admin')) return;
+    var wadah = document.querySelector('[id*="page-admin"],[id*="admin-page"],[id*="page_admin"]');
+    if(!wadah){
+      var semua = document.querySelectorAll('div,section');
+      for(var i=0;i<semua.length;i++){
+        if(/Kelola|Menu Admin|Dashboard Admin/i.test(semua[i].textContent) && semua[i].querySelector('button')){
+          wadah = semua[i]; break;
+        }
+      }
+    }
+    if(!wadah) return;
+    var btn = document.createElement('button');
+    btn.id = 'menu-voucher-admin';
+    btn.textContent = '🎟️ Voucher Promo';
+    btn.style.cssText = 'display:block;width:calc(100% - 32px);margin:12px 16px;padding:16px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;font-weight:700;text-align:left;font-size:15px;cursor:pointer';
+    btn.onclick = bukaVoucherAdmin;
+    wadah.appendChild(btn);
+  }
+
+  function bukaVoucherAdmin(){
+    var lama = document.getElementById('modal-voucher-admin');
+    if(lama) lama.remove();
+    var v = ambilVoucher();
+    var daftar = v.length ? v.map(function(x,i){
+      return '<div style="display:flex;justify-content:space-between;align-items:center;background:#f0fdf4;border:1px dashed #00AA13;border-radius:12px;padding:12px;margin-bottom:8px">'
+        + '<div><b>'+x.kode+'</b><br><small>'+x.judul+' • Potongan '+(x.tipe==='persen'?x.potongan+'%':'Rp '+Number(x.potongan).toLocaleString('id-ID'))+' • Min. Rp '+Number(x.minOrder||0).toLocaleString('id-ID')+'</small></div>'
+        + '<button data-hapus="'+i+'" style="background:#fee2e2;color:#dc2626;border:0;border-radius:8px;padding:8px 10px;font-weight:700">Hapus</button></div>';
+    }).join('') : '<p style="color:#64748b;font-size:13px">Belum ada voucher.</p>';
+    var m = document.createElement('div');
+    m.id = 'modal-voucher-admin';
+    m.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:flex-end;justify-content:center';
+    m.innerHTML = '<div style="background:#fff;width:100%;max-width:430px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center"><h3 style="margin:0">🎟️ Voucher Promo</h3><button id="tutup-voucher" style="border:0;background:#f1f5f9;border-radius:50%;width:32px;height:32px;font-weight:700">✕</button></div>'
+      + '<div style="margin:16px 0">'+daftar+'</div>'
+      + '<label style="font-size:12px;font-weight:700">Kode Voucher</label><input id="v-kode" placeholder="cth: GONCE10" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 10px;text-transform:uppercase">'
+      + '<label style="font-size:12px;font-weight:700">Judul</label><input id="v-judul" placeholder="cth: Diskon Ongkir" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 10px">'
+      + '<label style="font-size:12px;font-weight:700">Jenis Potongan</label><select id="v-tipe" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 10px"><option value="rupiah">Rupiah (Rp)</option><option value="persen">Persen (%)</option></select>'
+      + '<label style="font-size:12px;font-weight:700">Besar Potongan</label><input id="v-potongan" type="number" placeholder="cth: 5000" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 10px">'
+      + '<label style="font-size:12px;font-weight:700">Minimal Order (Rp)</label><input id="v-min" type="number" placeholder="cth: 20000" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 10px">'
+      + '<label style="font-size:12px;font-weight:700">Berlaku Sampai</label><input id="v-exp" type="date" style="width:100%;padding:12px;border:1px solid #e2e8f0;border-radius:12px;margin:4px 0 16px">'
+      + '<button id="simpan-voucher" style="width:100%;padding:14px;background:#00AA13;color:#fff;border:0;border-radius:14px;font-weight:800">Simpan Voucher</button></div>';
+    document.body.appendChild(m);
+    document.getElementById('tutup-voucher').onclick = function(){ m.remove(); };
+    m.querySelectorAll('[data-hapus]').forEach(function(b){
+      b.onclick = function(){
+        var v2 = ambilVoucher(); v2.splice(Number(b.getAttribute('data-hapus')),1);
+        simpanVoucher(v2); bukaVoucherAdmin();
+      };
+    });
+    document.getElementById('simpan-voucher').onclick = function(){
+      var kode = document.getElementById('v-kode').value.trim().toUpperCase();
+      var potongan = Number(document.getElementById('v-potongan').value||0);
+      if(!kode || !potongan){ alert('Kode dan potongan wajib diisi'); return; }
+      var v2 = ambilVoucher();
+      v2 = v2.filter(function(x){ return x.kode!==kode; });
+      v2.push({
+        kode: kode,
+        judul: document.getElementById('v-judul').value.trim()||'Promo Gonce',
+        tipe: document.getElementById('v-tipe').value,
+        potongan: potongan,
+        minOrder: Number(document.getElementById('v-min').value||0),
+        exp: document.getElementById('v-exp').value||''
+      });
+      simpanVoucher(v2);
+      alert('Voucher '+kode+' tersimpan');
+      bukaVoucherAdmin();
+    };
+  }
+
+  // --- Tampilkan voucher di halaman pengguna ---
+  function tampilVoucher(){
+    var v = ambilVoucher().filter(function(x){
+      return !x.exp || new Date(x.exp) >= new Date(new Date().toDateString());
+    });
+    document.querySelectorAll('div,p,span').forEach(function(el){
+      if(el.children.length===0 && /Belum ada voucher/i.test(el.textContent) && v.length){
+        var induk = el.parentElement;
+        induk.innerHTML = v.map(function(x){
+          return '<div style="background:#f0fdf4;border:1px dashed #00AA13;border-radius:16px;padding:16px;margin:12px 16px;text-align:left">'
+            + '<b style="color:#00AA13;font-size:16px">'+x.kode+'</b><br><b>'+x.judul+'</b><br>'
+            + '<small>Potongan '+(x.tipe==='persen'?x.potongan+'%':'Rp '+Number(x.potongan).toLocaleString('id-ID'))
+            + ' • Min. order Rp '+Number(x.minOrder||0).toLocaleString('id-ID')
+            + (x.exp?' • s/d '+x.exp:'')+'</small></div>';
+        }).join('');
+      }
+    });
+  }
+
+  // --- Ikut kesimpan ke Google lewat gonce_state ---
+  var _fetch = window.fetch;
+  window.fetch = function(url,opt){
+    try{
+      var u = String(url);
+      if(u.indexOf('.supabase.co')>-1 && u.indexOf('gonce_state')>-1){
+        opt = opt||{};
+        var metode = (opt.method||'GET').toUpperCase();
+        if(metode==='POST' && opt.body){
+          var j = JSON.parse(opt.body);
+          if(j[0] && j[0].data) j[0].data.vouchers = ambilVoucher();
+          opt.body = JSON.stringify(j);
+          return _fetch(url,opt);
+        }
+        if(metode==='GET'){
+          return _fetch(url,opt).then(function(r){
+            return r.clone().text().then(function(t){
+              try{
+                var j = JSON.parse(t);
+                if(j[0] && j[0].data && Array.isArray(j[0].data.vouchers) && j[0].data.vouchers.length){
+                  simpanVoucher(j[0].data.vouchers);
+                }
+              }catch(e){}
+              return new Response(t,{status:r.status,headers:{'Content-Type':'application/json'}});
+            });
+          });
+        }
+      }
+    }catch(e){}
+    return _fetch(url,opt);
+  };
+
+  pasangMenu(); tampilVoucher();
+  setInterval(function(){ pasangMenu(); tampilVoucher(); },1500);
+})();
+</script>
+
+<script>
+(function(){
+  // 1) Judul Aktivitas & Riwayat -> Pemesanan
+  function judul(){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      if(/Aktivitas & Riwayat|Riwayat Pemesanan/.test(n.nodeValue))
+        n.nodeValue=n.nodeValue.replace(/Aktivitas & Riwayat|Riwayat Pemesanan/,'Pemesanan');
+    }
+  }
+  // 2) Status Berjalan -> Dalam Proses Admin
+  function status(){
+    document.querySelectorAll('div,span,p').forEach(function(el){
+      if(el.children.length===0 && /mencari driver|pencarian driver|menunggu driver/i.test(el.textContent.trim()))
+        el.innerHTML='Dalam Proses Admin<br><small style="font-weight:400">Silahkan Hubungi Admin</small>';
+    });
+  }
+  // 3) Voucher jadi tiket kecil, Rp 0 dibetulkan, tombol dobel disembunyikan
+  function voucher(){
+    var v=[]; try{v=JSON.parse(localStorage.getItem('gonce_vouchers')||'[]');}catch(e){}
+    if(!v.length) return;
+    var x=v[0], kode=x.kode||x.code||'GONCE';
+    var pot='Rp '+Number(x.potongan||x.discount||0).toLocaleString('id-ID');
+    var min='Min. order Rp '+Number(x.minOrder||x.min_order||0).toLocaleString('id-ID');
+    document.querySelectorAll('button,span,div').forEach(function(el){
+      if(el.children.length===0 && /^(Klaim ke Akun Saya|Belum diklaim)$/.test(el.textContent.trim()))
+        el.style.display='none';
+    });
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+    while(n=w.nextNode()){
+      var t=n.nodeValue.trim();
+      if(t==='Rp 0') n.nodeValue=pot;
+      else if(t==='Voucher') n.nodeValue=kode;
+      else if(t==='Min. order -') n.nodeValue=min;
+    }
+    document.querySelectorAll('div').forEach(function(el){
+      if(el.dataset.tiketKecil) return;
+      var teks=(el.textContent||'').replace(/\s+/g,' ').trim();
+      if(!/Potongan Rp/.test(teks) || teks.length>160) return;
+      var anak=el.querySelectorAll('div');
+      for(var i=0;i<anak.length;i++)
+        if(/Potongan Rp/.test(anak[i].textContent) && anak[i].textContent.length<160) return;
+      el.dataset.tiketKecil='1';
+      el.style.cssText='display:flex;background:#fff;border:0;border-radius:16px;margin:12px 16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.12);padding:0;text-align:left';
+      el.innerHTML='<div style="background:linear-gradient(160deg,#00c853,#007a0e);color:#fff;width:86px;flex:none;text-align:center;padding:14px 6px"><div style="font-size:20px">🎟️</div><div style="font-size:10px">POTONGAN</div><div style="font-size:14px;font-weight:900">'+pot+'</div></div>'
+        +'<div style="flex:1;padding:12px;border-left:2px dashed #bbf7d0"><span style="background:#dcfce7;color:#007a0e;font-weight:900;padding:3px 9px;border-radius:999px;font-size:13px">'+kode+'</span>'
+        +'<div style="color:#64748b;font-size:12px;margin-top:7px">'+min+'</div>'
+        +'<button style="margin-top:9px;width:100%;padding:9px;border:0;border-radius:10px;background:#00AA13;color:#fff;font-weight:800;font-size:13px">Klaim Voucher</button></div>';
+      var btn=el.querySelector('button');
+      if(localStorage.getItem('gonce_klaim_'+kode)){btn.textContent='✅ Sudah Diklaim';btn.style.background='#94a3b8';}
+      btn.onclick=function(){localStorage.setItem('gonce_klaim_'+kode,'1');localStorage.setItem('gonce_voucher_aktif',kode);btn.textContent='✅ Sudah Diklaim';btn.style.background='#94a3b8';};
+    });
+  }
+  function jalan(){ judul(); status(); voucher(); }
+  jalan(); setInterval(jalan,800);
+})();
+</script>
 
