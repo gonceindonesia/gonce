@@ -1711,12 +1711,12 @@
                         </div>
                     </div>
 
-                    <!-- Catatan Pesanan -->
+                    <!-- Catatan Pesanan + Order via WhatsApp Admin -->
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3.5 text-xs">
                         <div>
                             <h2 class="font-extrabold text-base text-slate-900">Catatan Pesanan</h2>
                             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
-                                Tuliskan menu dan jumlah pesanan sesuai poster. Pesanan akan disimpan dan diteruskan ke WhatsApp Admin GONCE.
+                                Tuliskan menu dan jumlah pesanan sesuai poster. Pesanan langsung dikirim ke <b>WhatsApp Admin Gonce</b> dengan format order lengkap.
                             </p>
                         </div>
 
@@ -1740,13 +1740,38 @@
                             <textarea id="food-order-address" rows="2" placeholder="Alamat akan diisi dari GPS, boleh dilengkapi patokan rumah" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800 placeholder:text-slate-400 resize-none"></textarea>
                         </div>
 
-                        <div id="food-order-ongkir-box" class="bg-emerald-50/70 border border-emerald-200/60 rounded-xl p-3 text-[11px] font-semibold text-slate-700">
-                            Ongkos kirim akan dihitung setelah lokasi GPS dipilih.
+                        <!-- Lokasi GPS status -->
+                        <button type="button" onclick="useFoodOrderGPS()" id="food-order-gps-bar" class="w-full bg-white border border-slate-200 rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2 hover:bg-emerald-50/40 transition">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span id="food-order-gps-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
+                                <span id="food-order-gps-label" class="text-[12px] font-bold text-slate-600 truncate">Lokasi saya (GPS)</span>
+                            </div>
+                            <i class="fa-solid fa-crosshairs text-slate-400 text-sm"></i>
+                        </button>
+
+                        <!-- Metode Pembayaran -->
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" id="food-pay-goncepay" onclick="setFoodPayment('GoncePay')" class="py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border-2 border-[#00AA13] bg-emerald-50 text-[#00AA13] transition">
+                                <i class="fa-solid fa-wallet"></i> GoncePay
+                            </button>
+                            <button type="button" id="food-pay-tunai" onclick="setFoodPayment('Tunai')" class="py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border border-slate-200 bg-white text-slate-600 transition">
+                                <i class="fa-solid fa-money-bill-wave"></i> Tunai / Cash
+                            </button>
                         </div>
 
-                        <button type="button" onclick="submitFoodOrderToWA()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
-                        </button>
+                        <div class="flex items-end justify-between gap-3 pt-1">
+                            <div>
+                                <p class="text-[10px] font-semibold text-slate-400">Estimasi ongkir</p>
+                                <p id="food-order-price-display" class="text-lg font-black text-slate-900 leading-none mt-0.5">Rp 8.000</p>
+                            </div>
+                            <button type="button" onclick="submitFoodOrderToWA()" class="flex-1 max-w-[58%] bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-sm py-3.5 rounded-2xl shadow-lg shadow-emerald-600/25 transition active:scale-[0.98] flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp"></i> Pesan Sekarang
+                            </button>
+                        </div>
+
+                        <div id="food-order-ongkir-box" class="hidden bg-emerald-50/70 border border-emerald-200/60 rounded-xl p-3 text-[11px] font-semibold text-slate-700">
+                            Ongkos kirim final dikonfirmasi Admin via WhatsApp.
+                        </div>
                     </div>
                 </div>
             </section>
@@ -1833,7 +1858,7 @@
                             </div>
                             <div>
                                 <h2 class="font-extrabold text-sm text-slate-900">Nomor WhatsApp Penerima Order</h2>
-                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Setiap kali pengguna menekan <b>Pesan Sekarang</b> pada Gonride, Goncar, atau Gonsen, detail order otomatis dikirim ke nomor ini lewat WhatsApp.</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-snug">Setiap kali pengguna menekan <b>Pesan Sekarang</b> pada Gonride, Goncar, Gonsen, atau <b>Gonfood</b>, detail order otomatis dikirim ke nomor ini lewat WhatsApp.</p>
                             </div>
                         </div>
 
@@ -1867,7 +1892,7 @@
                     <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3.5 text-[11px] text-emerald-800 leading-relaxed">
                         <p class="font-extrabold mb-1"><i class="fa-solid fa-circle-info"></i> Alur order</p>
                         <ol class="list-decimal pl-4 space-y-0.5">
-                            <li>Pengguna pilih Gonride / Goncar / Gonsen dan isi jemput–tujuan.</li>
+                            <li>Pengguna pilih Gonride / Goncar / Gonsen (isi jemput–tujuan) atau Gonfood (pilih toko + menu).</li>
                             <li>Tekan <b>Pesan Sekarang</b>.</li>
                             <li>Aplikasi membuka WhatsApp ke nomor di atas dengan detail order lengkap.</li>
                         </ol>
@@ -4321,8 +4346,25 @@
 
         function openFoodDetail(name, address, icon, bg, color) {
             currentFoodStore = { name, address, icon, bg, color };
+            try {
+                const list = (typeof mitraStores !== 'undefined' && Array.isArray(mitraStores)) ? mitraStores : [];
+                const full = list.find(s => (s.name || '').toLowerCase() === String(name || '').toLowerCase());
+                if (full) currentFoodStore = Object.assign({}, currentFoodStore, full);
+            } catch (e) {}
             foodPosterIndex = 0;
             foodOrderGpsReady = false;
+            foodOrderPayment = 'GoncePay';
+            try { if (typeof setFoodPayment === 'function') setFoodPayment('GoncePay'); } catch (e) {}
+            try {
+                const gpsDot = document.getElementById('food-order-gps-dot');
+                const gpsLabel = document.getElementById('food-order-gps-label');
+                if (gpsDot) gpsDot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0';
+                if (gpsLabel) gpsLabel.textContent = 'Lokasi saya (GPS)';
+                const nameIn = document.getElementById('food-order-name');
+                const noteIn = document.getElementById('food-order-note');
+                if (nameIn) nameIn.value = '';
+                if (noteIn) noteIn.value = '';
+            } catch (e) {}
 
             const nameEl = document.getElementById('food-detail-name');
             const addrEl = document.getElementById('food-detail-address');
@@ -4447,6 +4489,12 @@
                     ongkirBox.textContent = 'GPS aktif • Estimasi ongkos kirim: Rp 8.000 (final di konfirmasi Admin)';
                     ongkirBox.className = 'bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-[11px] font-extrabold text-[#00AA13]';
                 }
+                const gpsDot = document.getElementById('food-order-gps-dot');
+                const gpsLabel = document.getElementById('food-order-gps-label');
+                if (gpsDot) gpsDot.className = 'w-2.5 h-2.5 rounded-full bg-[#00AA13] shrink-0';
+                if (gpsLabel) gpsLabel.textContent = 'Lokasi saya (GPS) aktif';
+                const priceEl = document.getElementById('food-order-price-display');
+                if (priceEl) priceEl.textContent = 'Rp 8.000';
                 showToast('Titik GPS alamat pengantaran berhasil diambil!', 'success');
             };
             if (!navigator.geolocation) {
@@ -4473,10 +4521,29 @@
             }, { enableHighAccuracy: true, timeout: 12000 });
         }
 
+        // Metode pembayaran Gonfood
+        let foodOrderPayment = 'GoncePay';
+        function setFoodPayment(method) {
+            foodOrderPayment = method === 'Tunai' ? 'Tunai' : 'GoncePay';
+            const btnG = document.getElementById('food-pay-goncepay');
+            const btnT = document.getElementById('food-pay-tunai');
+            if (btnG && btnT) {
+                if (foodOrderPayment === 'GoncePay') {
+                    btnG.className = 'py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border-2 border-[#00AA13] bg-emerald-50 text-[#00AA13] transition';
+                    btnT.className = 'py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border border-slate-200 bg-white text-slate-600 transition';
+                } else {
+                    btnT.className = 'py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border-2 border-[#00AA13] bg-emerald-50 text-[#00AA13] transition';
+                    btnG.className = 'py-2.5 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-1.5 border border-slate-200 bg-white text-slate-600 transition';
+                }
+            }
+        }
+        window.setFoodPayment = setFoodPayment;
+
         function submitFoodOrderToWA() {
             const nama = (document.getElementById('food-order-name')?.value || '').trim();
             const catatan = (document.getElementById('food-order-note')?.value || '').trim();
             const alamat = (document.getElementById('food-order-address')?.value || '').trim();
+            const payment = foodOrderPayment || 'GoncePay';
 
             if (!nama || !catatan || !alamat) {
                 showToast('Lengkapi Nama, Catatan pesanan, dan Alamat dulu!', 'error');
@@ -4487,10 +4554,26 @@
                 return;
             }
 
-            const store = (typeof currentFoodStore !== 'undefined' && currentFoodStore) ? currentFoodStore : { name: 'Toko Gonfood', wa: '' };
+            let store = (typeof currentFoodStore !== 'undefined' && currentFoodStore) ? currentFoodStore : { name: 'Toko Gonfood', wa: '' };
+            try {
+                const list = (typeof mitraStores !== 'undefined' && Array.isArray(mitraStores)) ? mitraStores : [];
+                const full = list.find(s => (s.name || '').toLowerCase() === String(store.name || '').toLowerCase());
+                if (full) store = Object.assign({}, store, full);
+            } catch (e) {}
             const storeName = store.name || 'Toko Gonfood';
             const ongkir = 8000;
             const priceText = (typeof formatRp === 'function') ? formatRp(ongkir) : ('Rp ' + ongkir);
+
+            if (payment === 'GoncePay') {
+                try {
+                    const acc = (typeof walletAccount === 'function') ? walletAccount() : null;
+                    const bal = acc && Number(acc.balance || 0);
+                    if (acc && Number.isFinite(bal) && bal < ongkir) {
+                        showToast('Saldo GoncePay kurang dari estimasi ongkir. Top Up atau pilih Tunai.', 'error');
+                        return;
+                    }
+                } catch (e) {}
+            }
 
             let lat = window.foodOrderLat, lng = window.foodOrderLng;
             if (lat == null || lng == null) {
@@ -4503,7 +4586,6 @@
                 ? ('https://www.google.com/maps?q=' + lat + ',' + lng)
                 : ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(alamat));
 
-            // Alamat toko (pickup)
             let linkToko = '';
             if (store.lat && store.lng) {
                 linkToko = 'https://www.google.com/maps?q=' + store.lat + ',' + store.lng;
@@ -4511,13 +4593,14 @@
                 linkToko = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(store.address || storeName);
             }
 
+            const orderId = 'FOOD-' + Math.floor(1000 + Math.random() * 9000);
             state.activeOrder = {
-                id: 'FOOD-' + Math.floor(1000 + Math.random() * 9000),
+                id: orderId,
                 service: 'Gonfood',
                 pickup: storeName,
                 dest: alamat,
                 price: ongkir,
-                payment: 'Tunai',
+                payment: payment,
                 note: catatan,
                 pemesan: nama,
                 statusText: 'Dikirim ke WhatsApp Admin',
@@ -4526,16 +4609,17 @@
 
             const NL = String.fromCharCode(10);
             const msg = [
-                '*PESANAN GONFOOD*',
+                '*PESANAN GONFOOD GONCE*',
                 '',
                 '*DATA PEMESAN*',
                 'Nama : ' + nama,
                 'Layanan : Gonfood',
-                'Pembayaran : Tunai',
+                'Pembayaran : ' + payment,
+                'ID Order : ' + orderId,
                 '',
                 '*TOKO / MITRA*',
                 storeName,
-                (store.address ? store.address : ''),
+                (store.address || '-'),
                 linkToko,
                 '',
                 '*PESANAN / MENU*',
@@ -4547,27 +4631,30 @@
                 '',
                 '*RINCIAN*',
                 'Estimasi Ongkir : ' + priceText,
-                'ID Order : ' + state.activeOrder.id,
                 '',
                 'Mohon konfirmasi',
                 'Pesanan saya.',
                 'Terima kasih.'
-            ].filter((line, idx, arr) => {
-                // drop empty store.address only (keep intentional blank lines)
-                return true;
-            }).join(NL).replace(/\n\n\n+/g, NL + NL);
+            ].join(NL);
 
             let wa = '';
             try { wa = String(localStorage.getItem('gonce_order_wa') || '').replace(/\D/g, ''); } catch (e) {}
             if (wa.startsWith('0')) wa = '62' + wa.slice(1);
-            // fallback: nomor WA toko mitra jika admin belum set
-            if (!wa && store.wa) {
-                wa = String(store.wa).replace(/\D/g, '');
-                if (wa.startsWith('0')) wa = '62' + wa.slice(1);
-            }
+            if (!wa.startsWith('62') && wa.length >= 9 && wa.length <= 13) wa = '62' + wa;
             if (!wa) {
-                showToast('Nomor WhatsApp Admin belum diatur. Minta Admin isi di menu WhatsApp.', 'error');
+                showToast('Nomor WhatsApp Admin belum diatur. Minta Admin isi di menu Admin → WhatsApp.', 'error');
                 return;
+            }
+
+            if (payment === 'GoncePay') {
+                try {
+                    const acc = (typeof walletAccount === 'function') ? walletAccount() : null;
+                    if (acc && Number(acc.balance || 0) >= ongkir) {
+                        acc.balance = Number(acc.balance) - ongkir;
+                        if (typeof updateWalletUI === 'function') updateWalletUI();
+                        if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+                    }
+                } catch (e) {}
             }
 
             const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(msg);
@@ -4581,6 +4668,7 @@
                 if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
             } catch (e) {}
         }
+
 
         // ==================== TOP UP GONCEPAY (KONFIRMASI ADMIN) ====================
         let selectedTopUpAmount = 25000;
