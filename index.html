@@ -4572,7 +4572,12 @@
                 if (full) store = Object.assign({}, store, full);
             } catch (e) {}
             const storeName = store.name || 'Toko Gonfood';
-            const ongkir = 8000;
+            const _t = (typeof serviceTariffs !== 'undefined' && serviceTariffs.gonride) ? serviceTariffs.gonride : { base: 6000, perKm: 3500 };
+const _km = (store.lat && store.lng && window.foodOrderLat != null && window.foodOrderLng != null && typeof haversineKm === 'function')
+    ? haversineKm(parseFloat(store.lat), parseFloat(store.lng), window.foodOrderLat, window.foodOrderLng)
+    : 0;
+const ongkir = _km > 0 ? Math.round((_t.base + _km * _t.perKm) / 500) * 500 : 8000;
+window.foodOrderKm = _km;
             const priceText = (typeof formatRp === 'function') ? formatRp(ongkir) : ('Rp ' + ongkir);
 
             if (payment === 'GoncePay') {
@@ -9423,6 +9428,11 @@ window.addEventListener('load', () => {
         if (Array.isArray(d.vouchers)) vouchers = d.vouchers;
         if (Array.isArray(d.gonfoodStoresData)) gonfoodStoresData = d.gonfoodStoresData;
         if (d.notifications) notifStore = d.notifications;
+                if (d.branding && (d.branding.logo || d.branding.bannerTop || d.branding.bannerBottom || d.branding.qris)) {
+          branding = Object.assign(branding, d.branding);
+          if (typeof saveBranding === 'function') saveBranding();
+          if (typeof applyBranding === 'function') applyBranding();
+        }
       }
 
       if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
@@ -9443,8 +9453,9 @@ window.addEventListener('load', () => {
     try {
       if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
       const raw = localStorage.getItem('gonce_sync_state_v1') || '';
-      if (!raw || (!paksa && raw === terakhir)) return;
-      terakhir = raw;
+            const rawBrand = localStorage.getItem('gonce_branding_v1') || '';
+      if (!raw || (!paksa && raw + rawBrand === terakhir)) return;
+      terakhir = raw + rawBrand;
       const d = JSON.parse(raw);
 
       await Promise.all([
@@ -9469,7 +9480,8 @@ window.addEventListener('load', () => {
             serviceTariffs: d.serviceTariffs,
             vouchers: d.vouchers,
             gonfoodStoresData: d.gonfoodStoresData,
-            notifications: d.notifications
+            notifications: d.notifications,
+                        branding: JSON.parse(localStorage.getItem('gonce_branding_v1') || '{}')
           },
           updated_at: new Date().toISOString()
         }])
