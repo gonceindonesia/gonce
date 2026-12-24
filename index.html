@@ -81,6 +81,38 @@
             scroll-snap-align: center;
         }
     </style>
+
+<style id="gonce-profile-fix">
+  #page-profile { display: flex; flex-direction: column; }
+  #page-profile.hidden { display: none !important; }
+  #page-profile .bg-white.rounded-2xl.p-5 {
+    border-radius: 1rem !important;
+    aspect-ratio: auto !important;
+    overflow: visible !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+  #profile-avatar {
+    width: 4rem !important;
+    height: 4rem !important;
+    min-width: 4rem !important;
+    max-width: 4rem !important;
+    border-radius: 9999px !important;
+    aspect-ratio: 1 / 1 !important;
+    object-fit: cover !important;
+    flex-shrink: 0 !important;
+  }
+  #profile-avatar + div,
+  #page-profile .min-w-0.flex-1 {
+    aspect-ratio: auto !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    width: auto !important;
+    height: auto !important;
+  }
+</style>
+
 </head>
 <body class="bg-slate-200 min-h-screen flex items-center justify-center sm:p-4 font-sans text-slate-800">
 
@@ -511,6 +543,7 @@
                         </div>
                         <i class="fa-solid fa-chevron-right text-slate-300 text-xs"></i>
                     </button>
+                    <div id="profile-voucher-list" class="px-4 pb-3 space-y-2 bg-white"></div>
                     <button type="button" onclick="showToast('Pusat bantuan siap 24/7', 'info')" class="w-full p-4 flex items-center justify-between hover:bg-slate-50 transition active:bg-slate-100">
                         <div class="flex items-center gap-3">
                             <span class="w-8 h-8 rounded-lg bg-sky-50 flex items-center justify-center shrink-0">
@@ -668,6 +701,12 @@
                                     <i class="fa-brands fa-whatsapp text-lg"></i>
                                 </div>
                                 <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">WhatsApp</span>
+                            </button>
+                            <button type="button" onclick="switchPage('admin-voucher')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
+                                <div class="w-12 h-12 rounded-2xl bg-orange-50 border-2 border-orange-300/80 flex items-center justify-center text-orange-500 group-hover:scale-105 group-hover:bg-orange-500 group-hover:text-white transition shadow-sm">
+                                    <i class="fa-solid fa-ticket text-lg"></i>
+                                </div>
+                                <span class="text-[10px] font-extrabold text-slate-800 text-center leading-tight">Voucher</span>
                             </button>
                         </div>
                     </div>
@@ -1900,7 +1939,62 @@
                 </div>
             </section>
             <!-- keep hidden alias so old links don't break -->
-            <section id="page-admin-voucher" class="page-section hidden"></section>
+            <section id="page-admin-voucher" class="page-section hidden bg-slate-50 pb-10 space-y-4">
+                <div class="home-hero-bg px-4 pt-5 pb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 pl-11">
+                            <div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-ticket text-orange-500 text-base"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-white font-black text-lg tracking-tight leading-none">Kelola Voucher</h1>
+                                <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Gonride · Gonfood · Goncar + Kuota</p>
+                            </div>
+                        </div>
+                        <button onclick="switchPage('admin')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">Kembali</button>
+                    </div>
+                </div>
+                <div class="px-4 space-y-4">
+                    <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-100 flex gap-1.5">
+                        <button type="button" id="voucher-tab-gonride" onclick="switchAdminVoucherTab('gonride')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-[#00AA13] text-white shadow-sm transition flex items-center justify-center gap-1"><i class="fa-solid fa-motorcycle"></i> Gonride</button>
+                        <button type="button" id="voucher-tab-gonfood" onclick="switchAdminVoucherTab('gonfood')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1"><i class="fa-solid fa-utensils"></i> Gonfood</button>
+                        <button type="button" id="voucher-tab-goncar" onclick="switchAdminVoucherTab('goncar')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1"><i class="fa-solid fa-car-side"></i> Goncar</button>
+                    </div>
+                    <form id="admin-voucher-form" onsubmit="addAdminVoucher(event)" class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3 text-xs">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-extrabold text-sm text-slate-900">Buat Voucher Baru</h2>
+                            <span id="admin-voucher-type-badge" class="bg-emerald-50 text-[#00AA13] text-[10px] font-black px-2.5 py-0.5 rounded-full">Gonride</span>
+                        </div>
+                        <input type="hidden" id="admin-voucher-service" value="gonride">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="space-y-1"><label class="font-bold text-slate-700">Kode Voucher</label><input id="admin-voucher-code" type="text" required placeholder="cth: RIDE5K" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-bold uppercase tracking-wide text-slate-800"></div>
+                            <div class="space-y-1"><label class="font-bold text-slate-700">Potongan (Rp)</label><input id="admin-voucher-discount" type="number" required min="500" step="500" placeholder="5000" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-bold text-slate-800"></div>
+                        </div>
+                        <div class="space-y-1"><label class="font-bold text-slate-700">Judul</label><input id="admin-voucher-title" type="text" required placeholder="Diskon Ongkir Rp5.000" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800"></div>
+                        <div class="space-y-1"><label class="font-bold text-slate-700">Deskripsi</label><input id="admin-voucher-desc" type="text" placeholder="Berlaku min. order Rp10.000" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800"></div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="space-y-1"><label class="font-bold text-slate-700">Kuota Voucher</label><input id="admin-voucher-quota" type="number" required min="1" value="50" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-bold text-slate-800"></div>
+                            <div class="space-y-1"><label class="font-bold text-slate-700">Min. Order (Rp)</label><input id="admin-voucher-min" type="number" min="0" value="0" step="500" class="w-full border border-slate-200 rounded-xl px-3 py-2.5 outline-none focus:border-[#00AA13] font-bold text-slate-800"></div>
+                        </div>
+                        <button type="submit" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-xl shadow-md transition active:scale-95"><i class="fa-solid fa-plus mr-1"></i> Simpan Voucher</button>
+                    </form>
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-extrabold text-sm text-slate-900">Daftar Voucher</h2>
+                            <span id="admin-voucher-count" class="bg-orange-50 text-orange-600 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Voucher</span>
+                        </div>
+                        <div id="admin-voucher-list" class="space-y-2.5"></div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-[11px] text-amber-900 leading-relaxed">
+                        <p class="font-extrabold mb-1"><i class="fa-solid fa-circle-info"></i> Alur kerja voucher</p>
+                        <ol class="list-decimal pl-4 space-y-0.5">
+                            <li>Admin pilih tab <b>Gonride / Gonfood / Goncar</b> lalu buat voucher (bisa lebih dari 1).</li>
+                            <li>Voucher tampil di <b>Promo</b> dengan warna berbeda per layanan.</li>
+                            <li>Pengguna klaim → kuota berkurang → masuk <b>Voucher Saya</b> di Profil.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
 
             <!-- ==================== PAGE 18: KELOLA SALDO & TOPUP (ADMIN) ==================== -->
             <section id="page-admin-saldo" class="page-section hidden bg-slate-50 pb-10 space-y-4">
@@ -2890,10 +2984,11 @@
         ];
 
         let vouchers = [
-            { code: 'KITAHEMAT', title: 'Diskon Gonride Rp5.000', desc: 'Berlaku untuk perjalanan motor min. Rp10.000', discount: 5000, claimed: true },
-            { code: 'KITAAMAN', title: 'Potongan Goncar Rp15.000', desc: 'Naik mobil lebih hemat ke mana saja', discount: 15000, claimed: true },
-            { code: 'KIRIMHOKI', title: 'Gratis Ongkir Gonsen Rp8.000', desc: 'Kirim paket instan tanpa ribet', discount: 8000, claimed: false }
+            { code: 'RIDE5K', title: 'Diskon Gonride Rp5.000', desc: 'Berlaku perjalanan motor min. Rp10.000', discount: 5000, service: 'gonride', quota: 100, sisa: 100, minOrder: 10000, claimed: false },
+            { code: 'FOOD10K', title: 'Ongkir Gonfood Rp10.000', desc: 'Potongan ongkir pesanan makanan', discount: 10000, service: 'gonfood', quota: 50, sisa: 50, minOrder: 0, claimed: false },
+            { code: 'CAR15K', title: 'Potongan Goncar Rp15.000', desc: 'Naik mobil lebih hemat', discount: 15000, service: 'goncar', quota: 30, sisa: 30, minOrder: 20000, claimed: false }
         ];
+        let adminVoucherTab = 'gonride';
 
         let orderHistory = [
             { id: 'ORD-8821', service: 'Ojek Motor', pickup: 'Stasiun Gubeng', dest: 'Tunjungan Plaza', price: 14000, date: 'Hari ini, 09:15', rating: 5 },
@@ -8209,21 +8304,32 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
 </script>
 
 <script>
-// Logo Gonce kiri atas jadi bulat
+// Logo Gonce kiri atas jadi bulat (JANGAN sentuh avatar Profil)
 (function(){
   function bulatkan(){
-    const img=document.querySelector('header img, .header img, body img');
-    if(!img) return;
-    [img,img.parentElement].forEach(el=>{
-      el.style.borderRadius='50%';
-      el.style.overflow='hidden';
-      el.style.aspectRatio='1/1';
+    // Hanya logo di header/hero beranda — bukan profile-avatar / body img sembarangan
+    const candidates = document.querySelectorAll('#page-home .home-hero-bg img, #page-home header img, .home-hero-bg > div img');
+    let img = null;
+    candidates.forEach(function(el){
+      if (img) return;
+      if (el.id === 'profile-avatar') return;
+      if (el.closest('#page-profile')) return;
+      img = el;
     });
-    img.style.objectFit='cover';
-    img.style.display='block';
+    if (!img) return;
+    // hanya elemen img logo, jangan parent kartu
+    img.style.borderRadius = '50%';
+    img.style.overflow = 'hidden';
+    img.style.objectFit = 'cover';
+    img.style.display = 'block';
+    if (img.parentElement && img.parentElement.classList.contains('w-10')) {
+      img.parentElement.style.borderRadius = '50%';
+      img.parentElement.style.overflow = 'hidden';
+    }
   }
   bulatkan();
-  setTimeout(bulatkan,500);
+  setTimeout(bulatkan, 500);
+  setTimeout(bulatkan, 1500);
 })();
 </script>
 <script>
@@ -9286,18 +9392,17 @@ window.addEventListener('load', () => {
     const _sp = switchPage;
     window.switchPage = function(pageId, isBack){
       _sp(pageId, isBack);
-      if (pageId === 'admin-whatsapp' || pageId === 'admin-voucher') {
-        if (pageId === 'admin-voucher') {
-          // redirect old voucher route to whatsapp page
-          setTimeout(function(){
-            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
-            const t = document.getElementById('page-admin-whatsapp');
-            if (t) t.classList.remove('hidden');
-            refreshAdminWaStatus();
-          }, 0);
-        } else {
-          setTimeout(refreshAdminWaStatus, 50);
-        }
+      if (pageId === 'admin-whatsapp') {
+        setTimeout(refreshAdminWaStatus, 50);
+      }
+      if (pageId === 'admin-voucher') {
+        setTimeout(function(){
+          if (typeof switchAdminVoucherTab === 'function') switchAdminVoucherTab(window.adminVoucherTab || 'gonride');
+          else if (typeof renderAdminVouchers === 'function') renderAdminVouchers();
+        }, 50);
+      }
+      if (pageId === 'profile') {
+        setTimeout(function(){ if (typeof resetProfileLayout === 'function') resetProfileLayout(); }, 0);
       }
     };
   }
@@ -9509,6 +9614,362 @@ window.addEventListener('load', () => {
   });
 })();
 </script>
+
+<script>
+// === FIX LAYOUT PROFIL (cegah kartu jadi lingkaran besar) ===
+(function(){
+  function resetProfileLayout(){
+    try {
+      const page = document.getElementById('page-profile');
+      if (!page) return;
+      // Reset kartu identitas
+      page.querySelectorAll('.bg-white.rounded-2xl').forEach(function(card){
+        card.style.borderRadius = '';
+        card.style.aspectRatio = '';
+        card.style.overflow = '';
+        card.style.width = '';
+        card.style.height = '';
+        card.style.maxWidth = '';
+      });
+      const avatar = document.getElementById('profile-avatar');
+      if (avatar) {
+        avatar.style.width = '';
+        avatar.style.height = '';
+        avatar.style.minWidth = '';
+        avatar.style.maxWidth = '';
+        avatar.style.borderRadius = '';
+        avatar.style.aspectRatio = '';
+        avatar.className = 'w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 object-cover shrink-0';
+        const parent = avatar.parentElement;
+        if (parent) {
+          parent.style.borderRadius = '';
+          parent.style.aspectRatio = '';
+          parent.style.overflow = '';
+          parent.style.width = '';
+          parent.style.height = '';
+          // pastikan flex horizontal normal
+          if (!parent.classList.contains('flex')) parent.classList.add('flex', 'items-center', 'gap-4');
+        }
+      }
+      if (typeof renderProfileVouchers === 'function') renderProfileVouchers();
+      if (typeof updateProfileAuthBtn === 'function') updateProfileAuthBtn();
+    } catch(e){}
+  }
+  window.resetProfileLayout = resetProfileLayout;
+
+  if (typeof switchPage === 'function') {
+    const _sp = switchPage;
+    window.switchPage = function(pageId, isBack){
+      const r = _sp.apply(this, arguments);
+      if (pageId === 'profile') {
+        setTimeout(resetProfileLayout, 0);
+        setTimeout(resetProfileLayout, 80);
+        setTimeout(resetProfileLayout, 300);
+      }
+      return r;
+    };
+  }
+  // jika sudah di profil saat load
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      const p = document.getElementById('page-profile');
+      if (p && !p.classList.contains('hidden')) resetProfileLayout();
+    }, 400);
+  });
+})();
+</script>
+
+
+<script>
+/* ===== GONCE VOUCHER + PROFILE FIX (final override) ===== */
+(function(){
+  window.adminVoucherTab = window.adminVoucherTab || 'gonride';
+
+  window.voucherTheme = function(service){
+    const s = String(service||'gonride').toLowerCase();
+    if (s==='gonfood'||s==='food') return {bg:'from-red-500 to-orange-500',soft:'bg-red-50 border-red-200',text:'text-red-600',badge:'bg-red-100 text-red-700',label:'Gonfood',icon:'fa-utensils'};
+    if (s==='goncar'||s==='mobil'||s==='car') return {bg:'from-teal-600 to-cyan-500',soft:'bg-teal-50 border-teal-200',text:'text-teal-700',badge:'bg-teal-100 text-teal-700',label:'Goncar',icon:'fa-car-side'};
+    return {bg:'from-[#00AA13] to-emerald-500',soft:'bg-emerald-50 border-emerald-200',text:'text-[#00AA13]',badge:'bg-emerald-100 text-emerald-800',label:'Gonride',icon:'fa-motorcycle'};
+  };
+
+  window.normalizeVoucher = function(v){
+    if(!v) return v;
+    v.service = String(v.service||v.type||'gonride').toLowerCase();
+    if(/motor|ojek|ride/.test(v.service)) v.service='gonride';
+    if(/mobil|car/.test(v.service)) v.service='goncar';
+    if(/food|makan/.test(v.service)) v.service='gonfood';
+    v.quota = Number(v.quota!=null?v.quota:(v.kuota!=null?v.kuota:50));
+    v.sisa = Number(v.sisa!=null?v.sisa:v.quota);
+    v.minOrder = Number(v.minOrder!=null?v.minOrder:(v.min_order!=null?v.min_order:0));
+    v.discount = Number(v.discount!=null?v.discount:(v.potongan!=null?v.potongan:0));
+    v.code = String(v.code||v.kode||'').toUpperCase();
+    v.title = v.title||v.judul||'Promo Gonce';
+    v.desc = v.desc||v.deskripsi||'';
+    return v;
+  };
+
+  window.ensureVouchersNormalized = function(){
+    if (typeof vouchers === 'undefined' || !Array.isArray(vouchers)) {
+      try { window.vouchers = []; } catch(e){}
+      return;
+    }
+    vouchers.forEach(normalizeVoucher);
+  };
+
+  window.getMyClaimedCodes = function(){
+    try{
+      let local=[];
+      try{ local=JSON.parse(localStorage.getItem('gonce_my_claimed_vouchers')||'[]'); }catch(e){ local=[]; }
+      if(!Array.isArray(local)) local=[];
+      let phone='';
+      try{ const u=JSON.parse(localStorage.getItem('gonce_current_user')||'null'); if(u&&u.phone) phone=String(u.phone).replace(/\D/g,'').replace(/^62/,'0'); }catch(e){}
+      if(phone){
+        const map=JSON.parse(localStorage.getItem('gonce_user_vouchers')||'{}');
+        const arr=Array.isArray(map[phone])?map[phone]:[];
+        return Array.from(new Set([].concat(local,arr).map(c=>String(c).toUpperCase())));
+      }
+      return local.map(c=>String(c).toUpperCase());
+    }catch(e){ return []; }
+  };
+
+  window.saveMyClaimedCode = function(code){
+    code=String(code).toUpperCase();
+    try{
+      let phone='';
+      try{ const u=JSON.parse(localStorage.getItem('gonce_current_user')||'null'); if(u&&u.phone) phone=String(u.phone).replace(/\D/g,'').replace(/^62/,'0'); }catch(e){}
+      if(phone){
+        const map=JSON.parse(localStorage.getItem('gonce_user_vouchers')||'{}');
+        if(!Array.isArray(map[phone])) map[phone]=[];
+        if(!map[phone].includes(code)) map[phone].push(code);
+        localStorage.setItem('gonce_user_vouchers', JSON.stringify(map));
+      }
+      const local=JSON.parse(localStorage.getItem('gonce_my_claimed_vouchers')||'[]');
+      if(!local.includes(code)) local.push(code);
+      localStorage.setItem('gonce_my_claimed_vouchers', JSON.stringify(local));
+    }catch(e){}
+  };
+
+  window.renderProfileVouchers = function(){
+    const box=document.getElementById('profile-voucher-list');
+    if(!box) return;
+    ensureVouchersNormalized();
+    const mine=getMyClaimedCodes();
+    const owned=(vouchers||[]).filter(v=>mine.includes(v.code)||v.claimedByMe);
+    if(!owned.length){
+      box.innerHTML='<p class="text-[11px] text-slate-400 text-center py-1">Belum ada voucher diklaim. Buka menu Promo.</p>';
+      return;
+    }
+    box.innerHTML=owned.map(v=>{
+      const th=voucherTheme(v.service);
+      return '<div class="flex items-center gap-2.5 p-2.5 rounded-xl border '+th.soft+'">'
+        +'<div class="w-9 h-9 rounded-lg bg-gradient-to-br '+th.bg+' text-white flex items-center justify-center shrink-0"><i class="fa-solid '+th.icon+' text-sm"></i></div>'
+        +'<div class="min-w-0 flex-1"><p class="text-xs font-extrabold text-slate-800 truncate">'+v.code+' · '+v.title+'</p>'
+        +'<p class="text-[10px] '+th.text+' font-bold">Potongan '+(typeof formatRp==='function'?formatRp(v.discount):('Rp '+v.discount))+' · '+th.label+'</p></div></div>';
+    }).join('');
+  };
+
+  window.renderPromos = function(){
+    ensureVouchersNormalized();
+    const list=document.getElementById('promo-list');
+    if(!list) return;
+    list.innerHTML='';
+    const mine=getMyClaimedCodes();
+    if(!vouchers||!vouchers.length){
+      list.innerHTML='<div class="bg-white rounded-2xl p-6 text-center border border-slate-100 text-xs text-slate-400">Belum ada voucher. Admin dapat menambah di menu Voucher.</div>';
+      return;
+    }
+    vouchers.forEach((v,idx)=>{
+      const th=voucherTheme(v.service);
+      const owned=mine.includes(v.code)||!!v.claimedByMe;
+      const habis=Number(v.sisa)<=0;
+      list.innerHTML+='<div class="rounded-2xl overflow-hidden shadow-sm border '+th.soft+' flex">'
+        +'<div class="w-[78px] shrink-0 bg-gradient-to-b '+th.bg+' text-white flex flex-col items-center justify-center p-2.5 text-center">'
+        +'<i class="fa-solid '+th.icon+' text-lg mb-1"></i><p class="text-[9px] font-bold opacity-90">POTONGAN</p>'
+        +'<p class="text-[13px] font-black leading-tight">'+(typeof formatRp==='function'?formatRp(v.discount):('Rp '+v.discount))+'</p></div>'
+        +'<div class="flex-1 p-3.5 bg-white border-l border-dashed border-slate-200">'
+        +'<div class="flex items-start justify-between gap-2"><span class="text-[10px] font-black px-2 py-0.5 rounded-full '+th.badge+'">'+v.code+'</span>'
+        +'<span class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">'+th.label+'</span></div>'
+        +'<p class="text-sm font-extrabold text-slate-900 mt-1.5 leading-tight">'+v.title+'</p>'
+        +'<p class="text-[11px] text-slate-500 mt-0.5">'+(v.desc||'')+'</p>'
+        +'<p class="text-[10px] text-slate-400 mt-1">Sisa kuota: <b class="'+th.text+'">'+v.sisa+'/'+v.quota+'</b></p>'
+        +'<button type="button" onclick="claimVoucher('+idx+')" '+(owned||habis?'disabled':'')+' class="mt-2 w-full py-2 rounded-xl text-xs font-extrabold transition '+(owned||habis?'bg-slate-100 text-slate-400':'bg-[#00AA13] hover:bg-[#00880F] text-white shadow-sm')+'">'
+        +(habis?'Kuota Habis':owned?'✅ Sudah di Akun Anda':'Klaim Voucher')+'</button></div></div>';
+    });
+    renderProfileVouchers();
+  };
+
+  window.claimVoucher = function(idx){
+    ensureVouchersNormalized();
+    const v=vouchers[idx];
+    if(!v) return;
+    if(Number(v.sisa)<=0){ showToast('Kuota voucher sudah habis','error'); return; }
+    const mine=getMyClaimedCodes();
+    if(mine.includes(v.code)){ showToast('Voucher sudah ada di akun Anda','info'); return; }
+    v.sisa=Math.max(0,Number(v.sisa)-1);
+    v.claimedByMe=true;
+    saveMyClaimedCode(v.code);
+    try{ if(typeof saveSharedStateToLocal==='function') saveSharedStateToLocal(); }catch(e){}
+    renderPromos();
+    if(typeof renderAdminVouchers==='function') renderAdminVouchers();
+    showToast('Voucher '+v.code+' diklaim! Sisa kuota: '+v.sisa,'success');
+  };
+
+  window.switchAdminVoucherTab = function(service){
+    adminVoucherTab=service||'gonride';
+    window.adminVoucherTab=adminVoucherTab;
+    ['gonride','gonfood','goncar'].forEach(s=>{
+      const btn=document.getElementById('voucher-tab-'+s);
+      if(!btn) return;
+      const active=s===adminVoucherTab;
+      if(s==='gonride') btn.className=active?'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-[#00AA13] text-white shadow-sm transition flex items-center justify-center gap-1':'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1';
+      else if(s==='gonfood') btn.className=active?'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-red-500 text-white shadow-sm transition flex items-center justify-center gap-1':'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1';
+      else btn.className=active?'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-teal-600 text-white shadow-sm transition flex items-center justify-center gap-1':'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition flex items-center justify-center gap-1';
+    });
+    const badge=document.getElementById('admin-voucher-type-badge');
+    const svcInput=document.getElementById('admin-voucher-service');
+    if(svcInput) svcInput.value=adminVoucherTab;
+    if(badge){ const th=voucherTheme(adminVoucherTab); badge.textContent=th.label; badge.className='text-[10px] font-black px-2.5 py-0.5 rounded-full '+th.badge; }
+    renderAdminVouchers();
+  };
+
+  window.renderAdminVouchers = function(){
+    ensureVouchersNormalized();
+    const list=document.getElementById('admin-voucher-list');
+    const countEl=document.getElementById('admin-voucher-count');
+    if(!list) return;
+    const tab=adminVoucherTab||'gonride';
+    const filtered=(vouchers||[]).filter(v=>String(v.service||'gonride').toLowerCase()===tab);
+    if(countEl) countEl.textContent=filtered.length+' Voucher';
+    if(!filtered.length){ list.innerHTML='<p class="text-xs text-slate-400 text-center py-4">Belum ada voucher '+voucherTheme(tab).label+'. Buat di form atas.</p>'; return; }
+    list.innerHTML='';
+    filtered.forEach(v=>{
+      const i=vouchers.indexOf(v);
+      const th=voucherTheme(v.service);
+      const habis=Number(v.sisa)<=0;
+      list.innerHTML+='<div class="rounded-2xl border '+th.soft+' p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0">'
+        +'<div class="flex items-center gap-1.5 flex-wrap"><span class="text-[10px] font-black px-2 py-0.5 rounded-full '+th.badge+'">'+v.code+'</span>'
+        +'<span class="text-[9px] font-bold text-slate-500">'+th.label+'</span>'
+        +(habis?'<span class="text-[9px] font-black bg-red-100 text-red-600 px-2 py-0.5 rounded-full">HABIS</span>':'')
+        +'</div><p class="text-xs font-extrabold text-slate-900 mt-1">'+v.title+'</p>'
+        +'<p class="text-[11px] text-slate-500">'+(v.desc||'')+'</p>'
+        +'<p class="text-[11px] font-bold '+th.text+' mt-0.5">Potongan '+(typeof formatRp==='function'?formatRp(v.discount):v.discount)+'</p>'
+        +'<p class="text-[10px] text-slate-500 mt-0.5">Kuota: <b>'+v.sisa+'</b> sisa dari '+v.quota+'</p></div>'
+        +'<button type="button" onclick="deleteAdminVoucher('+i+')" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-red-500 hover:bg-red-50 flex items-center justify-center shrink-0"><i class="fa-solid fa-trash text-xs"></i></button></div>'
+        +'<div class="flex gap-1.5"><button type="button" onclick="adjustVoucherQuota('+i+',10)" class="flex-1 py-1.5 rounded-lg text-[10px] font-bold bg-white border border-slate-200 text-slate-700">+10 Kuota</button>'
+        +'<button type="button" onclick="adjustVoucherQuota('+i+',-5)" class="flex-1 py-1.5 rounded-lg text-[10px] font-bold bg-white border border-slate-200 text-slate-700">-5 Kuota</button></div></div>';
+    });
+  };
+
+  window.addAdminVoucher = function(e){
+    if(e&&e.preventDefault) e.preventDefault();
+    ensureVouchersNormalized();
+    const code=(document.getElementById('admin-voucher-code')?.value||'').trim().toUpperCase();
+    const discount=parseInt(document.getElementById('admin-voucher-discount')?.value,10)||0;
+    const title=(document.getElementById('admin-voucher-title')?.value||'').trim();
+    const desc=(document.getElementById('admin-voucher-desc')?.value||'').trim();
+    const quota=parseInt(document.getElementById('admin-voucher-quota')?.value,10)||0;
+    const minOrder=parseInt(document.getElementById('admin-voucher-min')?.value,10)||0;
+    const service=(document.getElementById('admin-voucher-service')?.value||adminVoucherTab||'gonride').toLowerCase();
+    if(!code||discount<=0||!title||quota<1){ showToast('Lengkapi kode, judul, potongan, dan kuota!','error'); return; }
+    if((vouchers||[]).some(v=>String(v.code).toUpperCase()===code)){ showToast('Kode voucher sudah dipakai','error'); return; }
+    vouchers.unshift({code,title,desc,discount,service,quota,sisa:quota,minOrder,claimed:false,claimedByMe:false});
+    const form=document.getElementById('admin-voucher-form'); if(form) form.reset();
+    const svc=document.getElementById('admin-voucher-service'); if(svc) svc.value=adminVoucherTab||service;
+    const q=document.getElementById('admin-voucher-quota'); if(q) q.value=50;
+    try{ if(typeof saveSharedStateToLocal==='function') saveSharedStateToLocal(); }catch(e){}
+    renderAdminVouchers(); renderPromos();
+    showToast('Voucher '+code+' ('+voucherTheme(service).label+') dibuat · kuota '+quota,'success');
+  };
+
+  window.adjustVoucherQuota = function(idx,delta){
+    const v=vouchers[idx]; if(!v) return;
+    v.quota=Math.max(0,Number(v.quota)+delta);
+    v.sisa=Math.max(0,Math.min(Number(v.sisa)+delta,v.quota));
+    try{ if(typeof saveSharedStateToLocal==='function') saveSharedStateToLocal(); }catch(e){}
+    renderAdminVouchers(); renderPromos();
+    showToast('Kuota '+v.code+' diperbarui: sisa '+v.sisa+'/'+v.quota,'info');
+  };
+
+  window.deleteAdminVoucher = function(idx){
+    const removed=vouchers.splice(idx,1)[0];
+    if(state&&state.appliedVoucher&&removed&&state.appliedVoucher.code===removed.code) state.appliedVoucher=null;
+    try{ if(typeof saveSharedStateToLocal==='function') saveSharedStateToLocal(); }catch(e){}
+    renderAdminVouchers(); renderPromos();
+    showToast(removed?('Voucher '+removed.code+' dihapus'):'Voucher dihapus','info');
+  };
+
+  window.resetProfileLayout = function(){
+    try{
+      const page=document.getElementById('page-profile');
+      if(!page) return;
+      page.querySelectorAll('.bg-white.rounded-2xl').forEach(function(card){
+        card.style.borderRadius='';
+        card.style.aspectRatio='';
+        card.style.overflow='';
+        card.style.width='';
+        card.style.height='';
+        card.style.maxWidth='';
+        card.style.minHeight='';
+      });
+      const avatar=document.getElementById('profile-avatar');
+      if(avatar){
+        avatar.removeAttribute('style');
+        avatar.className='w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 object-cover shrink-0';
+        const parent=avatar.parentElement;
+        if(parent){
+          parent.style.borderRadius='';
+          parent.style.aspectRatio='';
+          parent.style.overflow='';
+          parent.style.width='';
+          parent.style.height='';
+          parent.style.display='';
+        }
+      }
+      renderProfileVouchers();
+      if(typeof updateProfileAuthBtn==='function') updateProfileAuthBtn();
+    }catch(e){}
+  };
+
+  // Hook switchPage
+  if(typeof switchPage==='function'){
+    const _sp=switchPage;
+    window.switchPage=function(pageId,isBack){
+      const r=_sp.apply(this,arguments);
+      if(pageId==='profile'){
+        setTimeout(resetProfileLayout,0);
+        setTimeout(resetProfileLayout,50);
+        setTimeout(resetProfileLayout,200);
+      }
+      if(pageId==='admin-voucher') setTimeout(function(){ switchAdminVoucherTab(adminVoucherTab||'gonride'); },40);
+      if(pageId==='promo'||pageId==='home') setTimeout(function(){ try{renderPromos();}catch(e){} },40);
+      return r;
+    };
+  }
+
+  window.addEventListener('load',function(){
+    setTimeout(function(){
+      try{
+        // migrate default vouchers if still old codes
+        if(typeof vouchers!=='undefined' && Array.isArray(vouchers)){
+          const hasOld=vouchers.some(v=>/KITAHEMAT|KITAAMAN|KIRIMHOKI/.test(String(v.code||'')));
+          if(hasOld && !vouchers.some(v=>v.code==='RIDE5K')){
+            vouchers.length=0;
+            vouchers.push(
+              {code:'RIDE5K',title:'Diskon Gonride Rp5.000',desc:'Berlaku perjalanan motor min. Rp10.000',discount:5000,service:'gonride',quota:100,sisa:100,minOrder:10000,claimed:false},
+              {code:'FOOD10K',title:'Ongkir Gonfood Rp10.000',desc:'Potongan ongkir pesanan makanan',discount:10000,service:'gonfood',quota:50,sisa:50,minOrder:0,claimed:false},
+              {code:'CAR15K',title:'Potongan Goncar Rp15.000',desc:'Naik mobil lebih hemat',discount:15000,service:'goncar',quota:30,sisa:30,minOrder:20000,claimed:false}
+            );
+          }
+          ensureVouchersNormalized();
+        }
+        renderPromos();
+        resetProfileLayout();
+      }catch(e){}
+    },800);
+  });
+})();
+</script>
+
 </html>
 <style>
   html, body { margin: 0 !important; padding-top: 0 !important; }
@@ -10062,83 +10523,6 @@ setInterval(function(){
     });
   }
   ubah(); setInterval(ubah,800);
-})();
-</script>
-<script>
-(function(){
-  function lebarkan(){
-    document.querySelectorAll('button').forEach(function(btn){
-      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
-      var kartu=btn.parentElement;
-      while(kartu && !/POTONGAN/.test(kartu.textContent)) kartu=kartu.parentElement;
-      if(!kartu) return;
-      kartu.style.width='100%';
-      kartu.style.margin='0';
-      kartu.style.boxSizing='border-box';
-      var luar=kartu.parentElement;
-      if(luar && !/Promo & Voucher/.test(luar.textContent)){
-        luar.style.background='transparent';
-        luar.style.boxShadow='none';
-        luar.style.padding='0 16px';
-        luar.style.border='0';
-      }
-    });
-  }
-  lebarkan();
-  setInterval(lebarkan,700);
-})();
-</script>
-<script>
-(function(){
-  function kasihJarak(){
-    document.querySelectorAll('button').forEach(function(btn){
-      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
-      var kartu=btn.parentElement;
-      while(kartu && !/POTONGAN/.test(kartu.textContent)) kartu=kartu.parentElement;
-      if(kartu) kartu.style.margin='0 0 14px 0';
-    });
-  }
-  kasihJarak();
-  setInterval(kasihJarak,700);
-})();
-</script>
-<script>
-(function(){
-  function kartuDari(btn){
-    var k=btn.parentElement;
-    while(k && !/POTONGAN/.test(k.textContent)) k=k.parentElement;
-    return k;
-  }
-  function rapikan(){
-    var terlihat={};
-    document.querySelectorAll('button').forEach(function(btn){
-      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
-      var k=kartuDari(btn); if(!k) return;
-      var kode=(k.textContent.match(/[A-Z][A-Z0-9]{3,}/)||[])[0];
-      if(!kode) return;
-      if(terlihat[kode]){
-        var lama=terlihat[kode];
-        var kBagus=/s\/d/.test(k.textContent), lamaBagus=/s\/d/.test(lama.textContent);
-        if(kBagus && !lamaBagus){ lama.style.display='none'; terlihat[kode]=k; }
-        else k.style.display='none';
-      } else terlihat[kode]=k;
-    });
-  }
-  document.addEventListener('click',function(ev){
-    var btn=ev.target.closest?ev.target.closest('button'):null;
-    if(!btn||!/^Klaim Voucher$/.test(btn.textContent.trim())) return;
-    if(btn.dataset.proses) { ev.preventDefault(); ev.stopPropagation(); return; }
-    btn.dataset.proses='1';
-    btn.disabled=true;
-    setTimeout(function(){
-      if(/Klaim Voucher/.test(btn.textContent)){
-        btn.textContent='✅ Sudah Diklaim';
-        btn.style.background='#94a3b8';
-      }
-    },600);
-  },true);
-  rapikan();
-  setInterval(rapikan,1000);
 })();
 </script>
 
