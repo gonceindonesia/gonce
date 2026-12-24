@@ -9602,4 +9602,69 @@ setInterval(function(){
   }catch(e){}
 },1000);
 </script>
+<script>
+(function(){
+  var SB_BARU='https://evtbmyaxlsznprllddtd.supabase.co';
+  var KUNCI='sb_publishable_ueekdKTaxoSaF2u3_Mw78g_CmP6JUOF';
+  var _fetch=window.fetch;
+  var kirimanTerakhir='', tarikanTerakhir=0, hasilTarikan='';
+  window.fetch=function(url,opt){
+    try{
+      var u=String(url);
+      if(u.indexOf('.supabase.co')>-1){
+        u=u.replace(/https:\/\/[^\/]+\.supabase\.co/, SB_BARU);
+        opt=opt||{};
+        var h=opt.headers||{};
+        if(h instanceof Headers){ h.set('apikey',KUNCI); h.set('Authorization','Bearer '+KUNCI); }
+        else { h=Object.assign({},h); h['apikey']=KUNCI; h['Authorization']='Bearer '+KUNCI; }
+        opt.headers=h;
+        var metode=(opt.method||'GET').toUpperCase();
+        if(metode==='POST' && opt.body && u.indexOf('gonce_state')>-1){
+          try{
+            var isi=JSON.parse(opt.body);
+            if(isi[0] && isi[0].data) isi[0].data.waAdmin=localStorage.getItem('gonce_order_wa')||'';
+            opt.body=JSON.stringify(isi);
+          }catch(e){}
+          if(opt.body===kirimanTerakhir){
+            return Promise.resolve(new Response('[]',{status:200,headers:{'Content-Type':'application/json'}}));
+          }
+          kirimanTerakhir=opt.body;
+        }
+        if(metode==='GET' && u.indexOf('gonce_state')>-1){
+          if(Date.now()-tarikanTerakhir<30000 && hasilTarikan){
+            return Promise.resolve(new Response(hasilTarikan,{status:200,headers:{'Content-Type':'application/json'}}));
+          }
+          return _fetch(u,opt).then(function(r){
+            return r.clone().text().then(function(t){
+              tarikanTerakhir=Date.now(); hasilTarikan=t;
+              try{
+                var j=JSON.parse(t);
+                if(j[0] && j[0].data && j[0].data.waAdmin && !localStorage.getItem('gonce_order_wa')){
+                  localStorage.setItem('gonce_order_wa', j[0].data.waAdmin);
+                }
+              }catch(e){}
+              return new Response(t,{status:r.status,headers:{'Content-Type':'application/json'}});
+            });
+          });
+        }
+        return _fetch(u,opt);
+      }
+    }catch(e){}
+    return _fetch(url,opt);
+  };
+  console.log('Gonce: Supabase Singapore aktif');
+})();
+</script>
+<style>
+  html, body { margin: 0 !important; padding: 0 !important; }
+  body > div, main, #app { margin-top: 0 !important; padding-top: 0 !important; }
+  .page-section { margin-top: 0 !important; padding-top: 0 !important; }
+  #page-home { margin-top: 0 !important; padding-top: 0 !important; }
+  .home-hero-bg { margin-top: 0 !important; }
+</style>
+<style>
+  html, body { background: #00AA13 !important; }
+  body { align-items: flex-start !important; justify-content: flex-start !important; }
+  #app-shell { margin: 0 !important; }
+</style>
 
