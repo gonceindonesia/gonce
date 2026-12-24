@@ -4473,6 +4473,7 @@
             });
         }
 
+        let foodOrderGpsReady = false;
         function useFoodOrderGPS() {
             const addrInput = document.getElementById('food-order-address');
             const ongkirBox = document.getElementById('food-order-ongkir-box');
@@ -4480,14 +4481,19 @@
                 window.foodOrderLat = lat;
                 window.foodOrderLng = lng;
                 foodOrderGpsReady = true;
+                window.foodOrderGpsReady = true;
                 if (addrInput) {
-                    const prev = (addrInput.value || '').trim();
-                    const coord = lat.toFixed(6) + ', ' + lng.toFixed(6);
-                    addrInput.value = prev && !/\d+\.\d+/.test(prev) ? (prev + ' (' + coord + ')') : (label || coord);
+                    const coord = Number(lat).toFixed(6) + ', ' + Number(lng).toFixed(6);
+                    const base = (label && String(label).trim()) ? String(label).trim() : coord;
+                    const hasCoord = /\d+\.\d+\s*,\s*-?\d+\.\d+/.test(base);
+                    addrInput.value = hasCoord ? base : (base + ' (' + coord + ')');
+                    addrInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    addrInput.dispatchEvent(new Event('change', { bubbles: true }));
                 }
                 if (ongkirBox) {
                     ongkirBox.textContent = 'GPS aktif • Estimasi ongkos kirim: Rp 8.000 (final di konfirmasi Admin)';
                     ongkirBox.className = 'bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-[11px] font-extrabold text-[#00AA13]';
+                    ongkirBox.classList.remove('hidden');
                 }
                 const gpsDot = document.getElementById('food-order-gps-dot');
                 const gpsLabel = document.getElementById('food-order-gps-label');
@@ -4549,9 +4555,14 @@
                 showToast('Lengkapi Nama, Catatan pesanan, dan Alamat dulu!', 'error');
                 return;
             }
-            if (!foodOrderGpsReady) {
-                showToast('Ambil titik GPS alamat pengantaran terlebih dahulu!', 'error');
-                return;
+            if (!(foodOrderGpsReady || window.foodOrderGpsReady)) {
+                const hasCoord = /-?\d+\.\d+\s*,\s*-?\d+\.\d+/.test(alamat);
+                if (!alamat || !hasCoord) {
+                    showToast('Ambil titik GPS alamat pengantaran terlebih dahulu!', 'error');
+                    return;
+                }
+                foodOrderGpsReady = true;
+                window.foodOrderGpsReady = true;
             }
 
             let store = (typeof currentFoodStore !== 'undefined' && currentFoodStore) ? currentFoodStore : { name: 'Toko Gonfood', wa: '' };
@@ -8654,44 +8665,78 @@ window.addEventListener('load', () => {
 
 
 <script>
-// Gonfood: Ambil GPS asli
-document.addEventListener('click', function(e){
-  const tombol = e.target.closest('button, a, div');
-  if(!tombol || !/Ambil GPS/i.test(tombol.textContent)) return;
-
-  e.preventDefault();
-  e.stopPropagation();
-  e.stopImmediatePropagation();
-
-  tombol.textContent = 'Mengambil GPS...';
-
-  navigator.geolocation.getCurrentPosition(async p=>{
-    const lat = p.coords.latitude, lng = p.coords.longitude;
-    localStorage.setItem('gonce_lokasi', JSON.stringify({lat,lng}));
-
-    let alamat = lat.toFixed(6)+', '+lng.toFixed(6);
-    try{
-      const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lng);
-      const d = await r.json();
-      if(d.display_name) alamat = d.display_name;
-    }catch(_){}
-
-    const kolom = [...document.querySelectorAll('textarea, input')]
-      .find(el => /Surabaya|Titik GPS/i.test(el.value))
-      || [...document.querySelectorAll('textarea')].pop();
-
-    if(kolom){
-      kolom.value = alamat + ' ('+lat.toFixed(6)+', '+lng.toFixed(6)+')';
-      kolom.dispatchEvent(new Event('input',{bubbles:true}));
-      kolom.dispatchEvent(new Event('change',{bubbles:true}));
+// Gonfood: Ambil GPS alamat pengantaran — isi #food-order-address + set foodOrderGpsReady
+(function(){
+  function fillFoodOrderAddress(lat, lng, label){
+    const addrInput = document.getElementById('food-order-address');
+    const coord = Number(lat).toFixed(6) + ', ' + Number(lng).toFixed(6);
+    const text = (label && String(label).trim()) ? (String(label).trim() + ' (' + coord + ')') : coord;
+    window.foodOrderLat = lat;
+    window.foodOrderLng = lng;
+    window.foodOrderGpsReady = true;
+    try { foodOrderGpsReady = true; } catch(e){}
+    if (addrInput) {
+      addrInput.value = text;
+      addrInput.dispatchEvent(new Event('input', { bubbles: true }));
+      addrInput.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    tombol.textContent = '◎ Ambil GPS';
-    alert('GPS asli berhasil diambil:\n'+alamat);
-  }, err=>{
-    tombol.textContent = '◎ Ambil GPS';
-    alert('GPS gagal: '+err.message);
-  }, {enableHighAccuracy:true, timeout:15000, maximumAge:0});
-}, true);
+    const ongkirBox = document.getElementById('food-order-ongkir-box');
+    if (ongkirBox) {
+      ongkirBox.textContent = 'GPS aktif • Estimasi ongkos kirim: Rp 8.000 (final di konfirmasi Admin)';
+      ongkirBox.className = 'bg-emerald-50 border border-emerald-300 rounded-xl p-3 text-[11px] font-extrabold text-[#00AA13]';
+      ongkirBox.classList.remove('hidden');
+    }
+    const gpsDot = document.getElementById('food-order-gps-dot');
+    const gpsLabel = document.getElementById('food-order-gps-label');
+    if (gpsDot) gpsDot.className = 'w-2.5 h-2.5 rounded-full bg-[#00AA13] shrink-0';
+    if (gpsLabel) gpsLabel.textContent = 'Lokasi saya (GPS) aktif';
+    const priceEl = document.getElementById('food-order-price-display');
+    if (priceEl) priceEl.textContent = 'Rp 8.000';
+    try { localStorage.setItem('gonce_lokasi', JSON.stringify({ lat, lng })); } catch(e){}
+    if (typeof showToast === 'function') showToast('Titik GPS alamat pengantaran berhasil diambil!', 'success');
+  }
+
+  window.useFoodOrderGPS = function(){
+    const applyPos = function(lat, lng, label){ fillFoodOrderAddress(lat, lng, label); };
+    if (!navigator.geolocation) {
+      applyPos(-7.150000, 111.880000, 'Lokasi default Bojonegoro');
+      return;
+    }
+    if (typeof showToast === 'function') showToast('Mengambil GPS...', 'info');
+    navigator.geolocation.getCurrentPosition(async function(p){
+      const lat = p.coords.latitude, lng = p.coords.longitude;
+      let label = lat.toFixed(6) + ', ' + lng.toFixed(6);
+      try {
+        const r = await fetch('https://nominatim.openstreetmap.org/reverse?format=json&lat=' + lat + '&lon=' + lng + '&accept-language=id');
+        const d = await r.json();
+        if (d && d.display_name) label = d.display_name;
+      } catch(e){}
+      applyPos(lat, lng, label);
+    }, function(){
+      try {
+        const s = JSON.parse(localStorage.getItem('gonce_lokasi') || 'null');
+        if (s && s.lat != null) { applyPos(s.lat, s.lng, null); return; }
+      } catch(e){}
+      applyPos(-7.150000, 111.880000, 'Lokasi default Bojonegoro');
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  };
+
+  document.addEventListener('click', function(e){
+    const tombol = e.target.closest('button, a');
+    if (!tombol || !/Ambil GPS/i.test(tombol.textContent || '')) return;
+    if (tombol.closest('#edit-store-modal')) return;
+    const hasAddr = !!document.getElementById('food-order-address');
+    const onFoodPage = !!(document.getElementById('page-food-detail') && !document.getElementById('page-food-detail').classList.contains('hidden'))
+      || !!(tombol.closest('#page-food-detail'))
+      || tombol.id === 'food-order-gps-bar';
+    if (!hasAddr && !onFoodPage) return;
+
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    if (typeof window.useFoodOrderGPS === 'function') window.useFoodOrderGPS();
+  }, true);
+})();
 </script>
 <script>
 // Gonfood: Google Maps langsung tampil
