@@ -9575,4 +9575,31 @@ setInterval(function(){
   };
 })();
 </script>
+<script>
+setInterval(function(){
+  try{
+    var priceEl=document.getElementById('food-order-price-display');
+    var box=document.getElementById('food-order-ongkir-box');
+    if(!priceEl) return;
+    var t=(typeof serviceTariffs!=='undefined' && serviceTariffs.gonfood) ? serviceTariffs.gonfood : {base:6000,perKm:3500};
+    var store=(typeof currentFoodStore!=='undefined' && currentFoodStore) ? currentFoodStore : null;
+    if(store && (!store.lat || !store.lng) && typeof mitraStores!=='undefined'){
+      var full=mitraStores.find(function(s){ return (s.name||'').toLowerCase()===String(store.name||'').toLowerCase(); });
+      if(full) store=Object.assign({},store,full);
+    }
+    var km=0;
+    if(store && store.lat && store.lng && window.foodOrderLat!=null && window.foodOrderLng!=null && typeof haversineKm==='function'){
+      km=haversineKm(parseFloat(store.lat),parseFloat(store.lng),window.foodOrderLat,window.foodOrderLng);
+    }
+    if(km>0){
+      var ongkir=Math.round((t.base+km*t.perKm)/500)*500;
+      priceEl.textContent=formatRp(ongkir);
+      if(box) box.textContent='GPS aktif • Jarak '+km.toFixed(1)+' km • Estimasi ongkos kirim: '+formatRp(ongkir)+' (final di konfirmasi Admin)';
+    }else{
+      priceEl.textContent='Rp 0';
+      if(box && window.foodOrderLat!=null) box.textContent='GPS aktif • Ongkos kirim dihitung dari tarif Gonfood Admin (final di konfirmasi Admin)';
+    }
+  }catch(e){}
+},1000);
+</script>
 
