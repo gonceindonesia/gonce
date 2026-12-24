@@ -10088,4 +10088,18 @@ setInterval(function(){
   setInterval(lebarkan,700);
 })();
 </script>
+<script>
+(function(){
+  function kasihJarak(){
+    document.querySelectorAll('button').forEach(function(btn){
+      if(!/Klaim Voucher|Sudah Diklaim/.test(btn.textContent)) return;
+      var kartu=btn.parentElement;
+      while(kartu && !/POTONGAN/.test(kartu.textContent)) kartu=kartu.parentElement;
+      if(kartu) kartu.style.margin='0 0 14px 0';
+    });
+  }
+  kasihJarak();
+  setInterval(kasihJarak,700);
+})();
+</script>
 
