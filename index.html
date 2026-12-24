@@ -9433,6 +9433,7 @@ window.addEventListener('load', () => {
           if (typeof saveBranding === 'function') saveBranding();
           if (typeof applyBranding === 'function') applyBranding();
         }
+                if (d.gmapsKey) { localStorage.setItem('gonce_gmaps_key', d.gmapsKey); const gi = document.getElementById('admin-gmaps-key-input'); if (gi) gi.value = d.gmapsKey; }
       }
 
       if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
@@ -9453,7 +9454,7 @@ window.addEventListener('load', () => {
     try {
       if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
       const raw = localStorage.getItem('gonce_sync_state_v1') || '';
-            const rawBrand = localStorage.getItem('gonce_branding_v1') || '';
+            const rawBrand = localStorage.getItem('gonce_branding_v1') || ''; + (localStorage.getItem('gonce_gmaps_key') || '');
       if (!raw || (!paksa && raw + rawBrand === terakhir)) return;
       terakhir = raw + rawBrand;
       const d = JSON.parse(raw);
@@ -9481,8 +9482,9 @@ window.addEventListener('load', () => {
             vouchers: d.vouchers,
             gonfoodStoresData: d.gonfoodStoresData,
             notifications: d.notifications,
-                        branding: JSON.parse(localStorage.getItem('gonce_branding_v1') || '{}')
-          },
+                        branding: JSON.parse(localStorage.getItem('gonce_branding_v1') || '{}'),
+          gmapsKey: localStorage.getItem('gonce_gmaps_key') || ''
+      },   
           updated_at: new Date().toISOString()
         }])
       });
