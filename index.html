@@ -480,21 +480,65 @@
                 </footer>
             </section>
 
-            <!-- ==================== PAGE 2: AKTIVITAS / RIWAYAT ==================== -->
-            <section id="page-activity" class="page-section hidden px-5 pt-6 space-y-4">
-                <h1 class="text-xl font-extrabold text-slate-800 pl-12 pt-1">Aktivitas &amp; Riwayat</h1>
-                
-                <!-- Filter Tabs -->
-                <div class="flex bg-slate-200/70 p-1 rounded-xl">
-                    <button id="tab-active-orders" onclick="filterActivity('active')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition">Berjalan</button>
-                    <button id="tab-done-orders" onclick="filterActivity('done')" class="flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition">Selesai</button>
+            <!-- ==================== PAGE 2: AKTIVITAS / RIWAYAT (terhubung Admin) ==================== -->
+            <section id="page-activity" class="page-section hidden bg-slate-50 pb-8">
+                <div class="home-hero-bg px-4 pt-5 pb-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-clock-rotate-left text-[#00AA13] text-base"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-white font-black text-xl tracking-tight leading-none">Aktivitas</h1>
+                                <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Status real-time dari konfirmasi Admin</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="renderActivity(); showToast('Status diperbarui', 'info')" class="bg-white/95 hover:bg-white text-[#00AA13] px-3 py-1.5 rounded-full text-[11px] font-extrabold shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                            <i class="fa-solid fa-rotate"></i> Refresh
+                        </button>
+                    </div>
+
+                    <!-- Timeline ringkasan status -->
+                    <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3 border border-white/20">
+                        <div class="flex items-center justify-between gap-1 text-center">
+                            <div class="flex-1 min-w-0">
+                                <div id="act-step-baru" class="mx-auto w-8 h-8 rounded-full bg-white text-[#00AA13] flex items-center justify-center text-xs font-black shadow-sm">1</div>
+                                <p class="text-[9px] font-bold text-white/95 mt-1">Dikirim</p>
+                            </div>
+                            <div class="h-0.5 flex-1 bg-white/40 rounded-full"></div>
+                            <div class="flex-1 min-w-0">
+                                <div id="act-step-proses" class="mx-auto w-8 h-8 rounded-full bg-white/30 text-white flex items-center justify-center text-xs font-black">2</div>
+                                <p class="text-[9px] font-bold text-white/80 mt-1">Diproses</p>
+                            </div>
+                            <div class="h-0.5 flex-1 bg-white/40 rounded-full"></div>
+                            <div class="flex-1 min-w-0">
+                                <div id="act-step-selesai" class="mx-auto w-8 h-8 rounded-full bg-white/30 text-white flex items-center justify-center text-xs font-black">3</div>
+                                <p class="text-[9px] font-bold text-white/80 mt-1">Selesai</p>
+                            </div>
+                        </div>
+                        <p id="act-timeline-hint" class="text-[10px] text-emerald-50/90 text-center mt-2.5 font-medium">Belum ada pesanan aktif</p>
+                    </div>
                 </div>
 
-                <!-- Order List Container -->
-                <div id="activity-list" class="space-y-3 pb-4">
-                    <!-- Dynamic items injected via JS -->
+                <div class="px-4 -mt-1 space-y-3">
+                    <!-- Filter Tabs -->
+                    <div class="flex bg-white p-1 rounded-xl shadow-sm border border-slate-100">
+                        <button id="tab-active-orders" onclick="filterActivity('active')" class="flex-1 py-2.5 text-xs font-extrabold rounded-lg bg-emerald-50 text-emerald-700 shadow-sm transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-spinner text-[10px]"></i> Berjalan
+                            <span id="act-badge-active" class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#00AA13] text-white text-[9px] font-black hidden items-center justify-center">0</span>
+                        </button>
+                        <button id="tab-done-orders" onclick="filterActivity('done')" class="flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-check text-[10px]"></i> Selesai
+                            <span id="act-badge-done" class="min-w-[18px] h-[18px] px-1 rounded-full bg-slate-300 text-slate-700 text-[9px] font-black hidden items-center justify-center">0</span>
+                        </button>
+                    </div>
+
+                    <!-- Order List Container -->
+                    <div id="activity-list" class="space-y-3 pb-2">
+                        <!-- Dynamic items injected via JS -->
+                    </div>
+                    <p class="text-center text-[11px] text-slate-400 pb-2">Gonce App v2.1 • Terhubung Panel Admin</p>
                 </div>
-                <p class="text-center text-[11px] text-slate-400">Gonce App v2.1 • Simulasi Interaktif</p>
             </section>
 
             <!-- ==================== PAGE 3: PROMO & VOUCHER ==================== -->
@@ -619,13 +663,6 @@
                 <div class="px-4 mt-4">
                     <div class="bg-white rounded-3xl p-4 shadow-sm border border-slate-100">
                         <div class="grid grid-cols-4 gap-y-4 gap-x-2">
-                            <button type="button" onclick="switchPage('admin-riwayat')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
-                                <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200/70 flex items-center justify-center text-amber-600 group-hover:scale-105 transition shadow-sm">
-                                    <i class="fa-solid fa-clock-rotate-left text-lg"></i>
-                                </div>
-                                <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Riwayat</span>
-                            </button>
-
                             <button type="button" onclick="switchPage('admin-saldo')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
                                 <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-[#00AA13] group-hover:scale-105 transition shadow-sm">
                                     <i class="fa-solid fa-credit-card text-lg"></i>
@@ -654,7 +691,7 @@
                                 <span class="text-[10px] font-bold text-slate-700 text-center leading-tight">Mitra</span>
                             </button>
 
-                            <button onclick="switchPage('activity')" class="flex flex-col items-center gap-1.5 group">
+                            <button type="button" onclick="switchPage('admin-pesanan')" class="flex flex-col items-center gap-1.5 group cursor-pointer">
                                 <div class="w-12 h-12 rounded-2xl bg-indigo-50 border border-indigo-200/70 flex items-center justify-center text-indigo-600 group-hover:scale-105 transition shadow-sm">
                                     <i class="fa-solid fa-receipt text-lg"></i>
                                 </div>
@@ -2090,6 +2127,54 @@
             </section>
 
             <!-- ==================== PAGE 19: RIWAYAT LENGKAP (ADMIN) ==================== -->
+
+            <!-- ==================== PAGE ADMIN: PESANAN (Konfirmasi) ==================== -->
+            <section id="page-admin-pesanan" class="page-section hidden bg-slate-50 pb-10 space-y-4">
+                <div class="home-hero-bg px-4 pt-5 pb-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5 pl-11">
+                            <div class="w-9 h-9 bg-white rounded-xl flex items-center justify-center shadow-sm">
+                                <i class="fa-solid fa-receipt text-indigo-600 text-base"></i>
+                            </div>
+                            <div>
+                                <h1 class="text-white font-black text-lg tracking-tight leading-none">Pesanan Admin</h1>
+                                <p class="text-emerald-50 text-[10px] font-medium mt-0.5">Konfirmasi Gonride • Gonfood • Goncar • Gonsen</p>
+                            </div>
+                        </div>
+                        <button onclick="switchPage('admin')" class="bg-white/95 hover:bg-white text-slate-700 px-3 py-1.5 rounded-full text-[11px] font-bold shadow-sm transition active:scale-95">
+                            Kembali
+                        </button>
+                    </div>
+                </div>
+
+                <div class="px-4 space-y-4">
+                    <!-- Filter tabs -->
+                    <div class="bg-white rounded-2xl p-1.5 shadow-sm border border-slate-100 flex gap-1">
+                        <button id="admin-order-tab-baru" onclick="switchAdminOrderTab('baru')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-indigo-600 text-white shadow-sm transition">Baru</button>
+                        <button id="admin-order-tab-proses" onclick="switchAdminOrderTab('proses')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition">Proses</button>
+                        <button id="admin-order-tab-selesai" onclick="switchAdminOrderTab('selesai')" class="flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition">Selesai</button>
+                    </div>
+
+                    <!-- Service filter chips -->
+                    <div class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                        <button type="button" onclick="setAdminOrderServiceFilter('all')" id="admin-order-svc-all" class="shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-[#00AA13] text-white">Semua</button>
+                        <button type="button" onclick="setAdminOrderServiceFilter('gonride')" id="admin-order-svc-gonride" class="shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-white border border-slate-200 text-slate-600">Gonride</button>
+                        <button type="button" onclick="setAdminOrderServiceFilter('gonfood')" id="admin-order-svc-gonfood" class="shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-white border border-slate-200 text-slate-600">Gonfood</button>
+                        <button type="button" onclick="setAdminOrderServiceFilter('goncar')" id="admin-order-svc-goncar" class="shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-white border border-slate-200 text-slate-600">Goncar</button>
+                        <button type="button" onclick="setAdminOrderServiceFilter('gonsen')" id="admin-order-svc-gonsen" class="shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-white border border-slate-200 text-slate-600">Gonsen</button>
+                    </div>
+
+                    <div class="flex items-center justify-between px-1">
+                        <h3 class="font-extrabold text-sm text-slate-900">Daftar Pesanan</h3>
+                        <span id="admin-pesanan-count" class="bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">0 Pesanan</span>
+                    </div>
+
+                    <div id="admin-pesanan-list" class="space-y-3 pb-4">
+                        <!-- injected by JS -->
+                    </div>
+                </div>
+            </section>
+
             <section id="page-admin-riwayat" class="page-section hidden bg-slate-50 pb-10 space-y-4">
                 <div class="home-hero-bg px-4 pt-5 pb-4">
                     <div class="flex items-center justify-between gap-2">
@@ -2853,6 +2938,7 @@
                     adminDriverOrderHistory,
                     adminTopupHistory,
                     adminUserOrderHistory,
+                    adminOrders,
                     adminTopupRequests,
                     notifications: (typeof notifStore !== 'undefined' ? notifStore : { user: [], driver: [], food: [] }),
                     updatedAt: new Date().toISOString()
@@ -2920,6 +3006,7 @@
                 if (Array.isArray(d.adminDriverOrderHistory)) adminDriverOrderHistory = d.adminDriverOrderHistory;
                 if (Array.isArray(d.adminTopupHistory)) adminTopupHistory = d.adminTopupHistory;
                 if (Array.isArray(d.adminUserOrderHistory)) adminUserOrderHistory = d.adminUserOrderHistory;
+                if (Array.isArray(d.adminOrders)) adminOrders = d.adminOrders;
                 if (Array.isArray(d.adminTopupRequests)) adminTopupRequests = d.adminTopupRequests;
                 if (d.notifications && typeof d.notifications === 'object') {
                     ['user','driver','food'].forEach(role => { if (Array.isArray(d.notifications[role])) notifStore[role] = d.notifications[role]; });
@@ -3093,6 +3180,7 @@
             if (pageId === 'admin-voucher') renderAdminVouchers();
             if (pageId === 'admin-saldo') renderAdminSaldoPage();
             if (pageId === 'admin-riwayat') renderAdminRiwayatPage();
+            if (pageId === 'admin-pesanan') renderAdminPesananPage();
             try { if (pageId === 'nearby') renderNearbyStores(); } catch(e){ console.warn(e); }
             try { if (pageId === 'gonfood') renderGonfoodStores(); } catch(e){ console.warn(e); }
             try { if (pageId === 'mitra-driver-dashboard') renderMitraDriverDashboard(); } catch(e){ console.warn(e); }
@@ -3466,6 +3554,232 @@
             if (prevBtn) prevBtn.disabled = adminSaldoPage <= 0;
             if (nextBtn) nextBtn.disabled = adminSaldoPage >= totalPages - 1;
         }
+
+
+        // ==================== ADMIN PESANAN (Konfirmasi Proses / Selesai) ====================
+        let adminOrderTab = 'baru';
+        let adminOrderServiceFilter = 'all';
+        // Sumber utama konfirmasi admin — status: baru | proses | selesai
+        let adminOrders = [
+            { id: 'ORD-9201', service: 'Gonride', pickup: 'Stasiun Gubeng', dest: 'Tunjungan Plaza', price: 14000, pemesan: 'Budi Santoso', payment: 'Tunai', note: '-', status: 'baru', createdAt: Date.now() - 3600000 },
+            { id: 'ORD-9202', service: 'Gonfood', pickup: 'Kedai Mbak Yanti', dest: 'Jl. Basuki Rahmat', price: 12000, pemesan: 'Siti Rahmawati', payment: 'GoncePay', note: '1 Nasi Goreng + Es Teh', status: 'baru', createdAt: Date.now() - 1800000 },
+            { id: 'ORD-9203', service: 'Goncar', pickup: 'Galaxy Mall', dest: 'ITS Sukolilo', price: 42000, pemesan: 'Dewi Lestari', payment: 'Tunai', note: '-', status: 'proses', createdAt: Date.now() - 7200000 },
+            { id: 'ORD-9190', service: 'Gonsen', pickup: 'Wonokromo', dest: 'Kenjeran Park', price: 22000, pemesan: 'Rizky Pratama', payment: 'Tunai', note: 'Paket dokumen', status: 'selesai', createdAt: Date.now() - 86400000 }
+        ];
+
+        function normalizeAdminServiceKey(svc) {
+            const s = String(svc || '').toLowerCase();
+            if (/food|makan|gonfood/.test(s)) return 'gonfood';
+            if (/mobil|car|goncar/.test(s)) return 'goncar';
+            if (/gonsen|paket|kirim|send/.test(s)) return 'gonsen';
+            if (/motor|ojek|ride|gonride/.test(s)) return 'gonride';
+            return 'gonride';
+        }
+
+        function adminServiceLabel(key) {
+            return ({ gonride: 'Gonride', gonfood: 'Gonfood', goncar: 'Goncar', gonsen: 'Gonsen' })[key] || key;
+        }
+
+        function adminServiceTheme(key) {
+            if (key === 'gonfood') return { soft: 'bg-red-50 border-red-200', badge: 'bg-red-100 text-red-700', btn: 'bg-red-500 hover:bg-red-600', icon: 'fa-utensils' };
+            if (key === 'goncar') return { soft: 'bg-teal-50 border-teal-200', badge: 'bg-teal-100 text-teal-700', btn: 'bg-teal-600 hover:bg-teal-700', icon: 'fa-car-side' };
+            if (key === 'gonsen') return { soft: 'bg-emerald-50 border-emerald-200', badge: 'bg-emerald-100 text-emerald-800', btn: 'bg-emerald-600 hover:bg-emerald-700', icon: 'fa-box-open' };
+            return { soft: 'bg-emerald-50 border-emerald-200', badge: 'bg-emerald-100 text-emerald-800', btn: 'bg-[#00AA13] hover:bg-[#00880F]', icon: 'fa-motorcycle' };
+        }
+
+        function pushAdminOrderFromActive(order) {
+            if (!order || !order.id) return;
+            if (!Array.isArray(adminOrders)) adminOrders = [];
+            if (adminOrders.some(o => String(o.id) === String(order.id))) return;
+            const svcKey = normalizeAdminServiceKey(order.service);
+            adminOrders.unshift({
+                id: order.id,
+                service: adminServiceLabel(svcKey),
+                pickup: order.pickup || '-',
+                dest: order.dest || '-',
+                price: Number(order.price) || 0,
+                pemesan: order.pemesan || 'Pelanggan',
+                payment: order.payment || 'Tunai',
+                note: order.note || '-',
+                voucher: order.voucher || null,
+                discount: order.discount || 0,
+                status: 'baru',
+                createdAt: Date.now()
+            });
+            try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch (e) {}
+            try { if (typeof syncHomeActiveOrderCard === 'function') syncHomeActiveOrderCard(); } catch (e) {}
+            try { if (typeof renderActivity === 'function') renderActivity(); } catch (e) {}
+        }
+
+        function switchAdminOrderTab(tab) {
+            adminOrderTab = tab || 'baru';
+            ['baru', 'proses', 'selesai'].forEach(t => {
+                const btn = document.getElementById('admin-order-tab-' + t);
+                if (!btn) return;
+                const active = t === adminOrderTab;
+                if (t === 'baru') btn.className = active ? 'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-indigo-600 text-white shadow-sm transition' : 'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition';
+                else if (t === 'proses') btn.className = active ? 'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-amber-500 text-white shadow-sm transition' : 'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition';
+                else btn.className = active ? 'flex-1 py-2 text-[11px] font-extrabold rounded-xl bg-[#00AA13] text-white shadow-sm transition' : 'flex-1 py-2 text-[11px] font-extrabold rounded-xl text-slate-500 hover:bg-slate-50 transition';
+            });
+            renderAdminPesananPage();
+        }
+
+        function setAdminOrderServiceFilter(svc) {
+            adminOrderServiceFilter = svc || 'all';
+            ['all', 'gonride', 'gonfood', 'goncar', 'gonsen'].forEach(k => {
+                const btn = document.getElementById('admin-order-svc-' + k);
+                if (!btn) return;
+                const active = k === adminOrderServiceFilter;
+                btn.className = active
+                    ? 'shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-[#00AA13] text-white'
+                    : 'shrink-0 px-3 py-1.5 rounded-full text-[10px] font-extrabold bg-white border border-slate-200 text-slate-600';
+            });
+            renderAdminPesananPage();
+        }
+
+        function adminOrderStatusBadge(status) {
+            if (status === 'proses') return '<span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Diproses</span>';
+            if (status === 'selesai') return '<span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Selesai</span>';
+            return '<span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Baru</span>';
+        }
+
+        function renderAdminPesananPage() {
+            const list = document.getElementById('admin-pesanan-list');
+            const countEl = document.getElementById('admin-pesanan-count');
+            if (!list) return;
+            if (!Array.isArray(adminOrders)) adminOrders = [];
+
+            // sinkron aktif order (jika ada) ke daftar admin
+            try {
+                if (state && state.activeOrder) pushAdminOrderFromActive(state.activeOrder);
+            } catch (e) {}
+
+            let filtered = adminOrders.filter(o => String(o.status || 'baru') === adminOrderTab);
+            if (adminOrderServiceFilter !== 'all') {
+                filtered = filtered.filter(o => normalizeAdminServiceKey(o.service) === adminOrderServiceFilter);
+            }
+
+            if (countEl) countEl.textContent = filtered.length + ' Pesanan';
+
+            if (!filtered.length) {
+                list.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center border border-slate-100">'
+                    + '<i class="fa-solid fa-inbox text-slate-300 text-4xl mb-2"></i>'
+                    + '<p class="text-sm font-bold text-slate-700">Tidak ada pesanan di tab ini</p>'
+                    + '<p class="text-xs text-slate-400 mt-1">Pesanan baru dari pengguna akan muncul di sini.</p></div>';
+                return;
+            }
+
+            list.innerHTML = filtered.map(o => {
+                const key = normalizeAdminServiceKey(o.service);
+                const th = adminServiceTheme(key);
+                const st = String(o.status || 'baru');
+                const timeStr = o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-';
+                let actions = '';
+                if (st === 'baru') {
+                    actions = '<div class="flex gap-2 pt-1">'
+                        + '<button type="button" onclick="adminProsesPesanan(\'' + o.id + '\')" class="flex-1 py-2 rounded-xl text-[11px] font-extrabold text-white bg-amber-500 hover:bg-amber-600 shadow-sm transition">Proses</button>'
+                        + '<button type="button" onclick="adminSelesaiPesanan(\'' + o.id + '\')" class="flex-1 py-2 rounded-xl text-[11px] font-extrabold text-white bg-[#00AA13] hover:bg-[#00880F] shadow-sm transition">Selesai</button>'
+                        + '</div>';
+                } else if (st === 'proses') {
+                    actions = '<div class="flex gap-2 pt-1">'
+                        + '<button type="button" onclick="adminSelesaiPesanan(\'' + o.id + '\')" class="flex-1 py-2 rounded-xl text-[11px] font-extrabold text-white bg-[#00AA13] hover:bg-[#00880F] shadow-sm transition">Selesai</button>'
+                        + '</div>';
+                }
+
+                return '<div class="rounded-2xl border ' + th.soft + ' bg-white p-3.5 space-y-2 shadow-sm">'
+                    + '<div class="flex items-start justify-between gap-2">'
+                    + '<div class="min-w-0">'
+                    + '<div class="flex items-center gap-1.5 flex-wrap">'
+                    + '<span class="text-[10px] font-black px-2 py-0.5 rounded-full ' + th.badge + '"><i class="fa-solid ' + th.icon + ' mr-1"></i>' + adminServiceLabel(key) + '</span>'
+                    + adminOrderStatusBadge(st)
+                    + '</div>'
+                    + '<p class="text-xs font-extrabold text-slate-900 mt-1.5">' + (o.id || '-') + ' · ' + (o.pemesan || 'Pelanggan') + '</p>'
+                    + '<p class="text-[11px] text-slate-600 font-medium mt-0.5">' + (o.pickup || '-') + ' → ' + (o.dest || '-') + '</p>'
+                    + '</div>'
+                    + '<div class="text-right shrink-0">'
+                    + '<p class="text-sm font-black text-slate-900">' + (typeof formatRp === 'function' ? formatRp(o.price) : ('Rp ' + o.price)) + '</p>'
+                    + '<p class="text-[10px] text-slate-400 mt-0.5">' + timeStr + '</p>'
+                    + '</div></div>'
+                    + '<div class="text-[10px] text-slate-500 flex flex-wrap gap-x-3 gap-y-0.5">'
+                    + '<span>Bayar: <b class="text-slate-700">' + (o.payment || 'Tunai') + '</b></span>'
+                    + (o.voucher ? ('<span>Voucher: <b class="text-emerald-700">' + o.voucher + '</b></span>') : '')
+                    + '<span>Catatan: <b class="text-slate-700">' + (o.note || '-') + '</b></span>'
+                    + '</div>'
+                    + actions
+                    + '</div>';
+            }).join('');
+        }
+
+        function adminProsesPesanan(id) {
+            const o = (adminOrders || []).find(x => String(x.id) === String(id));
+            if (!o) return;
+            o.status = 'proses';
+            // update active order status text if matching
+            try {
+                if (state && state.activeOrder && String(state.activeOrder.id) === String(id)) {
+                    state.activeOrder.status = 'proses';
+                    state.activeOrder.statusText = 'Sedang diproses Admin';
+                    const homeStatus = document.getElementById('home-active-status');
+                    if (homeStatus) homeStatus.textContent = 'Sedang diproses Admin...';
+                }
+            } catch (e) {}
+            try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch (e) {}
+            if (typeof showToast === 'function') showToast('Pesanan ' + id + ' diproses', 'success');
+            renderAdminPesananPage();
+            try { if (typeof renderActivity === 'function') renderActivity(); } catch (e) {}
+        }
+
+        function adminSelesaiPesanan(id) {
+            const o = (adminOrders || []).find(x => String(x.id) === String(id));
+            if (!o) return;
+            o.status = 'selesai';
+            // pindahkan ke riwayat user bila belum ada
+            try {
+                if (typeof orderHistory !== 'undefined' && Array.isArray(orderHistory)) {
+                    if (!orderHistory.some(x => String(x.id) === String(id))) {
+                        orderHistory.unshift({
+                            id: o.id,
+                            service: o.service,
+                            pickup: o.pickup,
+                            dest: o.dest,
+                            price: o.price,
+                            date: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }),
+                            rating: 5
+                        });
+                    }
+                }
+            } catch (e) {}
+            // clear active order if same
+            try {
+                if (state && state.activeOrder && String(state.activeOrder.id) === String(id)) {
+                    state.activeOrder = null;
+                    const card = document.getElementById('home-active-order-card');
+                    if (card) card.classList.add('hidden');
+                }
+            } catch (e) {}
+            // mirror ke adminUserOrderHistory
+            try {
+                if (typeof adminUserOrderHistory !== 'undefined' && Array.isArray(adminUserOrderHistory)) {
+                    if (!adminUserOrderHistory.some(x => String(x.id) === String(id))) {
+                        const now = new Date();
+                        adminUserOrderHistory.unshift({
+                            id: o.id,
+                            user: o.pemesan || 'Pelanggan',
+                            service: o.service,
+                            route: (o.pickup || '-') + ' → ' + (o.dest || '-'),
+                            price: o.price,
+                            isoDate: now.toISOString().slice(0, 10),
+                            time: now.toTimeString().slice(0, 5)
+                        });
+                    }
+                }
+            } catch (e) {}
+            try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch (e) {}
+            if (typeof showToast === 'function') showToast('Pesanan ' + id + ' selesai', 'success');
+            renderAdminPesananPage();
+            try { if (typeof renderActivity === 'function') renderActivity(); } catch (e) {}
+        }
+
 
         // ==================== RIWAYAT LENGKAP (ADMIN) ====================
         let adminRiwayatTab = 'driver';
@@ -4782,6 +5096,7 @@ window.foodOrderKm = _km;
             try {
                 if (!Array.isArray(state.orderHistory)) state.orderHistory = [];
                 state.orderHistory.unshift(Object.assign({}, state.activeOrder, { status: 'whatsapp', statusText: 'Dikirim via WhatsApp' }));
+                try { if (typeof pushAdminOrderFromActive === 'function') pushAdminOrderFromActive(state.activeOrder); } catch(e){}
                 if (typeof renderActivity === 'function') renderActivity();
                 if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
             } catch (e) {}
@@ -5317,6 +5632,7 @@ window.foodOrderKm = _km;
             try {
               if (!Array.isArray(state.orderHistory)) state.orderHistory = [];
               state.orderHistory.unshift(Object.assign({}, state.activeOrder, { status: 'whatsapp', statusText: 'Dikirim via WhatsApp' }));
+                try { if (typeof pushAdminOrderFromActive === 'function') pushAdminOrderFromActive(state.activeOrder); } catch(e){}
               if (typeof renderActivity === 'function') renderActivity();
               if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
             } catch (e) {}
@@ -5403,14 +5719,145 @@ window.foodOrderKm = _km;
 
             if (btnActive && btnDone) {
                 if (tab === 'active') {
-                    btnActive.className = 'flex-1 py-2 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition';
-                    btnDone.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition';
+                    btnActive.className = 'flex-1 py-2.5 text-xs font-extrabold rounded-lg bg-emerald-50 text-emerald-700 shadow-sm transition flex items-center justify-center gap-1.5';
+                    btnDone.className = 'flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 transition flex items-center justify-center gap-1.5';
                 } else {
-                    btnDone.className = 'flex-1 py-2 text-xs font-bold rounded-lg bg-white text-emerald-700 shadow-sm transition';
-                    btnActive.className = 'flex-1 py-2 text-xs font-bold rounded-lg text-slate-600 transition';
+                    btnDone.className = 'flex-1 py-2.5 text-xs font-extrabold rounded-lg bg-emerald-50 text-emerald-700 shadow-sm transition flex items-center justify-center gap-1.5';
+                    btnActive.className = 'flex-1 py-2.5 text-xs font-bold rounded-lg text-slate-500 transition flex items-center justify-center gap-1.5';
                 }
             }
             renderActivity();
+        }
+
+        function getUserActivityOrders() {
+            // Gabungkan adminOrders + activeOrder + orderHistory agar alur terhubung
+            const map = {};
+            try {
+                (adminOrders || []).forEach(o => {
+                    if (!o || !o.id) return;
+                    map[String(o.id)] = Object.assign({}, o, {
+                        status: String(o.status || 'baru').toLowerCase()
+                    });
+                });
+            } catch (e) {}
+            try {
+                if (state && state.activeOrder && state.activeOrder.id) {
+                    const id = String(state.activeOrder.id);
+                    const ao = state.activeOrder;
+                    const st = String(ao.status || 'baru').toLowerCase();
+                    if (!map[id]) {
+                        map[id] = {
+                            id: ao.id,
+                            service: ao.service,
+                            pickup: ao.pickup,
+                            dest: ao.dest,
+                            price: ao.price,
+                            pemesan: ao.pemesan,
+                            payment: ao.payment,
+                            note: ao.note,
+                            voucher: ao.voucher,
+                            status: (st === 'whatsapp' || st === 'wa') ? 'baru' : st,
+                            createdAt: Date.now(),
+                            statusText: ao.statusText
+                        };
+                    } else {
+                        // sinkron status dari activeOrder jika admin belum ubah
+                        if (map[id].status === 'baru' && (st === 'proses' || st === 'selesai')) map[id].status = st;
+                    }
+                }
+            } catch (e) {}
+            try {
+                (orderHistory || []).forEach(o => {
+                    if (!o || !o.id) return;
+                    const id = String(o.id);
+                    if (!map[id]) {
+                        map[id] = {
+                            id: o.id,
+                            service: o.service,
+                            pickup: o.pickup,
+                            dest: o.dest,
+                            price: o.price,
+                            status: 'selesai',
+                            createdAt: o.createdAt || null,
+                            date: o.date,
+                            rating: o.rating || 5
+                        };
+                    } else if (map[id].status !== 'selesai' && !map[id].rating) {
+                        map[id].rating = o.rating || 5;
+                        map[id].date = o.date;
+                    }
+                });
+            } catch (e) {}
+            return Object.values(map);
+        }
+
+        function updateActivityTimeline(activeList) {
+            const stepBaru = document.getElementById('act-step-baru');
+            const stepProses = document.getElementById('act-step-proses');
+            const stepSelesai = document.getElementById('act-step-selesai');
+            const hint = document.getElementById('act-timeline-hint');
+            const reset = (el, on) => {
+                if (!el) return;
+                if (on) el.className = 'mx-auto w-8 h-8 rounded-full bg-white text-[#00AA13] flex items-center justify-center text-xs font-black shadow-sm';
+                else el.className = 'mx-auto w-8 h-8 rounded-full bg-white/30 text-white flex items-center justify-center text-xs font-black';
+            };
+            if (!activeList || !activeList.length) {
+                reset(stepBaru, false); reset(stepProses, false); reset(stepSelesai, false);
+                if (hint) hint.textContent = 'Belum ada pesanan aktif';
+                return;
+            }
+            // ambil pesanan paling baru
+            const o = activeList.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+            const st = String(o.status || 'baru').toLowerCase();
+            reset(stepBaru, true);
+            reset(stepProses, st === 'proses' || st === 'selesai');
+            reset(stepSelesai, st === 'selesai');
+            if (hint) {
+                if (st === 'proses') hint.textContent = o.id + ' · Sedang diproses Admin';
+                else if (st === 'baru' || st === 'whatsapp' || st === 'wa') hint.textContent = o.id + ' · Menunggu konfirmasi Admin';
+                else hint.textContent = o.id + ' · ' + (o.service || 'Pesanan');
+            }
+        }
+
+        function syncHomeActiveOrderCard() {
+            const card = document.getElementById('home-active-order-card');
+            const statusEl = document.getElementById('home-active-status');
+            if (!card) return;
+            const all = getUserActivityOrders();
+            const active = all.filter(o => {
+                const st = String(o.status || '').toLowerCase();
+                return st === 'baru' || st === 'proses' || st === 'whatsapp' || st === 'wa';
+            }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (!active.length) {
+                card.classList.add('hidden');
+                return;
+            }
+            const o = active[0];
+            card.classList.remove('hidden');
+            const st = String(o.status || 'baru').toLowerCase();
+            if (statusEl) {
+                if (st === 'proses') statusEl.textContent = 'Sedang diproses Admin...';
+                else statusEl.textContent = 'Menunggu konfirmasi Admin...';
+            }
+            // keep state.activeOrder in sync for tracking
+            try {
+                if (!state.activeOrder || String(state.activeOrder.id) !== String(o.id)) {
+                    state.activeOrder = Object.assign({}, o, {
+                        statusText: st === 'proses' ? 'Sedang diproses Admin' : 'Menunggu konfirmasi Admin'
+                    });
+                } else {
+                    state.activeOrder.status = st;
+                    state.activeOrder.statusText = st === 'proses' ? 'Sedang diproses Admin' : 'Menunggu konfirmasi Admin';
+                }
+            } catch (e) {}
+        }
+
+        function activityServiceTheme(svc) {
+            const key = (typeof normalizeAdminServiceKey === 'function') ? normalizeAdminServiceKey(svc) : String(svc || '').toLowerCase();
+            if (key === 'gonfood' || /food|makan/.test(key)) return { soft: 'border-red-200 bg-red-50/40', badge: 'bg-red-100 text-red-700', icon: 'fa-utensils', color: 'text-red-600' };
+            if (key === 'goncar' || /mobil|car/.test(key)) return { soft: 'border-teal-200 bg-teal-50/40', badge: 'bg-teal-100 text-teal-700', icon: 'fa-car-side', color: 'text-teal-700' };
+            if (key === 'gonsen' || /paket|kirim|send/.test(key)) return { soft: 'border-emerald-200 bg-emerald-50/40', badge: 'bg-emerald-100 text-emerald-800', icon: 'fa-box-open', color: 'text-emerald-700' };
+            return { soft: 'border-emerald-200 bg-emerald-50/50', badge: 'bg-emerald-100 text-emerald-800', icon: 'fa-motorcycle', color: 'text-[#00AA13]' };
         }
 
         function renderActivity() {
@@ -5418,45 +5865,149 @@ window.foodOrderKm = _km;
             if (!list) return;
             list.innerHTML = '';
 
+            const all = getUserActivityOrders();
+            const activeOrders = all.filter(o => {
+                const st = String(o.status || '').toLowerCase();
+                return st === 'baru' || st === 'proses' || st === 'whatsapp' || st === 'wa';
+            }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const doneOrders = all.filter(o => String(o.status || '').toLowerCase() === 'selesai')
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            // badges
+            const bActive = document.getElementById('act-badge-active');
+            const bDone = document.getElementById('act-badge-done');
+            if (bActive) {
+                if (activeOrders.length) {
+                    bActive.textContent = String(activeOrders.length);
+                    bActive.classList.remove('hidden');
+                    bActive.classList.add('inline-flex');
+                } else {
+                    bActive.classList.add('hidden');
+                    bActive.classList.remove('inline-flex');
+                }
+            }
+            if (bDone) {
+                if (doneOrders.length) {
+                    bDone.textContent = String(doneOrders.length);
+                    bDone.classList.remove('hidden');
+                    bDone.classList.add('inline-flex');
+                } else {
+                    bDone.classList.add('hidden');
+                    bDone.classList.remove('inline-flex');
+                }
+            }
+
+            updateActivityTimeline(activeOrders);
+            syncHomeActiveOrderCard();
+
+            // TopUp requests (tetap tampil di aktivitas)
+            let topups = [];
+            try {
+                topups = (adminTopupRequests || []).filter(r =>
+                    state.activityTab === 'active' ? r.status === 'pending' : r.status !== 'pending'
+                );
+            } catch (e) { topups = []; }
+
             if (state.activityTab === 'active') {
-                if (!state.activeOrder) {
+                if (!activeOrders.length && !topups.length) {
                     list.innerHTML = `
-                        <div class="bg-white rounded-2xl p-8 text-center border border-slate-100">
+                        <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-sm">
                             <i class="fa-solid fa-route text-slate-300 text-4xl mb-2"></i>
                             <p class="text-sm font-bold text-slate-700">Tidak ada pesanan aktif</p>
-                            <p class="text-xs text-slate-400 mt-1">Pesan Gonce sekarang dari Beranda.</p>
+                            <p class="text-xs text-slate-400 mt-1">Pesan Gonce sekarang dari Beranda. Status akan terhubung ke Admin.</p>
+                            <button type="button" onclick="switchPage('home')" class="mt-3 inline-flex items-center gap-1.5 bg-[#00AA13] text-white text-xs font-extrabold px-4 py-2 rounded-full shadow-sm">
+                                <i class="fa-solid fa-house"></i> Ke Beranda
+                            </button>
                         </div>`;
                     return;
                 }
-                const o = state.activeOrder;
-                list.innerHTML = `
-                    <div onclick="openTrackingOverlay()" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-2 cursor-pointer">
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs font-extrabold text-emerald-800">${o.service} • ${o.id}</span>
-                            <span class="bg-[#00AA13] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">Berjalan</span>
-                        </div>
-                        <p class="text-xs text-slate-700 font-semibold">${o.pickup} → ${o.dest}</p>
-                        <p class="text-sm font-extrabold text-emerald-700">${formatRp(o.price)}</p>
-                    </div>`;
+                activeOrders.forEach(o => {
+                    const st = String(o.status || 'baru').toLowerCase();
+                    const th = activityServiceTheme(o.service);
+                    const isProses = st === 'proses';
+                    const badge = isProses
+                        ? '<span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Diproses Admin</span>'
+                        : '<span class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Menunggu Admin</span>';
+                    const stepHtml = `
+                        <div class="flex items-center gap-1.5 mt-1">
+                            <span class="w-5 h-5 rounded-full bg-[#00AA13] text-white text-[9px] font-black flex items-center justify-center">✓</span>
+                            <span class="text-[10px] font-bold text-slate-600">Dikirim</span>
+                            <span class="h-px w-4 bg-slate-200"></span>
+                            <span class="w-5 h-5 rounded-full ${isProses ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-500'} text-[9px] font-black flex items-center justify-center">${isProses ? '✓' : '2'}</span>
+                            <span class="text-[10px] font-bold ${isProses ? 'text-amber-700' : 'text-slate-400'}">Proses</span>
+                            <span class="h-px w-4 bg-slate-200"></span>
+                            <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-500 text-[9px] font-black flex items-center justify-center">3</span>
+                            <span class="text-[10px] font-bold text-slate-400">Selesai</span>
+                        </div>`;
+                    list.innerHTML += `
+                        <div class="rounded-2xl border ${th.soft} p-4 shadow-sm space-y-2 bg-white">
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                        <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${th.badge}"><i class="fa-solid ${th.icon} mr-1"></i>${o.service || 'Gonce'}</span>
+                                        ${badge}
+                                    </div>
+                                    <p class="text-xs font-extrabold text-slate-900 mt-1.5">${o.id}</p>
+                                    <p class="text-[11px] text-slate-600 font-medium mt-0.5">${o.pickup || '-'} → ${o.dest || '-'}</p>
+                                </div>
+                                <p class="text-sm font-black ${th.color} shrink-0">${typeof formatRp === 'function' ? formatRp(o.price || 0) : ('Rp ' + (o.price || 0))}</p>
+                            </div>
+                            ${stepHtml}
+                            <div class="flex items-center justify-between pt-1 border-t border-slate-100/80">
+                                <span class="text-[10px] text-slate-400">${o.payment ? ('Bayar: ' + o.payment) : 'Menunggu update Admin'}</span>
+                                <button type="button" onclick="switchPage('activity')" class="text-[10px] font-extrabold text-[#00AA13]">Detail status</button>
+                            </div>
+                        </div>`;
+                });
             } else {
-                orderHistory.forEach(o => {
+                if (!doneOrders.length && !topups.length) {
+                    list.innerHTML = `
+                        <div class="bg-white rounded-2xl p-8 text-center border border-slate-100 shadow-sm">
+                            <i class="fa-solid fa-clipboard-check text-slate-300 text-4xl mb-2"></i>
+                            <p class="text-sm font-bold text-slate-700">Belum ada pesanan selesai</p>
+                            <p class="text-xs text-slate-400 mt-1">Setelah Admin menekan Selesai, pesanan muncul di sini.</p>
+                        </div>`;
+                }
+                doneOrders.forEach(o => {
+                    const th = activityServiceTheme(o.service);
+                    const dateStr = o.date || (o.createdAt ? new Date(o.createdAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : '-');
                     list.innerHTML += `
                         <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-2">
-                            <div class="flex justify-between items-center">
-                                <span class="text-xs font-extrabold text-slate-800">${o.service} • ${o.id}</span>
-                                <span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded-full">Selesai</span>
+                            <div class="flex justify-between items-center gap-2">
+                                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+                                    <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${th.badge}"><i class="fa-solid ${th.icon} mr-1"></i>${o.service || 'Gonce'}</span>
+                                    <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-full">Selesai</span>
+                                </div>
+                                <span class="text-xs font-extrabold text-slate-500 shrink-0">${o.id}</span>
                             </div>
-                            <p class="text-xs text-slate-600 font-medium">${o.pickup} → ${o.dest}</p>
+                            <p class="text-xs text-slate-600 font-medium">${o.pickup || '-'} → ${o.dest || '-'}</p>
                             <div class="flex justify-between items-center pt-1 border-t border-slate-100">
-                                <span class="text-[10px] text-slate-400">${o.date}</span>
+                                <span class="text-[10px] text-slate-400">${dateStr}</span>
                                 <div class="flex items-center gap-2">
                                     <span class="text-[11px] font-bold text-amber-500"><i class="fa-solid fa-star"></i> ${o.rating || 5}</span>
-                                    <span class="text-xs font-extrabold text-[#00AA13]">${formatRp(o.price)}</span>
+                                    <span class="text-xs font-extrabold text-[#00AA13]">${typeof formatRp === 'function' ? formatRp(o.price || 0) : ('Rp ' + (o.price || 0))}</span>
                                 </div>
                             </div>
                         </div>`;
                 });
             }
+
+            // append topups
+            topups.forEach(r => {
+                const isPending = r.status === 'pending';
+                const isApproved = r.status === 'approved';
+                const badgeCls = isPending ? 'bg-amber-100 text-amber-800' : isApproved ? 'bg-emerald-100 text-[#00AA13]' : 'bg-red-100 text-red-600';
+                const label = isPending ? 'Menunggu Admin' : isApproved ? 'Disetujui' : 'Ditolak';
+                list.innerHTML += `
+                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-1.5">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-800">Top Up GoncePay • ${r.id}</span>
+                            <span class="${badgeCls} text-[10px] font-bold px-2 py-0.5 rounded-full">${label}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500">${r.method || '-'} • ${r.isoDate || ''} ${r.time || ''}</p>
+                        <p class="text-sm font-extrabold text-[#00AA13]">${typeof formatRp === 'function' ? formatRp(r.amount || 0) : ('Rp ' + (r.amount || 0))}</p>
+                    </div>`;
+            });
         }
 
         // ==================== MITRA CHOICE, LOGIN & PIN ====================
@@ -6148,40 +6699,8 @@ function submitMitraLoginForm(e) {
             _renderAdminSaldoPageBase();
         };
 
-        const _renderActivityBase = renderActivity;
-        renderActivity = function() {
-            _renderActivityBase();
-            const list = document.getElementById('activity-list');
-            if (!list) return;
+        // renderActivity sudah terintegrasi dengan adminOrders + TopUp
 
-            const items = adminTopupRequests.filter(r =>
-                state.activityTab === 'active' ? r.status === 'pending' : r.status !== 'pending'
-            );
-            if (!items.length) return;
-
-            if (state.activityTab === 'active' && !state.activeOrder) {
-                list.innerHTML = '';
-            }
-
-            items.forEach(r => {
-                const isPending = r.status === 'pending';
-                const isApproved = r.status === 'approved';
-                const badgeCls = isPending
-                    ? 'bg-amber-100 text-amber-800'
-                    : isApproved ? 'bg-emerald-100 text-[#00AA13]' : 'bg-red-100 text-red-600';
-                const label = isPending ? 'Menunggu Admin' : isApproved ? 'Disetujui' : 'Ditolak';
-
-                list.innerHTML += `
-                    <div class="bg-white border border-slate-100 rounded-2xl p-4 shadow-sm space-y-1.5">
-                        <div class="flex justify-between items-center">
-                            <span class="text-xs font-extrabold text-slate-800">Top Up GoncePay • ${r.id}</span>
-                            <span class="${badgeCls} text-[10px] font-bold px-2 py-0.5 rounded-full">${label}</span>
-                        </div>
-                        <p class="text-[11px] text-slate-500">${r.method} • ${r.isoDate} ${r.time}</p>
-                        <p class="text-sm font-extrabold text-[#00AA13]">${formatRp(r.amount)}</p>
-                    </div>`;
-            });
-        };
 
         // ==================== INIT ====================
         window.onload = function() {
@@ -10527,6 +11046,7 @@ setInterval(function(){
       try {
         if (!Array.isArray(state.orderHistory)) state.orderHistory = [];
         state.orderHistory.unshift(Object.assign({}, state.activeOrder, { status: 'whatsapp', statusText: 'Dikirim via WhatsApp' }));
+                try { if (typeof pushAdminOrderFromActive === 'function') pushAdminOrderFromActive(state.activeOrder); } catch(e){}
         if (typeof renderActivity === 'function') renderActivity();
         if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
       } catch (e) {}
