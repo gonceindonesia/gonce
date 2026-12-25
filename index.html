@@ -474,7 +474,7 @@
                             <div class="relative z-10">
                                 <span class="bg-emerald-400/20 text-emerald-300 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Spesial Hari Ini</span>
                                 <h3 class="font-black text-lg mt-2 leading-tight">Potongan Rp15.000</h3>
-                                <p class="text-xs text-slate-300 mt-1">Gunakan kode <b class="text-yellow-300">KITAAMAN</b> untuk naik Mobil.</p>
+                                <p class="text-xs text-slate-300 mt-1">Klaim voucher di menu Promo untuk potongan perjalanan.</p>
                             </div>
                             <i class="fa-solid fa-ticket text-white/10 text-7xl absolute -bottom-3 -right-2"></i>
                         </div>
@@ -570,10 +570,10 @@
 
                 <!-- Kartu Identitas -->
                 <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
-                    <img id="profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=DadangHermawan" alt="Avatar" class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 object-cover shrink-0">
+                    <img id="profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Pengguna" alt="Avatar" class="w-16 h-16 rounded-full bg-emerald-50 border-2 border-emerald-400 object-cover shrink-0">
                     <div class="min-w-0 flex-1">
-                        <h2 id="profile-name" class="font-extrabold text-lg text-slate-800 truncate">Dadang Hermawan</h2>
-                        <p id="profile-phone" class="text-xs text-slate-500 mt-0.5">081218649207</p>
+                        <h2 id="profile-name" class="font-extrabold text-lg text-slate-800 truncate">Pengguna</h2>
+                        <p id="profile-phone" class="text-xs text-slate-500 mt-0.5">-</p>
                         <span id="profile-badge" class="inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full">
                             <i class="fa-solid fa-crown text-[9px]"></i> Member
                         </span>
@@ -1160,7 +1160,7 @@
                         <h2 class="font-extrabold text-sm text-slate-900">Pengaturan Google Maps API</h2>
                         <div class="space-y-1">
                             <label class="font-bold text-slate-700">API Key</label>
-                            <input id="admin-gmaps-key-input" type="text" value="AIzaSyDemoGonceMapsKey2026" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
+                            <input id="admin-gmaps-key-input" type="text" value="" placeholder="Masukkan API Key Google Maps" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
                         </div>
                         <div class="bg-emerald-50 border border-emerald-200/70 rounded-xl p-3 space-y-1">
                             <p id="admin-gmaps-status-1" class="text-[11px] font-bold text-[#00AA13]">Google Maps API aktif &amp; siap digunakan.</p>
@@ -1364,7 +1364,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center justify-between gap-2">
-                                <h2 id="drv-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Dadang Hermawan</h2>
+                                <h2 id="drv-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Pengguna</h2>
                                 <span id="drv-dash-badge" class="shrink-0 inline-flex items-center gap-1 bg-slate-100 text-slate-500 text-[10px] font-bold px-2.5 py-1 rounded-full">
                                     <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> OFFLINE
                                 </span>
@@ -1497,7 +1497,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center justify-between gap-2">
-                                <h2 id="food-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Kedai Mbak Yanti</h2>
+                                <h2 id="food-dash-name" class="font-extrabold text-lg text-slate-800 truncate">Mitra Food</h2>
                                 <span id="food-dash-badge" class="shrink-0 inline-flex items-center gap-1 bg-emerald-50 text-[#00AA13] text-[10px] font-bold px-2.5 py-1 rounded-full">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> BUKA
                                 </span>
@@ -2502,7 +2502,7 @@
                         <div class="flex items-center gap-3">
                             <img id="driver-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=AgusDriver" class="w-12 h-12 rounded-full bg-emerald-100 border border-emerald-300">
                             <div>
-                                <h4 id="driver-name" class="font-bold text-sm text-slate-800">Agus Setiawan</h4>
+                                <h4 id="driver-name" class="font-bold text-sm text-slate-800">Driver</h4>
                                 <p id="driver-plate" class="text-xs text-slate-500 font-semibold">L 4829 XY • Honda Beat</p>
                                 <p class="text-xs text-amber-500 font-bold"><i class="fa-solid fa-star"></i> <span id="driver-rating">4.9</span></p>
                             </div>
@@ -2588,7 +2588,7 @@
 
                 <div class="space-y-1 text-xs">
                     <label class="font-bold text-slate-700">Catatan / Nama Pengirim</label>
-                    <input id="topup-note" type="text" placeholder="Contoh: Transfer a.n Budi Santoso" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-[#00AA13]">
+                    <input id="topup-note" type="text" placeholder="Contoh: Transfer a.n. nama Anda" class="w-full border border-slate-200 rounded-xl px-3 py-2 outline-none focus:border-[#00AA13]">
                 </div>
 
                 <button type="button" onclick="submitTopUpRequest()" class="w-full bg-[#00AA13] hover:bg-[#00880F] text-white font-extrabold text-xs py-3 rounded-2xl shadow-md transition active:scale-95">
@@ -2620,7 +2620,7 @@
                     <label class="flex items-start gap-2.5 bg-red-50 border border-red-200/80 rounded-xl p-3 cursor-pointer">
                         <input id="edit-store-featured" type="checkbox" class="mt-0.5 accent-red-600 w-4 h-4 rounded">
                         <span class="text-[11px] font-bold text-red-700 leading-snug">
-                            Rekomendasikan Toko ini (Posisi Paling Atas + Label Merah "Terlaris")
+                            Rekomendasi prioritaskan teratas — tampil label merah <b class="text-white bg-red-600 px-1.5 py-0.5 rounded">Terlaris</b>
                         </span>
                     </label>
 
@@ -2717,7 +2717,49 @@
                     </div>
 
                     <!-- Poster / Daftar Menu Mitra Food -->
-                    <div class="space-y-1.5 pt-1">
+                    
+                    
+                    <!-- Member Aktif Mitra Food (per bulan) — diatur Admin -->
+                    <div class="space-y-2 border border-emerald-200 rounded-2xl p-3 bg-emerald-50/60">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <label class="font-extrabold text-slate-800 text-[12px] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-crown text-amber-500"></i> Member Aktif Mitra
+                                </label>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Langganan aktif per bulan — dikontrol Admin</p>
+                            </div>
+                            <span id="edit-store-member-badge" class="text-[9px] font-black px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">NONAKTIF</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" onclick="extendStoreMembership(1)" class="py-2 rounded-xl text-[10px] font-extrabold bg-white border border-emerald-200 text-[#00AA13] hover:bg-emerald-50">+1 Bulan</button>
+                            <button type="button" onclick="extendStoreMembership(3)" class="py-2 rounded-xl text-[10px] font-extrabold bg-white border border-emerald-200 text-[#00AA13] hover:bg-emerald-50">+3 Bulan</button>
+                            <button type="button" onclick="extendStoreMembership(12)" class="py-2 rounded-xl text-[10px] font-extrabold bg-white border border-emerald-200 text-[#00AA13] hover:bg-emerald-50">+12 Bulan</button>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input id="edit-store-member-until" type="date" class="flex-1 border border-slate-200 rounded-xl px-3 py-2 text-[11px] font-medium outline-none focus:border-[#00AA13] bg-white">
+                            <button type="button" onclick="applyStoreMembershipDate()" class="px-3 py-2 rounded-xl text-[10px] font-extrabold bg-[#00AA13] text-white">Set Tanggal</button>
+                            <button type="button" onclick="clearStoreMembership()" class="px-3 py-2 rounded-xl text-[10px] font-bold bg-slate-100 text-slate-600">Hapus</button>
+                        </div>
+                        <p id="edit-store-member-hint" class="text-[10px] text-slate-500">Belum ada langganan aktif.</p>
+                    </div>
+
+<!-- Jam Operasional Toko (Admin Mitra) -->
+                    <div class="space-y-2 border border-slate-200 rounded-2xl p-3 bg-slate-50/80">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <label class="font-extrabold text-slate-800 text-[12px] flex items-center gap-1.5"><i class="fa-solid fa-clock text-[#00AA13]"></i> Jam Operasional</label>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Atur jam buka–tutup per hari untuk Mitra Food</p>
+                            </div>
+                            <button type="button" onclick="applyHoursToAllDays&&applyHoursToAllDays()" class="text-[10px] font-bold text-[#00AA13] bg-white border border-emerald-200 px-2 py-1 rounded-lg">Salin ke semua hari</button>
+                        </div>
+                        <label class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 cursor-pointer">
+                            <input id="edit-store-manual-off" type="checkbox" class="accent-red-600 w-4 h-4">
+                            <span class="text-[11px] font-bold text-slate-700">Tutup manual (sembunyikan toko)</span>
+                        </label>
+                        <div id="edit-store-hours-list" class="space-y-1.5"></div>
+                    </div>
+
+<div class="space-y-1.5 pt-1">
                         <label class="font-bold text-slate-700">Poster / Daftar Menu Mitra Food (0–10 gambar)</label>
                         <input id="edit-store-posters-input" type="file" accept="image/*" multiple onchange="handleEditStorePosters(event)" class="w-full border border-slate-200 rounded-xl p-1.5 text-[11px] file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-700 file:font-bold">
                         <div id="poster-preview-box" class="grid grid-cols-3 gap-2 mt-2"></div>
@@ -2871,7 +2913,7 @@
                 <form id="user-register-form" onsubmit="submitUserRegister(event)" class="space-y-3 text-xs hidden">
                     <div class="space-y-1">
                         <label class="font-bold text-slate-700">Nama Lengkap</label>
-                        <input id="user-reg-name" type="text" required placeholder="Contoh: Budi Santoso" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
+                        <input id="user-reg-name" type="text" required placeholder="Contoh: Nama Lengkap" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 outline-none focus:border-[#00AA13] font-medium text-slate-800">
                     </div>
                     <div class="space-y-1">
                         <label class="font-bold text-slate-700">Nomor HP</label>
@@ -2967,7 +3009,7 @@
 
         function isDemoMitraStore(s) {
             if (!s || !s.name) return false;
-            const demoNames = ['kedai mbak yanti', 'sederhana chicken', 'bakso pak kumis'];
+            const demoNames = ['kedai mbak yanti', 'sederhana chicken', 'bakso pak kumis', 'tomoro', 'kopi kenangan'];
             const n = String(s.name).toLowerCase().trim();
             if (demoNames.includes(n)) return true;
             // id demo lama 1–3 tanpa flag real
@@ -3093,17 +3135,10 @@
             { name: 'Kenjeran Park', x: 345, y: 55 }
         ];
 
-        let vouchers = [
-            { code: 'RIDE5K', title: 'Diskon Gonride Rp5.000', desc: 'Berlaku perjalanan motor min. Rp10.000', discount: 5000, service: 'gonride', quota: 100, sisa: 100, minOrder: 10000, claimed: false },
-            { code: 'FOOD10K', title: 'Ongkir Gonfood Rp10.000', desc: 'Potongan ongkir pesanan makanan', discount: 10000, service: 'gonfood', quota: 50, sisa: 50, minOrder: 0, claimed: false },
-            { code: 'CAR15K', title: 'Potongan Goncar Rp15.000', desc: 'Naik mobil lebih hemat', discount: 15000, service: 'goncar', quota: 30, sisa: 30, minOrder: 20000, claimed: false }
-        ];
+        let vouchers = []; // tanpa voucher demo — Admin menambah di menu Voucher
         let adminVoucherTab = 'gonride';
 
-        let orderHistory = [
-            { id: 'ORD-8821', service: 'Ojek Motor', pickup: 'Stasiun Gubeng', dest: 'Tunjungan Plaza', price: 14000, date: 'Hari ini, 09:15', rating: 5 },
-            { id: 'ORD-8790', service: 'Mobil', pickup: 'Galaxy Mall', dest: 'ITS Sukolilo', price: 38000, date: 'Kemarin, 18:40', rating: 5 }
-        ];
+        let orderHistory = []; // tanpa aktivitas demo
 
         let drivers = []; // fallback kosong
 
@@ -3238,16 +3273,7 @@
 
 
         // ==================== MANAJEMEN PENGGUNA (ADMIN) ====================
-        let adminUsersData = [
-            { id: 1, name: 'Budi Santoso', phone: '0812-3456-7890', balance: 125000, seed: 'BudiSantoso', tier: 'Gold' },
-            { id: 2, name: 'Siti Rahmawati', phone: '0813-8821-4401', balance: 240000, seed: 'SitiRahma', tier: 'Gold' },
-            { id: 3, name: 'Rizky Pratama', phone: '0857-2291-1182', balance: 55000, seed: 'RizkyPratama', tier: 'Silver' },
-            { id: 4, name: 'Dewi Lestari', phone: '0821-6640-9012', balance: 380000, seed: 'DewiLestari', tier: 'Platinum' },
-            { id: 5, name: 'Fajar Nugroho', phone: '0819-4002-7731', balance: 18500, seed: 'FajarNugroho', tier: 'Member' },
-            { id: 6, name: 'Nadia Kusuma', phone: '0878-5120-3349', balance: 172000, seed: 'NadiaKusuma', tier: 'Gold' },
-            { id: 7, name: 'Wahyu Hidayat', phone: '0852-9014-6620', balance: 94000, seed: 'WahyuHidayat', tier: 'Silver' },
-            { id: 8, name: 'Ayu Wulandari', phone: '0812-7741-2098', balance: 310000, seed: 'AyuWulandari', tier: 'Platinum' }
-        ];
+        let adminUsersData = []; // tanpa data demo
 
         let adminUsersPage = 0;
         const adminUsersPerPage = 5;
@@ -3579,12 +3605,7 @@
         let adminOrderTab = 'baru';
         let adminOrderServiceFilter = 'all';
         // Sumber utama konfirmasi admin — status: baru | proses | selesai
-        let adminOrders = [
-            { id: 'ORD-9201', service: 'Gonride', pickup: 'Stasiun Gubeng', dest: 'Tunjungan Plaza', price: 14000, pemesan: 'Budi Santoso', payment: 'Tunai', note: '-', status: 'baru', createdAt: Date.now() - 3600000 },
-            { id: 'ORD-9202', service: 'Gonfood', pickup: 'Kedai Mbak Yanti', dest: 'Jl. Basuki Rahmat', price: 12000, pemesan: 'Siti Rahmawati', payment: 'GoncePay', note: '1 Nasi Goreng + Es Teh', status: 'baru', createdAt: Date.now() - 1800000 },
-            { id: 'ORD-9203', service: 'Goncar', pickup: 'Galaxy Mall', dest: 'ITS Sukolilo', price: 42000, pemesan: 'Dewi Lestari', payment: 'Tunai', note: '-', status: 'proses', createdAt: Date.now() - 7200000 },
-            { id: 'ORD-9190', service: 'Gonsen', pickup: 'Wonokromo', dest: 'Kenjeran Park', price: 22000, pemesan: 'Rizky Pratama', payment: 'Tunai', note: 'Paket dokumen', status: 'selesai', createdAt: Date.now() - 86400000 }
-        ];
+        let adminOrders = []; // tanpa pesanan demo
 
         function normalizeAdminServiceKey(svc) {
             const s = String(svc || '').toLowerCase();
@@ -3805,29 +3826,11 @@
         let adminRiwayatPage = 0;
         const adminRiwayatPerPage = 4;
 
-        let adminDriverOrderHistory = [
-            { id: 'ORD-9101', driver: 'Agus Setiawan', service: 'Gonride', route: 'Stasiun Gubeng → Tunjungan Plaza', price: 14000, isoDate: '2026-12-20', time: '14:15', status: 'Selesai' },
-            { id: 'ORD-9098', driver: 'Slamet Riyadi', service: 'Gonride', route: 'Galaxy Mall → ITS Sukolilo', price: 18500, isoDate: '2026-12-19', time: '10:30', status: 'Selesai' },
-            { id: 'ORD-9084', driver: 'Hendra Wijaya', service: 'Goncar', route: 'Bungurasih → Tunjungan Plaza', price: 42000, isoDate: '2026-11-28', time: '16:45', status: 'Selesai' },
-            { id: 'ORD-9051', driver: 'Rudi Hartono', service: 'Gonsen', route: 'Wonokromo → Kenjeran Park', price: 22000, isoDate: '2026-11-12', time: '09:10', status: 'Selesai' },
-            { id: 'ORD-8912', driver: 'Agus Setiawan', service: 'Gonride', route: 'ITS Sukolilo → Galaxy Mall', price: 13000, isoDate: '2025-12-20', time: '11:20', status: 'Selesai' }
-        ];
+        let adminDriverOrderHistory = []; // tanpa order demo
 
-        let adminTopupHistory = [
-            { id: 'TOP-301', name: 'Budi Santoso', role: 'Pengguna', amount: 50000, type: 'Tambah', isoDate: '2026-12-20', time: '13:05' },
-            { id: 'TOP-299', name: 'Agus Setiawan', role: 'Mitra Driver', amount: 100000, type: 'Tambah', isoDate: '2026-12-18', time: '08:40' },
-            { id: 'TOP-285', name: 'Kedai Mbak Yanti', role: 'Mitra Food', amount: 25000, type: 'Kurang', isoDate: '2026-11-25', time: '19:15' },
-            { id: 'TOP-270', name: 'Siti Rahmawati', role: 'Pengguna', amount: 75000, type: 'Tambah', isoDate: '2026-10-14', time: '12:50' },
-            { id: 'TOP-240', name: 'Rizky Pratama', role: 'Pengguna', amount: 25000, type: 'Tambah', isoDate: '2025-12-05', time: '15:00' }
-        ];
+        let adminTopupHistory = []; // tanpa riwayat topup demo
 
-        let adminUserOrderHistory = [
-            { id: 'ORD-9101', user: 'Budi Santoso', service: 'Gonride', route: 'Stasiun Gubeng → Tunjungan Plaza', price: 14000, isoDate: '2026-12-20', time: '14:15' },
-            { id: 'ORD-9098', user: 'Siti Rahmawati', service: 'Gonride', route: 'Galaxy Mall → ITS Sukolilo', price: 18500, isoDate: '2026-12-19', time: '10:30' },
-            { id: 'ORD-9084', user: 'Dewi Lestari', service: 'Goncar', route: 'Bungurasih → Tunjungan Plaza', price: 42000, isoDate: '2026-11-28', time: '16:45' },
-            { id: 'ORD-9051', user: 'Rizky Pratama', service: 'Gonsen', route: 'Wonokromo → Kenjeran Park', price: 22000, isoDate: '2026-11-12', time: '09:10' },
-            { id: 'ORD-8912', user: 'Fajar Nugroho', service: 'Gonfood', route: 'Beli Kopi → Jl. Basuki Rahmat', price: 8000, isoDate: '2025-12-20', time: '11:20' }
-        ];
+        let adminUserOrderHistory = []; // tanpa order demo
 
         function switchAdminRiwayatTab(tab) {
             adminRiwayatTab = tab;
@@ -6352,7 +6355,7 @@ function submitMitraLoginForm(e) {
                 let acc = registeredDrivers.find(d => (d.phone === phone || d.phone === phone.replace(/\D/g,'')) && d.pin === pin);
                 if (!acc && pin === mitraPins.driver) {
                     acc = registeredDrivers[0] || {
-                        name: 'Dadang Hermawan',
+                        name: 'Pengguna',
                         code: 'GNC-000004',
                         vehicle: 'Motor (Ride & Gonsen)',
                         area: 'Bojonegoro Kecamatan Balen',
@@ -6390,7 +6393,7 @@ function submitMitraLoginForm(e) {
                     // cocokkan dari mitraStores jika ada
                     const store = (mitraStores || []).find(s => s.wa === phone) || (mitraStores || [])[0];
                     acc = registeredFoodStores[0] || {
-                        name: store ? store.name : 'Kedai Mbak Yanti',
+                        name: store ? store.name : 'Mitra Food',
                         category: store ? (store.category || 'Mitra Food') : 'Makanan Berat',
                         address: store ? (store.address || 'Surabaya') : 'Jl. Basuki Rahmat, Surabaya',
                         wa: phone,
@@ -7925,7 +7928,7 @@ if (typeof shrinkImage !== 'undefined') shrinkImage = amanJernih;
   function loadSavedStores(){
     try {
       if (typeof purgeDemoMitraStores === 'function') purgeDemoMitraStores();
-      const demoNames = ['kedai mbak yanti', 'sederhana chicken', 'bakso pak kumis'];
+      const demoNames = ['kedai mbak yanti', 'sederhana chicken', 'bakso pak kumis', 'tomoro', 'kopi kenangan'];
       const saved = JSON.parse(localStorage.getItem('gonce_added_stores') || '[]');
       if (!Array.isArray(saved)) return;
       const cleaned = saved.filter(s => s && s.name && !demoNames.includes(String(s.name).toLowerCase().trim()));
@@ -10673,13 +10676,9 @@ window.addEventListener('load', () => {
         // migrate default vouchers if still old codes
         if(typeof vouchers!=='undefined' && Array.isArray(vouchers)){
           const hasOld=vouchers.some(v=>/KITAHEMAT|KITAAMAN|KIRIMHOKI/.test(String(v.code||'')));
-          if(hasOld && !vouchers.some(v=>v.code==='RIDE5K')){
+          if(false && hasOld && !vouchers.some(v=>v.code==='RIDE5K')){
             vouchers.length=0;
-            vouchers.push(
-              {code:'RIDE5K',title:'Diskon Gonride Rp5.000',desc:'Berlaku perjalanan motor min. Rp10.000',discount:5000,service:'gonride',quota:100,sisa:100,minOrder:10000,claimed:false},
-              {code:'FOOD10K',title:'Ongkir Gonfood Rp10.000',desc:'Potongan ongkir pesanan makanan',discount:10000,service:'gonfood',quota:50,sisa:50,minOrder:0,claimed:false},
-              {code:'CAR15K',title:'Potongan Goncar Rp15.000',desc:'Naik mobil lebih hemat',discount:15000,service:'goncar',quota:30,sisa:30,minOrder:20000,claimed:false}
-            );
+            /* vouchers demo tidak di-seed ulang */
           }
           ensureVouchersNormalized();
         }
@@ -11346,14 +11345,11 @@ setInterval(function(){
       try {
         if (typeof vouchers === 'undefined' || !Array.isArray(vouchers)) return;
         const codes = vouchers.map(v => String(v.code||'').toUpperCase());
-        const defaults = [
-          {code:'RIDE5K',title:'Diskon Gonride Rp5.000',desc:'Berlaku perjalanan motor min. Rp10.000',discount:5000,service:'gonride',quota:100,sisa:100,minOrder:10000,claimed:false},
-          {code:'FOOD10K',title:'Ongkir Gonfood Rp10.000',desc:'Potongan ongkir pesanan makanan',discount:10000,service:'gonfood',quota:50,sisa:50,minOrder:0,claimed:false},
-          {code:'CAR15K',title:'Potongan Goncar Rp15.000',desc:'Naik mobil lebih hemat',discount:15000,service:'goncar',quota:30,sisa:30,minOrder:20000,claimed:false}
-        ];
-        defaults.forEach(d => {
-          if (!codes.includes(d.code)) vouchers.push(Object.assign({}, d));
-        });
+        const defaults = []; // voucher demo dimatikan
+        /* defaults voucher demo dinonaktifkan */
+        // defaults.forEach(d => {
+        //   if (!codes.includes(d.code)) vouchers.push(Object.assign({}, d));
+        // });
         if (typeof ensureVouchersNormalized === 'function') ensureVouchersNormalized();
         if (typeof renderPromos === 'function') renderPromos();
         if (typeof renderAdminVouchers === 'function') renderAdminVouchers();
@@ -11362,5 +11358,906 @@ setInterval(function(){
   });
 
   console.log('Gonce: voucher unified fix aktif');
+})();
+</script>
+
+<script>
+/* ===== GONCE FIX: Jam Operasional + Terlaris + Langganan Member ===== */
+(function(){
+  const DAY_NAMES = ['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'];
+
+  function ensureHoursUI(){
+    const list = document.getElementById('edit-store-hours-list');
+    if (!list) return;
+    if (list.children.length) return;
+    list.innerHTML = DAY_NAMES.map((name, idx) => `
+      <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2 py-1.5">
+        <span class="w-14 text-[10px] font-extrabold text-slate-700 shrink-0">${name}</span>
+        <input id="hour-open-${idx}" type="time" value="08:00" class="flex-1 border border-slate-200 rounded-lg px-1 py-1 text-[10px] outline-none focus:border-[#00AA13]">
+        <span class="text-[9px] text-slate-400">–</span>
+        <input id="hour-close-${idx}" type="time" value="21:00" class="flex-1 border border-slate-200 rounded-lg px-1 py-1 text-[10px] outline-none focus:border-[#00AA13]">
+        <label class="flex items-center gap-1 text-[9px] font-bold text-slate-500 shrink-0">
+          <input id="hour-off-${idx}" type="checkbox" class="accent-red-600"> Tutup
+        </label>
+      </div>`).join('');
+  }
+
+  window.applyHoursToAllDays = function(){
+    const o = document.getElementById('hour-open-0')?.value || '08:00';
+    const c = document.getElementById('hour-close-0')?.value || '21:00';
+    const off = !!document.getElementById('hour-off-0')?.checked;
+    for (let i = 1; i < 7; i++) {
+      const oi = document.getElementById('hour-open-'+i);
+      const ci = document.getElementById('hour-close-'+i);
+      const fi = document.getElementById('hour-off-'+i);
+      if (oi) oi.value = o;
+      if (ci) ci.value = c;
+      if (fi) fi.checked = off;
+    }
+    if (typeof showToast === 'function') showToast('Jam Senin disalin ke semua hari', 'info');
+  };
+
+  function readHoursFromForm(){
+    return DAY_NAMES.map((_, i) => ({
+      open: document.getElementById('hour-open-'+i)?.value || '08:00',
+      close: document.getElementById('hour-close-'+i)?.value || '21:00',
+      off: !!document.getElementById('hour-off-'+i)?.checked
+    }));
+  }
+
+  function fillHoursForm(hours){
+    ensureHoursUI();
+    const arr = Array.isArray(hours) && hours.length ? hours : null;
+    for (let i = 0; i < 7; i++) {
+      const h = arr && arr[i] ? arr[i] : { open: '08:00', close: '21:00', off: false };
+      const oi = document.getElementById('hour-open-'+i);
+      const ci = document.getElementById('hour-close-'+i);
+      const fi = document.getElementById('hour-off-'+i);
+      if (oi) oi.value = h.open || '08:00';
+      if (ci) ci.value = h.close || '21:00';
+      if (fi) fi.checked = !!h.off;
+    }
+  }
+
+  function formatHoursShort(hours){
+    if (!Array.isArray(hours) || !hours.length) return 'Jam belum diatur';
+    const openDays = hours.filter(h => !h.off);
+    if (!openDays.length) return 'Libur / Tutup';
+    const first = openDays[0];
+    const same = openDays.every(h => h.open === first.open && h.close === first.close);
+    if (same && openDays.length === 7) return first.open + '–' + first.close + ' (setiap hari)';
+    if (same) return first.open + '–' + first.close + ' (' + openDays.length + ' hari)';
+    return openDays.length + ' hari buka';
+  }
+
+  // Patch renderAdminStores to show Terlaris + jam
+  function patchRenderAdminStores(){
+    if (typeof renderAdminStores !== 'function' || renderAdminStores.__terlarisFix) return;
+    const orig = renderAdminStores;
+    window.renderAdminStores = function(){
+      // sort featured first
+      try {
+        if (Array.isArray(mitraStores)) {
+          mitraStores.sort((a,b) => (b.featured?1:0) - (a.featured?1:0));
+        }
+      } catch(e){}
+      orig.apply(this, arguments);
+      try {
+        const list = document.getElementById('admin-store-list');
+        if (!list) return;
+        list.querySelectorAll('[data-store-id], .border.border-slate-100.rounded-xl').forEach(()=>{});
+        // rebuild cards with badges if we can map by name
+        const cards = list.children;
+        Array.from(cards).forEach(card => {
+          const nameEl = card.querySelector('p.text-xs.font-extrabold, p.font-extrabold');
+          if (!nameEl) return;
+          const name = nameEl.textContent.trim();
+          const store = (mitraStores||[]).find(s => s.name === name);
+          if (!store) return;
+          // Terlaris badge
+          if (store.featured && !card.querySelector('.gonce-terlaris-badge')) {
+            const badge = document.createElement('span');
+            badge.className = 'gonce-terlaris-badge inline-flex items-center bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full ml-1';
+            badge.textContent = 'Terlaris';
+            nameEl.appendChild(document.createTextNode(' '));
+            nameEl.appendChild(badge);
+          }
+          // hours line
+          if (!card.querySelector('.gonce-hours-line')) {
+            const line = document.createElement('p');
+            line.className = 'gonce-hours-line text-[10px] text-slate-500 mt-0.5';
+            line.innerHTML = '<i class="fa-regular fa-clock text-[9px]"></i> ' + formatHoursShort(store.hours);
+            const sub = nameEl.parentElement;
+            if (sub) sub.appendChild(line);
+          }
+        });
+      } catch(e){}
+    };
+    renderAdminStores.__terlarisFix = true;
+  }
+
+  // Ensure Terlaris badge on Gonfood cards
+  function injectTerlarisOnGonfood(){
+    try {
+      const root = document.getElementById('page-gonfood') || document.getElementById('gonfood-list') || document.body;
+      const stores = (typeof gonfoodStoresData !== 'undefined' && Array.isArray(gonfoodStoresData)) ? gonfoodStoresData : [];
+      const featuredNames = new Set(
+        (typeof mitraStores !== 'undefined' ? mitraStores : [])
+          .filter(s => s && s.featured)
+          .map(s => String(s.name||'').toLowerCase())
+      );
+      stores.forEach(s => { if (s && s.featured) featuredNames.add(String(s.name||'').toLowerCase()); });
+
+      document.querySelectorAll('#page-gonfood [class*="rounded"], #gonfood-store-list [class*="rounded"], #page-nearby [class*="rounded"]').forEach(card => {
+        const title = card.querySelector('p.font-extrabold, h3, .font-bold, .font-black');
+        if (!title || title.querySelector('.gonce-terlaris-badge')) return;
+        const t = title.textContent.trim().toLowerCase();
+        if (!featuredNames.has(t) && ![...featuredNames].some(n => t.includes(n) || n.includes(t))) return;
+        const badge = document.createElement('span');
+        badge.className = 'gonce-terlaris-badge ml-1.5 inline-flex items-center bg-red-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full align-middle';
+        badge.textContent = 'Terlaris';
+        title.appendChild(badge);
+      });
+    } catch(e){}
+  }
+
+  // Hook open/edit modal to fill hours
+  function patchOpenEdit(){
+    if (typeof openEditStoreModal !== 'function') return;
+    if (openEditStoreModal.__hoursFix) return;
+    const orig = openEditStoreModal;
+    window.openEditStoreModal = function(id){
+      const r = orig.apply(this, arguments);
+      setTimeout(function(){
+        ensureHoursUI();
+        try {
+          const s = (mitraStores||[]).find(x => String(x.id) === String(id) || String(x.id) === String(editingStoreId));
+          fillHoursForm(s && s.hours);
+          const feat = document.getElementById('edit-store-featured');
+          if (feat && s) feat.checked = !!s.featured;
+          const off = document.getElementById('edit-store-manual-off');
+          if (off && s) off.checked = s.active === false;
+        } catch(e){}
+      }, 80);
+      return r;
+    };
+    openEditStoreModal.__hoursFix = true;
+  }
+
+  if (typeof addNewMitraStore === 'function' && !addNewMitraStore.__hoursFix) {
+    const _add = addNewMitraStore;
+    window.addNewMitraStore = function(){
+      const r = _add.apply(this, arguments);
+      setTimeout(function(){ ensureHoursUI(); fillHoursForm(null); }, 80);
+      return r;
+    };
+    addNewMitraStore.__hoursFix = true;
+  }
+
+  // Patch save to persist hours + featured sort
+  function patchSave(){
+    if (typeof saveEditStore !== 'function' || saveEditStore.__hoursFix) return;
+    const orig = saveEditStore;
+    window.saveEditStore = function(){
+      // attach hours onto store after original save via interception
+      const hours = readHoursFromForm();
+      const featured = !!document.getElementById('edit-store-featured')?.checked;
+      const name = (document.getElementById('edit-store-name')?.value || '').trim();
+      const r = orig.apply(this, arguments);
+      try {
+        setTimeout(function(){
+          if (!name || typeof mitraStores === 'undefined') return;
+          const s = mitraStores.find(x => x.name === name) || mitraStores[0];
+          if (s) {
+            s.hours = hours;
+            s.featured = featured;
+            if (featured) {
+              const i = mitraStores.indexOf(s);
+              if (i > 0) { mitraStores.splice(i,1); mitraStores.unshift(s); }
+            }
+            // sync gonfood
+            if (typeof gonfoodStoresData !== 'undefined') {
+              let f = gonfoodStoresData.find(x => String(x.id)===String(s.id) || x.name===s.name);
+              if (f) {
+                f.featured = featured;
+                f.hours = hours;
+                if (featured) {
+                  const j = gonfoodStoresData.indexOf(f);
+                  if (j > 0) { gonfoodStoresData.splice(j,1); gonfoodStoresData.unshift(f); }
+                }
+              }
+            }
+            if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal();
+            if (typeof renderAdminStores === 'function') renderAdminStores();
+            if (typeof renderGonfoodStores === 'function') renderGonfoodStores();
+            injectTerlarisOnGonfood();
+          }
+        }, 120);
+      } catch(e){}
+      return r;
+    };
+    saveEditStore.__hoursFix = true;
+  }
+
+  // ===== LANGGANAN MEMBER (aktif per bulan) =====
+  function parseDate(s){
+    if (!s) return null;
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function fmtDateID(d){
+    if (!d) return '-';
+    try {
+      return d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+    } catch(e){
+      return d.toISOString().slice(0,10);
+    }
+  }
+  function isMemberActive(u){
+    const until = parseDate(u && (u.memberUntil || u.langgananUntil || u.aktifSampai));
+    if (!until) return false;
+    const today = new Date();
+    today.setHours(0,0,0,0);
+    until.setHours(23,59,59,999);
+    return until >= today;
+  }
+  function addMonths(date, n){
+    const d = new Date(date.getTime());
+    d.setMonth(d.getMonth() + n);
+    return d;
+  }
+
+  window.extendUserSubscription = function(userId, months){
+    months = Number(months) || 1;
+    if (typeof adminUsersData === 'undefined' || !Array.isArray(adminUsersData)) return;
+    const u = adminUsersData.find(x => String(x.id) === String(userId));
+    if (!u) { if (typeof showToast==='function') showToast('Pengguna tidak ditemukan','error'); return; }
+    const now = new Date();
+    let base = parseDate(u.memberUntil);
+    if (!base || base < now) base = now;
+    const until = addMonths(base, months);
+    u.memberUntil = until.toISOString().slice(0,10);
+    u.tier = u.tier && u.tier !== 'Member' ? u.tier : 'Aktif';
+    try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch(e){}
+    if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage();
+    updateProfileMembershipUI();
+    if (typeof showToast === 'function') showToast('Langganan '+u.name+' aktif s/d '+fmtDateID(until),'success');
+  };
+
+  window.setUserSubscriptionDate = function(userId, dateStr){
+    if (typeof adminUsersData === 'undefined') return;
+    const u = adminUsersData.find(x => String(x.id) === String(userId));
+    if (!u) return;
+    if (!dateStr) {
+      u.memberUntil = '';
+      if (typeof showToast==='function') showToast('Langganan dihapus','info');
+    } else {
+      u.memberUntil = dateStr;
+      if (typeof showToast==='function') showToast('Aktif sampai '+fmtDateID(parseDate(dateStr)),'success');
+    }
+    try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch(e){}
+    if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage();
+    updateProfileMembershipUI();
+  };
+
+  function patchAdminUsersRender(){
+    if (typeof renderAdminUsersPage !== 'function' || renderAdminUsersPage.__subFix) return;
+    const orig = renderAdminUsersPage;
+    window.renderAdminUsersPage = function(){
+      orig.apply(this, arguments);
+      try {
+        const listEl = document.getElementById('admin-users-list');
+        if (!listEl) return;
+        Array.from(listEl.children).forEach(card => {
+          const nameEl = card.querySelector('p.text-xs.font-extrabold');
+          if (!nameEl || card.querySelector('.gonce-sub-panel')) return;
+          const name = nameEl.textContent.trim();
+          const u = (adminUsersData||[]).find(x => x.name === name);
+          if (!u) return;
+          const active = isMemberActive(u);
+          const until = parseDate(u.memberUntil);
+          const panel = document.createElement('div');
+          panel.className = 'gonce-sub-panel w-full mt-2 pt-2 border-t border-slate-200 space-y-1.5';
+          panel.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold ${active?'text-emerald-700':'text-slate-500'}">
+                <i class="fa-solid fa-calendar-check"></i> Langganan:
+                <b>${active ? ('Aktif s/d '+fmtDateID(until)) : (until ? ('Kadaluarsa '+fmtDateID(until)) : 'Belum aktif')}</b>
+              </span>
+              <span class="text-[9px] font-black px-2 py-0.5 rounded-full ${active?'bg-emerald-100 text-emerald-700':'bg-slate-200 text-slate-600'}">${active?'MEMBER AKTIF':'NONAKTIF'}</span>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-50 text-[#00AA13] border border-emerald-200" data-ext="1">+1 Bln</button>
+              <button type="button" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-50 text-[#00AA13] border border-emerald-200" data-ext="3">+3 Bln</button>
+              <button type="button" class="px-2 py-1 rounded-lg text-[10px] font-extrabold bg-emerald-50 text-[#00AA13] border border-emerald-200" data-ext="12">+12 Bln</button>
+              <input type="date" class="flex-1 min-w-[110px] border border-slate-200 rounded-lg px-1.5 py-1 text-[10px]" value="${u.memberUntil||''}" data-date-input>
+              <button type="button" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-100 text-slate-600" data-set-date>Set</button>
+            </div>`;
+          // make card column
+          card.style.flexWrap = 'wrap';
+          card.appendChild(panel);
+          panel.querySelectorAll('[data-ext]').forEach(btn => {
+            btn.addEventListener('click', function(e){
+              e.preventDefault(); e.stopPropagation();
+              extendUserSubscription(u.id, Number(btn.getAttribute('data-ext')));
+            });
+          });
+          const setBtn = panel.querySelector('[data-set-date]');
+          const dateInp = panel.querySelector('[data-date-input]');
+          if (setBtn && dateInp) {
+            setBtn.addEventListener('click', function(e){
+              e.preventDefault(); e.stopPropagation();
+              setUserSubscriptionDate(u.id, dateInp.value);
+            });
+          }
+        });
+      } catch(e){ console.warn(e); }
+    };
+    renderAdminUsersPage.__subFix = true;
+  }
+
+  function updateProfileMembershipUI(){
+    try {
+      const badge = document.getElementById('profile-badge');
+      if (!badge) return;
+      let phone = '';
+      try {
+        const u = JSON.parse(localStorage.getItem('gonce_current_user')||'null');
+        if (u && u.phone) phone = String(u.phone).replace(/\D/g,'');
+      } catch(e){}
+      let user = null;
+      if (phone && typeof adminUsersData !== 'undefined') {
+        user = adminUsersData.find(x => String(x.phone||'').replace(/\D/g,'').replace(/^62/,'0') === phone.replace(/^62/,'0') || String(x.phone||'').replace(/\D/g,'') === phone);
+      }
+      if (!user) {
+        try {
+          const u = JSON.parse(localStorage.getItem('gonce_current_user')||'null');
+          if (u) user = u;
+        } catch(e){}
+      }
+      if (!user) return;
+      // merge memberUntil from admin if current user lacks it
+      try {
+        const cu = JSON.parse(localStorage.getItem('gonce_current_user')||'null');
+        if (cu && user.memberUntil) {
+          cu.memberUntil = user.memberUntil;
+          cu.tier = user.tier || cu.tier;
+          localStorage.setItem('gonce_current_user', JSON.stringify(cu));
+        }
+      } catch(e){}
+      const active = isMemberActive(user);
+      const until = parseDate(user.memberUntil);
+      if (active) {
+        badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> Member Aktif · s/d ' + fmtDateID(until);
+        badge.className = 'inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full';
+      } else if (until) {
+        badge.innerHTML = '<i class="fa-solid fa-clock text-[9px]"></i> Langganan berakhir ' + fmtDateID(until);
+        badge.className = 'inline-flex items-center gap-1 mt-1.5 bg-amber-50 text-amber-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full';
+      } else {
+        badge.innerHTML = '<i class="fa-solid fa-crown text-[9px]"></i> Member';
+        badge.className = 'inline-flex items-center gap-1 mt-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full';
+      }
+    } catch(e){}
+  }
+
+  // Prefer sort featured in gonfood data before any render
+  function sortFeaturedStores(){
+    try {
+      if (Array.isArray(mitraStores)) mitraStores.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+      if (Array.isArray(gonfoodStoresData)) gonfoodStoresData.sort((a,b)=>(b.featured?1:0)-(a.featured?1:0));
+    } catch(e){}
+  }
+
+  // Observe gonfood list changes for badge
+  const mo = new MutationObserver(function(){ injectTerlarisOnGonfood(); });
+  window.addEventListener('load', function(){
+    ensureHoursUI();
+    patchRenderAdminStores();
+    patchOpenEdit();
+    patchSave();
+    patchAdminUsersRender();
+    sortFeaturedStores();
+    setTimeout(function(){
+      if (typeof renderAdminStores === 'function') renderAdminStores();
+      if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage();
+      updateProfileMembershipUI();
+      injectTerlarisOnGonfood();
+    }, 600);
+    const gf = document.getElementById('page-gonfood') || document.getElementById('gonfood-store-list');
+    if (gf) mo.observe(gf, { childList: true, subtree: true });
+  });
+
+  // also on page switch
+  if (typeof switchPage === 'function' && !switchPage.__memberFix) {
+    const _sp = switchPage;
+    window.switchPage = function(pageId, isBack){
+      const r = _sp.apply(this, arguments);
+      if (pageId === 'admin-mitra') setTimeout(function(){ patchRenderAdminStores(); if (typeof renderAdminStores==='function') renderAdminStores(); }, 40);
+      if (pageId === 'admin-users') setTimeout(function(){ patchAdminUsersRender(); if (typeof renderAdminUsersPage==='function') renderAdminUsersPage(); }, 40);
+      if (pageId === 'profile') setTimeout(updateProfileMembershipUI, 50);
+      if (pageId === 'gonfood' || pageId === 'nearby') setTimeout(function(){ sortFeaturedStores(); injectTerlarisOnGonfood(); }, 80);
+      return r;
+    };
+    switchPage.__memberFix = true;
+  }
+
+  console.log('Gonce: jam operasional + Terlaris + langganan member aktif');
+})();
+</script>
+
+<script>
+/* ===== GONCE: HAPUS SEMUA DATA DEMO ===== */
+(function(){
+  const DEMO_PEOPLE = [
+    'Budi Santoso','Siti Rahmawati','Rizky Pratama','Dewi Lestari',
+    'Fajar Nugroho','Nadia Kusuma','Wahyu Hidayat','Ayu Wulandari',
+    'Agus Setiawan','Slamet Riyadi','Hendra Wijaya','Dadang Hermawan'
+  ];
+  const DEMO_STORES = [
+    'Kedai Mbak Yanti','Sederhana Chicken','Bakso Pak Kumis'
+  ];
+  const DEMO_VOUCHERS = ['KITAHEMAT','KITAAMAN','KIRIMHOKI','RIDE5K','FOOD10K','CAR15K'];
+  const DEMO_ALL = DEMO_PEOPLE.concat(DEMO_STORES).concat(DEMO_VOUCHERS);
+
+  function isDemoName(v){
+    const t = String(v||'').toLowerCase();
+    return DEMO_ALL.some(n => t.includes(n.toLowerCase()));
+  }
+
+  function filterArr(arr, keys){
+    if (!Array.isArray(arr)) return arr;
+    return arr.filter(item => {
+      if (!item || typeof item !== 'object') return !isDemoName(item);
+      const blob = keys.map(k => item[k]).concat([item.name, item.nama, item.user, item.pemesan, item.driver, item.code, item.title]).join(' ');
+      return !isDemoName(blob);
+    });
+  }
+
+  function wipeRuntime(){
+    try {
+      if (typeof adminUsersData !== 'undefined') adminUsersData = filterArr(adminUsersData, ['name','phone']);
+      if (typeof adminDrivers !== 'undefined') adminDrivers = filterArr(adminDrivers, ['name','plate']);
+      if (typeof pendingDrivers !== 'undefined') pendingDrivers = filterArr(pendingDrivers, ['name','phone']);
+      if (typeof mitraStores !== 'undefined') mitraStores = filterArr(mitraStores, ['name']);
+      if (typeof gonfoodStoresData !== 'undefined') gonfoodStoresData = filterArr(gonfoodStoresData, ['name']);
+      if (typeof vouchers !== 'undefined') vouchers = filterArr(vouchers, ['code','title']);
+      if (typeof adminOrders !== 'undefined') adminOrders = filterArr(adminOrders, ['pemesan','pickup','dest']);
+      if (typeof adminDriverOrderHistory !== 'undefined') adminDriverOrderHistory = filterArr(adminDriverOrderHistory, ['driver','user']);
+      if (typeof adminUserOrderHistory !== 'undefined') adminUserOrderHistory = filterArr(adminUserOrderHistory, ['user']);
+      if (typeof adminTopupHistory !== 'undefined') adminTopupHistory = filterArr(adminTopupHistory, ['name']);
+      if (typeof orderHistory !== 'undefined') orderHistory = filterArr(orderHistory, ['pickup','dest']);
+      if (typeof state !== 'undefined' && Array.isArray(state.orderHistory)) {
+        state.orderHistory = filterArr(state.orderHistory, ['pickup','dest','pemesan']);
+      }
+      if (typeof state !== 'undefined' && state.activeOrder && isDemoName(JSON.stringify(state.activeOrder))) {
+        state.activeOrder = null;
+      }
+    } catch(e){ console.warn('wipeRuntime', e); }
+  }
+
+  function wipeLocalStorage(){
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      keys.forEach(k => {
+        if (!k) return;
+        try {
+          const raw = localStorage.getItem(k);
+          if (!raw) return;
+          // hapus flag demo di sync state
+          if (raw.includes('Budi Santoso') || raw.includes('Kedai Mbak') || raw.includes('KITAAMAN') || raw.includes('Agus Setiawan') || raw.includes('Dadang Hermawan') || raw.includes('ORD-920') || raw.includes('ORD-910') || raw.includes('ORD-8821')) {
+            try {
+              let data = JSON.parse(raw);
+              const clean = function(x){
+                if (Array.isArray(x)) return x.map(clean).filter(v => {
+                  const t = JSON.stringify(v)||'';
+                  return !DEMO_ALL.some(n => t.includes(n));
+                });
+                if (x && typeof x === 'object') {
+                  const o = {};
+                  Object.keys(x).forEach(kk => { o[kk] = clean(x[kk]); });
+                  return o;
+                }
+                return x;
+              };
+              const cleaned = clean(data);
+              localStorage.setItem(k, JSON.stringify(cleaned));
+            } catch(_) {
+              // if not json and contains demo, leave or remove specific known keys
+            }
+          }
+        } catch(_){}
+      });
+      // kosongkan claimed voucher demo
+      try {
+        const mine = JSON.parse(localStorage.getItem('gonce_my_claimed_vouchers')||'[]');
+        if (Array.isArray(mine)) {
+          localStorage.setItem('gonce_my_claimed_vouchers', JSON.stringify(mine.filter(c => !DEMO_VOUCHERS.includes(String(c).toUpperCase()))));
+        }
+      } catch(_){}
+    } catch(e){}
+  }
+
+  function refreshUI(){
+    try { if (typeof renderActivity === 'function') renderActivity(); } catch(e){}
+    try { if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage(); } catch(e){}
+    try { if (typeof renderAdminDriverPage === 'function') renderAdminDriverPage(); } catch(e){}
+    try { if (typeof renderAdminStores === 'function') renderAdminStores(); } catch(e){}
+    try { if (typeof renderGonfoodStores === 'function') renderGonfoodStores(); } catch(e){}
+    try { if (typeof renderPromos === 'function') renderPromos(); } catch(e){}
+    try { if (typeof renderAdminOrders === 'function') renderAdminOrders(); } catch(e){}
+    try { if (typeof renderAdminRiwayat === 'function') renderAdminRiwayat(); } catch(e){}
+    try { if (typeof renderAdminPendingDrivers === 'function') renderAdminPendingDrivers(); } catch(e){}
+    try {
+      const homeCard = document.getElementById('home-active-order-card');
+      if (homeCard) homeCard.classList.add('hidden');
+    } catch(e){}
+  }
+
+  function run(){
+    wipeLocalStorage();
+    wipeRuntime();
+    // pastikan array inti benar-benar kosong dari seed demo
+    try {
+      if (Array.isArray(adminUsersData) && adminUsersData.some(u => isDemoName(u && u.name))) adminUsersData.length = 0;
+      if (Array.isArray(adminDrivers) && adminDrivers.some(d => isDemoName(d && d.name))) adminDrivers = adminDrivers.filter(d => !isDemoName(d && d.name));
+      if (Array.isArray(vouchers) && vouchers.some(v => DEMO_VOUCHERS.includes(String(v.code||'').toUpperCase()))) {
+        vouchers = vouchers.filter(v => !DEMO_VOUCHERS.includes(String(v.code||'').toUpperCase()));
+      }
+      if (Array.isArray(adminOrders)) adminOrders = filterArr(adminOrders, ['pemesan']);
+      if (Array.isArray(orderHistory)) orderHistory = [];
+      if (typeof state !== 'undefined' && Array.isArray(state.orderHistory)) state.orderHistory = filterArr(state.orderHistory, ['pemesan','pickup']);
+    } catch(e){}
+    refreshUI();
+  }
+
+  window.wipeAllGonceDemo = run;
+  window.addEventListener('load', function(){
+    run();
+    setTimeout(run, 500);
+    setTimeout(run, 1500);
+    setTimeout(run, 3000);
+  });
+  console.log('Gonce: pembersih data demo aktif');
+})();
+</script>
+
+<script>
+/* ===== GONCE ADMIN: Member Toko + Tombol Hapus Driver/Mitra/Pengguna ===== */
+(function(){
+  function fmtDateID(d){
+    if (!d) return '-';
+    try { return d.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'}); }
+    catch(e){ return String(d).slice(0,10); }
+  }
+  function parseDate(s){
+    if (!s) return null;
+    const d = new Date(s);
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addMonths(date, n){
+    const d = new Date(date.getTime());
+    d.setMonth(d.getMonth()+n);
+    return d;
+  }
+  function isActiveUntil(untilStr){
+    const until = parseDate(untilStr);
+    if (!until) return false;
+    const today = new Date(); today.setHours(0,0,0,0);
+    until.setHours(23,59,59,999);
+    return until >= today;
+  }
+  function persist(){
+    try { if (typeof saveSharedStateToLocal === 'function') saveSharedStateToLocal(); } catch(e){}
+  }
+  function toast(m,t){ if (typeof showToast==='function') showToast(m,t); }
+
+  function currentEditStore(){
+    try {
+      if (typeof editingStoreId !== 'undefined' && editingStoreId != null && Array.isArray(mitraStores)) {
+        return mitraStores.find(s => String(s.id) === String(editingStoreId)) || null;
+      }
+    } catch(e){}
+    return null;
+  }
+
+  function refreshStoreMemberUI(store){
+    const badge = document.getElementById('edit-store-member-badge');
+    const input = document.getElementById('edit-store-member-until');
+    const hint = document.getElementById('edit-store-member-hint');
+    const until = store && store.memberUntil;
+    const active = isActiveUntil(until);
+    if (input) input.value = until || '';
+    if (badge) {
+      badge.textContent = active ? 'AKTIF' : 'NONAKTIF';
+      badge.className = 'text-[9px] font-black px-2 py-0.5 rounded-full ' + (active ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-600');
+    }
+    if (hint) {
+      hint.textContent = active
+        ? ('Member aktif sampai ' + fmtDateID(parseDate(until)))
+        : (until ? ('Langganan berakhir ' + fmtDateID(parseDate(until))) : 'Belum ada langganan aktif.');
+      hint.className = 'text-[10px] ' + (active ? 'text-emerald-700 font-bold' : 'text-slate-500');
+    }
+  }
+
+  window.extendStoreMembership = function(months){
+    months = Number(months)||1;
+    const store = currentEditStore();
+    const input = document.getElementById('edit-store-member-until');
+    let base = parseDate(input && input.value) || (store && parseDate(store.memberUntil));
+    const now = new Date();
+    if (!base || base < now) base = now;
+    const until = addMonths(base, months);
+    const iso = until.toISOString().slice(0,10);
+    if (input) input.value = iso;
+    if (store) {
+      store.memberUntil = iso;
+      store.memberActive = true;
+      persist();
+    }
+    refreshStoreMemberUI(store || { memberUntil: iso });
+    toast('Member toko diperpanjang +'+months+' bulan (s/d '+fmtDateID(until)+')', 'success');
+  };
+
+  window.applyStoreMembershipDate = function(){
+    const input = document.getElementById('edit-store-member-until');
+    const iso = (input && input.value) || '';
+    const store = currentEditStore();
+    if (store) {
+      store.memberUntil = iso;
+      store.memberActive = isActiveUntil(iso);
+      persist();
+    }
+    refreshStoreMemberUI(store || { memberUntil: iso });
+    toast(iso ? ('Tanggal member diset: '+fmtDateID(parseDate(iso))) : 'Tanggal member dikosongkan', iso?'success':'info');
+  };
+
+  window.clearStoreMembership = function(){
+    const input = document.getElementById('edit-store-member-until');
+    if (input) input.value = '';
+    const store = currentEditStore();
+    if (store) {
+      store.memberUntil = '';
+      store.memberActive = false;
+      persist();
+    }
+    refreshStoreMemberUI(store || {});
+    toast('Langganan member toko dihapus', 'info');
+  };
+
+  // Patch openEditStoreModal to load membership
+  if (typeof openEditStoreModal === 'function' && !openEditStoreModal.__memberStore) {
+    const _open = openEditStoreModal;
+    window.openEditStoreModal = function(id){
+      const r = _open.apply(this, arguments);
+      setTimeout(function(){
+        try {
+          const s = (mitraStores||[]).find(x => String(x.id)===String(id) || String(x.id)===String(editingStoreId));
+          refreshStoreMemberUI(s || {});
+        } catch(e){}
+      }, 100);
+      return r;
+    };
+    openEditStoreModal.__memberStore = true;
+  }
+  if (typeof addNewMitraStore === 'function' && !addNewMitraStore.__memberStore) {
+    const _add = addNewMitraStore;
+    window.addNewMitraStore = function(){
+      const r = _add.apply(this, arguments);
+      setTimeout(function(){ refreshStoreMemberUI({}); }, 80);
+      return r;
+    };
+    addNewMitraStore.__memberStore = true;
+  }
+
+  // Persist memberUntil on save
+  if (typeof saveEditStore === 'function' && !saveEditStore.__memberStore) {
+    const _save = saveEditStore;
+    window.saveEditStore = function(){
+      const input = document.getElementById('edit-store-member-until');
+      const iso = (input && input.value) || '';
+      const name = (document.getElementById('edit-store-name')?.value||'').trim();
+      const r = _save.apply(this, arguments);
+      setTimeout(function(){
+        try {
+          if (!name || !Array.isArray(mitraStores)) return;
+          const s = mitraStores.find(x => x.name === name) || (editingStoreId!=null && mitraStores.find(x=>String(x.id)===String(editingStoreId)));
+          if (s) {
+            s.memberUntil = iso;
+            s.memberActive = isActiveUntil(iso);
+            persist();
+            if (typeof renderAdminStores === 'function') renderAdminStores();
+          }
+        } catch(e){}
+      }, 150);
+      return r;
+    };
+    saveEditStore.__memberStore = true;
+  }
+
+  // ===== DELETE: Driver =====
+  window.adminDeleteDriver = function(id){
+    if (!Array.isArray(adminDrivers)) return;
+    const idx = adminDrivers.findIndex(d => String(d.id) === String(id));
+    if (idx < 0) { toast('Driver tidak ditemukan','error'); return; }
+    const d = adminDrivers[idx];
+    if (!confirm('Hapus driver "'+d.name+'" secara permanen?')) return;
+    adminDrivers.splice(idx, 1);
+    try {
+      if (typeof drivers !== 'undefined' && Array.isArray(drivers)) {
+        const i2 = drivers.findIndex(x => (x.name===d.name && x.plate===d.plate) || String(x.id)===String(id));
+        if (i2 >= 0) drivers.splice(i2, 1);
+      }
+    } catch(e){}
+    persist();
+    try { if (typeof renderAdminDriverPage === 'function') renderAdminDriverPage(); } catch(e){}
+    try { if (typeof renderAdminDriverMap === 'function') renderAdminDriverMap(); } catch(e){}
+    toast('Driver "'+d.name+'" dihapus','info');
+  };
+
+  // ===== DELETE: Mitra Food =====
+  window.adminDeleteStore = function(id){
+    if (typeof deleteStore === 'function') {
+      if (!confirm('Hapus toko mitra ini secara permanen?')) return;
+      deleteStore(id);
+      return;
+    }
+    if (!Array.isArray(mitraStores)) return;
+    const idx = mitraStores.findIndex(s => String(s.id) === String(id));
+    if (idx < 0) return;
+    const s = mitraStores[idx];
+    if (!confirm('Hapus toko "'+s.name+'" secara permanen?')) return;
+    mitraStores.splice(idx, 1);
+    try {
+      if (Array.isArray(gonfoodStoresData)) {
+        for (let i = gonfoodStoresData.length-1; i>=0; i--) {
+          if (String(gonfoodStoresData[i].id)===String(id) || gonfoodStoresData[i].name===s.name) gonfoodStoresData.splice(i,1);
+        }
+      }
+    } catch(e){}
+    persist();
+    try { if (typeof renderAdminStores==='function') renderAdminStores(); } catch(e){}
+    try { if (typeof renderGonfoodStores==='function') renderGonfoodStores(); } catch(e){}
+    toast('Toko dihapus','info');
+  };
+
+  // ===== DELETE: Pengguna =====
+  window.adminDeleteUser = function(id){
+    if (!Array.isArray(adminUsersData)) return;
+    const idx = adminUsersData.findIndex(u => String(u.id) === String(id));
+    if (idx < 0) { toast('Pengguna tidak ditemukan','error'); return; }
+    const u = adminUsersData[idx];
+    if (!confirm('Hapus pengguna "'+u.name+'" secara permanen?')) return;
+    adminUsersData.splice(idx, 1);
+    persist();
+    try { if (typeof renderAdminUsersPage === 'function') renderAdminUsersPage(); } catch(e){}
+    toast('Pengguna "'+u.name+'" dihapus','info');
+  };
+
+  // Inject Hapus buttons into admin lists after each render
+  function injectDeleteOnStores(){
+    const list = document.getElementById('admin-store-list');
+    if (!list) return;
+    Array.from(list.children).forEach(card => {
+      if (card.querySelector('.gonce-admin-del-store')) return;
+      const nameEl = card.querySelector('p.text-xs.font-extrabold, p.font-extrabold');
+      if (!nameEl) return;
+      const name = nameEl.textContent.replace(/Terlaris/g,'').trim();
+      const store = (mitraStores||[]).find(s => s.name === name || name.startsWith(s.name));
+      if (!store) return;
+      // member badge on list
+      if (store.memberUntil && !card.querySelector('.gonce-store-member-tag')) {
+        const active = isActiveUntil(store.memberUntil);
+        const tag = document.createElement('span');
+        tag.className = 'gonce-store-member-tag text-[9px] font-black px-2 py-0.5 rounded-full ' + (active?'bg-amber-100 text-amber-800':'bg-slate-200 text-slate-600');
+        tag.textContent = active ? ('Member s/d '+fmtDateID(parseDate(store.memberUntil))) : 'Member off';
+        const sub = nameEl.parentElement;
+        if (sub) sub.appendChild(tag);
+      }
+      const row = card.querySelector('.flex.gap-1\\.5') || card.querySelector('div.flex.gap-1.5') || card.lastElementChild;
+      if (!row) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gonce-admin-del-store flex-1 py-1.5 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-[10px] font-extrabold transition';
+      btn.innerHTML = '<i class="fa-solid fa-trash"></i> Hapus';
+      btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); adminDeleteStore(store.id); };
+      row.appendChild(btn);
+    });
+  }
+
+  function injectDeleteOnDrivers(){
+    const list = document.getElementById('admin-registered-driver-list');
+    if (!list) return;
+    Array.from(list.children).forEach(card => {
+      if (card.querySelector('.gonce-admin-del-driver')) return;
+      const nameEl = card.querySelector('p.font-extrabold, p.font-bold, p.text-\\[10px\\], p');
+      // prefer first bold name
+      const names = card.querySelectorAll('p');
+      let name = '';
+      names.forEach(p => { if (!name && p.textContent.trim()) name = p.textContent.trim(); });
+      if (!name) return;
+      const d = (adminDrivers||[]).find(x => x.name === name || name.startsWith(x.name));
+      if (!d) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gonce-admin-del-driver mt-1 w-full py-1 bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 rounded-lg text-[9px] font-extrabold';
+      btn.innerHTML = '<i class="fa-solid fa-trash"></i> Hapus';
+      btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); adminDeleteDriver(d.id); };
+      card.appendChild(btn);
+      card.style.position = card.style.position || 'relative';
+    });
+  }
+
+  function injectDeleteOnUsers(){
+    const list = document.getElementById('admin-users-list');
+    if (!list) return;
+    Array.from(list.children).forEach(card => {
+      if (card.querySelector('.gonce-admin-del-user')) return;
+      const nameEl = card.querySelector('p.text-xs.font-extrabold');
+      if (!nameEl) return;
+      const name = nameEl.textContent.trim();
+      const u = (adminUsersData||[]).find(x => x.name === name);
+      if (!u) return;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gonce-admin-del-user shrink-0 w-9 h-9 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center';
+      btn.title = 'Hapus pengguna';
+      btn.innerHTML = '<i class="fa-solid fa-trash text-xs"></i>';
+      btn.onclick = function(e){ e.preventDefault(); e.stopPropagation(); adminDeleteUser(u.id); };
+      // place near balance
+      const right = card.querySelector('.text-right') || card;
+      if (right && right !== card) {
+        right.style.display = 'flex';
+        right.style.alignItems = 'center';
+        right.style.gap = '6px';
+        right.appendChild(btn);
+      } else {
+        card.appendChild(btn);
+      }
+    });
+  }
+
+  function patchRender(name, injectFn){
+    const fn = window[name];
+    if (typeof fn !== 'function' || fn.__delPatch) return;
+    window[name] = function(){
+      const r = fn.apply(this, arguments);
+      setTimeout(injectFn, 0);
+      setTimeout(injectFn, 80);
+      return r;
+    };
+    window[name].__delPatch = true;
+  }
+
+  function boot(){
+    patchRender('renderAdminStores', injectDeleteOnStores);
+    patchRender('renderAdminDriverPage', injectDeleteOnDrivers);
+    patchRender('renderAdminUsersPage', injectDeleteOnUsers);
+    // also re-patch earlier membership user render if exists
+    setTimeout(function(){
+      try { if (typeof renderAdminStores==='function') renderAdminStores(); } catch(e){}
+      try { if (typeof renderAdminDriverPage==='function') renderAdminDriverPage(); } catch(e){}
+      try { if (typeof renderAdminUsersPage==='function') renderAdminUsersPage(); } catch(e){}
+    }, 700);
+  }
+
+  window.addEventListener('load', boot);
+  if (document.readyState === 'complete') boot();
+
+  if (typeof switchPage === 'function' && !switchPage.__delAdmin) {
+    const _sp = switchPage;
+    window.switchPage = function(pageId, isBack){
+      const r = _sp.apply(this, arguments);
+      setTimeout(function(){
+        if (pageId === 'admin-mitra') injectDeleteOnStores();
+        if (pageId === 'admin-driver') injectDeleteOnDrivers();
+        if (pageId === 'admin-users') injectDeleteOnUsers();
+      }, 60);
+      return r;
+    };
+    switchPage.__delAdmin = true;
+  }
+
+  console.log('Gonce Admin: member toko + hapus driver/mitra/pengguna aktif');
 })();
 </script>
